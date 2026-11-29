@@ -6,13 +6,12 @@
   ========================== -->
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google-adsense-account" content="ca-pub-2985318585101906" />
 
   <title>Soporte nutricional UCI | Nutrición enteral y parenteral</title>
 
   <meta
     name="description"
-    content="Calculadoras de soporte nutricional en UCI: calorías, proteínas, opciones enterales y formulación parenteral magistral para pacientes adultos."
+    content="Calculadoras de soporte nutricional basadas en evidencia en UCI: calorimetría indirecta, método de Fick, ecuaciones predictivas, fórmulas enterales y formulación parenteral magistral para adultos críticos."
   />
 
   <meta
@@ -26,8 +25,6 @@
   <!-- Preconnect & Preload para optimización de carga -->
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
-  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
   <link rel="preload" href="/calculadoras/Soporte-nutricional-del-paciente-critico/soporte.css?v=2" as="style" />
 
   <!-- =========================
@@ -35,7 +32,7 @@
   ========================== -->
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
   <link rel="canonical" href="https://criticalcaretools.com/calculadoras/Soporte-nutricional-del-paciente-critico/soporte.html" />
@@ -45,58 +42,20 @@
   <link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/" />
 
   <!-- =========================
-       OPEN GRAPH & TWITTER
-  ========================== -->
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="es_ES" />
-  <meta property="og:locale:alternate" content="en_US" />
-  <meta property="og:site_name" content="Critical Care Tools" />
-  <meta property="og:title" content="Soporte nutricional UCI | Nutrición enteral y parenteral" />
-  <meta
-    property="og:description"
-    content="Estimación orientativa de requerimientos calóricos y proteicos en el paciente crítico adulto."
-  />
-  <meta property="og:url" content="https://criticalcaretools.com/calculadoras/Soporte-nutricional-del-paciente-critico/soporte.html" />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Soporte nutricional UCI | Nutrición enteral y parenteral" />
-  <meta
-    name="twitter:description"
-    content="Herramientas de calorías, proteínas, nutrición enteral y formulación parenteral magistral en UCI."
-  />
-
-  <!-- =========================
        CSS
   ========================== -->
   <link rel="stylesheet" href="/calculadoras/Soporte-nutricional-del-paciente-critico/soporte.css?v=2" />
 
-<script id="cookieyes" type="text/javascript" src="https://cdn-cookieyes.com/client_data/d895ae9ef0cf6d2de45bbe28/script.js"></script>
-  
   <!-- =========================
-       GOOGLE ANALYTICS GA4 (Corregido: 'granted')
+       GOOGLE ANALYTICS GA4
   ========================== -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQREHQ56Q4"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', {
-      'analytics_storage': 'granted',
-      'ad_storage': 'denied',
-      'ad_user_data': 'denied',
-      'ad_personalization': 'denied'
-    });
     gtag('js', new Date());
     gtag('config', 'G-WQREHQ56Q4', { send_page_view: true, transport_type: 'beacon' });
   </script>
-
-  <!-- =========================
-       ADSENSE & REDES DE ANUNCIOS
-  ========================== -->
-  <script async
-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2985318585101906"
-    crossorigin="anonymous">
-  </script>
-  <script src="https://pl30474749.effectivecpmnetwork.com/4a/b3/f1/4ab3f1ad947c542545bb0fa26a5582b5.js" async></script>
 
   <!-- =========================
        DATOS ESTRUCTURADOS (JSON-LD)
@@ -129,7 +88,7 @@
     "name": "Calculadora de Soporte Nutricional en UCI",
     "url": "https://criticalcaretools.com/calculadoras/Soporte-nutricional-del-paciente-critico/soporte.html",
     "inLanguage": "es",
-    "description": "Herramienta clínica para estimar requerimientos calóricos y proteicos en el paciente crítico adulto.",
+    "description": "Herramienta clínica basada en evidencia para estimar requerimientos calóricos y proteicos, opciones enterales y formulación parenteral magistral en el paciente crítico adulto.",
     "about": {
       "@type": "MedicalTherapy",
       "name": "Soporte nutricional en cuidados intensivos"
@@ -237,25 +196,24 @@
        BREADCRUMB
   ========================== -->
   <nav class="breadcrumb" aria-label="Navegación de migas de pan">
-    <ol itemscope itemtype="https://schema.org/BreadcrumbList" style="list-style: none; padding: 0; margin: 0; display: flex; gap: 0.5rem;">
-      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <a href="https://criticalcaretools.com/" itemprop="item"><span itemprop="name">Inicio</span></a>
-        <meta itemprop="position" content="1" />
+    <ol style="list-style: none; padding: 0; margin: 0; display: flex; gap: 0.5rem;">
+      <li>
+        <a href="https://criticalcaretools.com/">Inicio</a>
+        <span aria-hidden="true">›</span>
       </li>
-      <span aria-hidden="true">›</span>
-      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <span itemprop="name" aria-current="page">Soporte nutricional</span>
-        <meta itemprop="position" content="2" />
+      <li>
+        <span aria-current="page">Soporte nutricional</span>
       </li>
     </ol>
   </nav>
 
   <section class="page-header">
-    <span class="page-eyebrow">HERRAMIENTAS CLÍNICAS / NUTRICIÓN</span>
+    <span class="page-eyebrow">HERRAMIENTAS CLÍNICAS BASADAS EN EVIDENCIA / NUTRICIÓN</span>
     <h1>Calculadora de soporte nutricional del paciente crítico</h1>
     <p class="subtitle">
-      Estimación orientativa de requerimientos energéticos y proteicos en pacientes adultos
-      en cuidados intensivos, basada en recomendaciones ASPEN y ESPEN.
+      Estimación orientativa de requerimientos energéticos y proteicos, selección de fórmulas
+      enterales y formulación parenteral magistral en pacientes adultos en cuidados intensivos,
+      basada en recomendaciones ASPEN y ESPEN.
     </p>
   </section>
 
@@ -305,6 +263,10 @@
 
     <p class="small">
       Estimación por calorimetría indirecta, método de Fick o ecuaciones predictivas.
+    </p>
+
+    <p class="clinical-scope">
+      <strong>Función clínica y aplicación:</strong> Se aplica en pacientes adultos críticos para estimar el gasto energético diario mediante calorimetría indirecta (método de referencia cuando está disponible), método de Fick o escalas predictivas por peso (20–30 kcal/kg/día), evitando la sobrealimentación temprana o la subalimentación prolongada según fase metabólica.
     </p>
 
     <div class="method-grid">
@@ -405,12 +367,22 @@
       tolerancia y riesgo de sobrealimentación.
     </div>
 
+    <p class="score-ref">
+      Guía / referencia clínica: Singer P, Blaser AR, Berger MM, et al. ESPEN practical and partially revised guideline: Clinical nutrition in the intensive care unit. <em>Clin Nutr</em>. 2023 (<a href="https://pubmed.ncbi.nlm.nih.gov/37279824/" target="_blank" rel="noopener noreferrer">PubMed 37279824</a>); Weir JB. New methods for calculating metabolic rate with special reference to protein metabolism. <em>J Physiol</em>. 1949.
+    </p>
+
   </section>
 
   <!-- =========================
        SECCIÓN ENTERAL
   ========================== -->
   <section id="enteral" class="card">
+
+    <h2>Requerimientos y nutrición enteral</h2>
+
+    <p class="clinical-scope">
+      <strong>Función clínica y aplicación:</strong> Se aplica en pacientes críticos adultos con tracto gastrointestinal funcionante para estimar metas calóricas (20–30 kcal/kg/día) y proteicas (1.2–1.5 g/kg/día) a partir del peso de referencia, proponiendo fórmulas enterales simples o combinadas y considerando restricciones de volumen cuando corresponda.
+    </p>
 
     <div class="form-group">
       <label for="pesoIdeal">Peso ideal (kg)</label>
@@ -424,37 +396,33 @@
       </label>
     </div>
 
-  </section>
+    <div class="grid" style="margin-top: 1.25rem;">
 
-  <section class="grid">
+      <article class="card">
+        <h3>Requerimiento calórico</h3>
+        <p class="small">20–30 kcal/kg/día</p>
 
-    <article class="card">
-      <h2>Requerimiento calórico</h2>
-      <p class="small">20–30 kcal/kg/día</p>
+        <div class="result">
+          <b id="kcalMin" aria-live="polite">—</b>
+          <b id="kcalMax" aria-live="polite">—</b>
+        </div>
+      </article>
 
-      <div class="result">
-        <b id="kcalMin" aria-live="polite">—</b>
-        <b id="kcalMax" aria-live="polite">—</b>
-      </div>
-    </article>
+      <article class="card">
+        <h3>Requerimiento proteico</h3>
+        <p class="small">1.2–1.5 g/kg/día</p>
 
-    <article class="card">
-      <h2>Requerimiento proteico</h2>
-      <p class="small">1.2–1.5 g/kg/día</p>
+        <div class="result">
+          <b id="protMin" aria-live="polite">—</b>
+          <b id="protMax" aria-live="polite">—</b>
+        </div>
+      </article>
 
-      <div class="result">
-        <b id="protMin" aria-live="polite">—</b>
-        <b id="protMax" aria-live="polite">—</b>
-      </div>
-    </article>
+    </div>
 
-  </section>
+    <div class="divider"></div>
 
-  <div class="divider"></div>
-
-  <section class="card">
-
-    <h2>Opciones sugeridas de nutrición enteral</h2>
+    <h3>Opciones sugeridas de nutrición enteral</h3>
 
     <p class="small">
       Se muestran opciones individuales y combinadas según aporte calórico, proteico y volumen.
@@ -463,6 +431,10 @@
     <div id="resultadosEnterales" class="enteral-results" aria-live="polite">
       Ingrese el peso ideal para calcular.
     </div>
+
+    <p class="score-ref">
+      Guías de referencia: McClave SA, Taylor BE, Martindale RG, et al. Guidelines for the Provision and Assessment of Nutrition Support Therapy in the Adult Critically Ill Patient: Society of Critical Care Medicine (SCCM) and American Society for Parenteral and Enteral Nutrition (A.S.P.E.N.). <em>JPEN J Parenter Enteral Nutr</em>. 2016 (<a href="https://pubmed.ncbi.nlm.nih.gov/26773077/" target="_blank" rel="noopener noreferrer">PubMed 26773077</a>); Singer P, et al. ESPEN ICU Guideline. <em>Clin Nutr</em>. 2023 (<a href="https://pubmed.ncbi.nlm.nih.gov/37279824/" target="_blank" rel="noopener noreferrer">PubMed 37279824</a>).
+    </p>
 
   </section>
 
@@ -473,6 +445,11 @@
     <span class="page-eyebrow">NUTRICIÓN PARENTERAL / ADULTOS</span>
     <h2 id="np-title">Fórmula parenteral magistral</h2>
     <p class="note">Estima el volumen de soluciones de aminoácidos, glucosa y emulsión lipídica a partir de objetivos diarios prescritos. No genera una orden de preparación.</p>
+
+    <p class="clinical-scope">
+      <strong>Función clínica y aplicación:</strong> Se aplica en pacientes adultos críticos cuando la nutrición enteral está contraindicada, es insuficiente o no es tolerable para estimar gramos y mililitros de aminoácidos, dextrosa y lípidos IV, velocidad de infusión de glucosa (GIR), relación kcal no proteicas/g N, agua de relleno y alertas orientativas según guías ESPEN/ASPEN. Requiere validación farmacéutica y ajuste electrolítico/metabólico.
+    </p>
+
     <details class="np-guide" open>
       <summary>Referencias de dosis para adultos críticos</summary>
       <div class="np-table-wrap">
@@ -517,26 +494,26 @@
       <p class="np-guide-note"><strong>Propofol:</strong> contar su energía (aprox. 1,1 kcal/mL) y su carga lipídica en el total IV. <strong>Hipertrigliceridemia o mala tolerancia:</strong> reevaluar la dosis de emulsión y la monitorización. <strong>Riesgo de realimentación:</strong> iniciar energía de forma progresiva y controlar fósforo, potasio, magnesio y tiamina. Estas referencias son para adultos y no reemplazan un objetivo individualizado.</p>
       <p class="np-guide-note">Fuentes: <a href="https://www.espen.org/files/ESPEN-Guidelines/ESPEN_practical_and_partially_revised_guideline_Clinical_nutrition_in_the_intensive_care_unit.pdf" target="_blank" rel="noopener noreferrer">ESPEN UCI 2023</a> · <a href="https://www.espen.org/files/ESPEN-Guidelines/ESPEN_practical_guideline_on_clinical_nutrition_in_hospitalized_patients_with_acute_or_chronic_kidney_disease-text.pdf" target="_blank" rel="noopener noreferrer">ESPEN enfermedad renal 2024</a> · <a href="https://nutritioncare.org/clinical-resources/parenteral-nutrition/" target="_blank" rel="noopener noreferrer">ASPEN recursos de NP</a>.</p>
     </details>
-    
+
     <form id="np-form" novalidate>
       <div class="np-fields">
         <fieldset>
           <legend>Objetivos diarios</legend>
           <label for="np-peso">Peso de referencia (kg)</label>
           <input id="np-peso" type="number" min="1" step="any" inputmode="decimal" required>
-          
+
           <label for="np-kcal">Meta energética total (kcal/día)</label>
           <input id="np-kcal" type="number" min="1" step="any" inputmode="decimal" required>
-          
+
           <label for="np-proteina">Aminoácidos (g/kg/día)</label>
           <input id="np-proteina" type="number" min="0.01" step="any" inputmode="decimal" required>
-          
+
           <label for="np-lipidos">Lípidos (g/kg/día; opcional)</label>
           <input id="np-lipidos" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
-          
+
           <label for="np-volumen">Volumen final objetivo (mL/día)</label>
           <input id="np-volumen" type="number" min="1" step="any" inputmode="decimal" required>
-          
+
           <label for="np-horas">Tiempo de infusión (horas, máximo 24)</label>
           <input id="np-horas" type="number" min="1" max="24" value="24" step="any" inputmode="decimal" required>
         </fieldset>
@@ -545,25 +522,25 @@
           <legend>Presentaciones y aportes externos</legend>
           <label for="np-aa-pct">Solución de aminoácidos (% p/v, g/100 mL)</label>
           <input id="np-aa-pct" type="number" min="0.01" step="any" value="10" inputmode="decimal" required>
-          
+
           <label for="np-glucosa-pct">Solución de dextrosa (% p/v, g/100 mL)</label>
           <input id="np-glucosa-pct" type="number" min="0.01" step="any" value="50" inputmode="decimal" required>
-          
+
           <label for="np-glucosa-kcal">Dextrosa (kcal/g; verificar etiqueta)</label>
           <input id="np-glucosa-kcal" type="number" min="0.01" step="any" value="3.4" inputmode="decimal" required>
-          
+
           <label for="np-lipidos-pct">Emulsión lipídica (% p/v, g/100 mL)</label>
           <input id="np-lipidos-pct" type="number" min="0.01" step="any" value="20" inputmode="decimal" required>
-          
+
           <label for="np-lipidos-kcal">Emulsión lipídica (kcal/mL; verificar etiqueta)</label>
           <input id="np-lipidos-kcal" type="number" min="0.01" step="any" value="2" inputmode="decimal" required>
-          
+
           <label for="np-lipidos-externos">Lípidos IV adicionales, por ejemplo propofol (g/día; opcional)</label>
           <input id="np-lipidos-externos" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
-          
+
           <label for="np-otros-kcal">Energía externa que se descuenta (kcal/día; incluir propofol si aplica)</label>
           <input id="np-otros-kcal" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
-          
+
           <label for="np-aditivos-ml">Volumen reservado para aditivos (mL; opcional)</label>
           <input id="np-aditivos-ml" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
         </fieldset>
@@ -573,10 +550,10 @@
         <button type="reset" class="np-reset">Limpiar resultados</button>
       </div>
     </form>
-    
+
     <p id="np-error" class="np-error" role="alert" hidden></p>
     <div id="np-resultado" class="np-output" role="status" aria-live="polite" hidden></div>
-    
+
     <p class="np-context">Revisar junto con farmacia clínica la compatibilidad de calcio y fósforo, osmolaridad, estabilidad, vía de infusión, electrolitos, vitaminas, oligoelementos, glucemia, triglicéridos y aportes no nutricionales. Las concentraciones y kcal/mL deben corresponder a los productos disponibles.</p>
     <p class="np-references">Bases de cálculo: <a href="https://nutritioncare.org/wp-content/uploads/2025/04/Back-to-Basics_Parenteral-Nutrition-101_Glanz.pdf" target="_blank" rel="noopener noreferrer">ASPEN, Parenteral Nutrition 101</a> · <a href="https://www.espen.org/files/ESPEN-Guidelines/ESPEN_practical_and_partially_revised_guideline_Clinical_nutrition_in_the_intensive_care_unit.pdf" target="_blank" rel="noopener noreferrer">ESPEN, nutrición clínica en UCI (2023)</a> · <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/018449s049lbl.pdf" target="_blank" rel="noopener noreferrer">Intralipid 20%, ficha técnica</a>.</p>
   </section>
@@ -672,13 +649,6 @@
       </dd>
     </dl>
 
-    <h2>Evidencia científica y referencias</h2>
-    <ul>
-      <li>ASPEN Guidelines for the Provision and Assessment of Nutrition Support Therapy in the Adult Critically Ill Patient.</li>
-      <li>ESPEN Guidelines on Clinical Nutrition in the Intensive Care Unit (2023).</li>
-      <li>ESPEN practical guideline on clinical nutrition in hospitalized patients with acute or chronic kidney disease (2024).</li>
-    </ul>
-
   </section>
 
   <aside class="card seo-panel" aria-label="Información del responsable editorial">
@@ -689,7 +659,7 @@
       evidencia para apoyar la evaluación del paciente crítico.
     </p>
     <p>
-      <time datetime="2026-07">Última actualización: julio de 2026</time>.
+      <time datetime="2026-11">Última actualización: noviembre de 2026</time>.
     </p>
   </aside>
 
@@ -712,9 +682,9 @@
 <script src="parenteral.js" defer></script>
 
 <script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('/sw.js');
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
   });
 }
 </script>
