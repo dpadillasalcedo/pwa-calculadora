@@ -226,6 +226,19 @@ h1, h2, h3 {
   color: var(--ink);
 }
 
+.score-ref {
+  margin: 1rem 0 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.score-ref a {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -397,20 +410,9 @@ hr {
   flex-direction: column;
 }
 
-#contenidoTablasDriveRespiratorio.collapsible-box {
-  max-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition: max-height .4s ease, opacity .3s ease, margin-top .3s ease;
-}
-
-#contenidoTablasDriveRespiratorio.collapsible-box.active {
-  max-height: 8000px;
-  opacity: 1;
-  margin-top: 20px;
-}
-
 #contenidoTablasDriveRespiratorio {
+  display: block;
+  margin-top: 8px;
   color: var(--muted);
   line-height: 1.75;
 }
