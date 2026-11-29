@@ -6,13 +6,12 @@
   ========================== -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google-adsense-account" content="ca-pub-2985318585101906" />
 
   <title>Vancomicina y betalactámicos en UCI | Critical Care Tools</title>
 
   <meta
     name="description"
-    content="Calculadora de vancomicina en infusión continua y tabla de betalactámicos para cuidados intensivos. Herramientas de apoyo clínico para profesionales."
+    content="Calculadora basada en evidencia de vancomicina en infusión continua y guía de administración en infusión extendida/continua de betalactámicos para cuidados intensivos."
   />
 
   <meta
@@ -26,13 +25,14 @@
   <!-- Preconnect & Preload para optimización de carga -->
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
-  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
   <link rel="preload" href="/calculadoras/infusion-farmacos/farmacos.css?v=3" as="style" />
 
   <!-- =========================
        CANONICAL Y HREFLANG
   ========================== -->
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+
   <link rel="canonical" href="https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacos.html" />
 
   <link rel="alternate" hreflang="es" href="https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacos.html" />
@@ -40,65 +40,19 @@
   <link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/" />
 
   <!-- =========================
-       OPEN GRAPH & TWITTER
-  ========================== -->
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="es_ES" />
-  <meta property="og:locale:alternate" content="en_US" />
-  <meta property="og:site_name" content="Critical Care Tools" />
-  <meta property="og:title" content="Calculadora de Vancomicina UCI | Dosis e Infusión Continua" />
-  <meta
-    property="og:description"
-    content="Herramienta clínica para calcular dosis orientativa de vancomicina en infusión continua en UCI."
-  />
-  <meta property="og:url" content="https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacos.html" />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Calculadora de Vancomicina UCI | Dosis e Infusión Continua" />
-  <meta
-    name="twitter:description"
-    content="Calculadora clínica para estimar dosis de vancomicina en infusión continua con ajuste por función renal."
-  />
-
-  <!-- =========================
-       PWA
-  ========================== -->
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-
-  <!-- =========================
        CSS
   ========================== -->
   <link rel="stylesheet" href="/calculadoras/infusion-farmacos/farmacos.css?v=3" />
 
-  
-  <script id="cookieyes" type="text/javascript" src="https://cdn-cookieyes.com/client_data/d895ae9ef0cf6d2de45bbe28/script.js"></script>
-
   <!-- =========================
-       GOOGLE ANALYTICS GA4 (Corregido: 'granted')
+       GOOGLE ANALYTICS GA4
   ========================== -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQREHQ56Q4"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', {
-      'analytics_storage': 'granted',
-      'ad_storage': 'denied',
-      'ad_user_data': 'denied',
-      'ad_personalization': 'denied'
-    });
     gtag('js', new Date());
     gtag('config', 'G-WQREHQ56Q4', { send_page_view: true, transport_type: 'beacon' });
-  </script>
-
-  <!-- =========================
-       ADSENSE
-  ========================== -->
-  <script async
-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2985318585101906"
-    crossorigin="anonymous">
   </script>
 
   <!-- =========================
@@ -129,13 +83,13 @@
   {
     "@context": "https://schema.org",
     "@type": "MedicalWebPage",
-    "name": "Calculadora de Vancomicina en Infusión Continua",
+    "name": "Calculadora de Vancomicina en Infusión Continua y Betalactámicos UCI",
     "url": "https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacos.html",
     "inLanguage": "es",
-    "description": "Herramienta clínica para calcular dosis orientativa de vancomicina en UCI ajustada por función renal, peso y meta de vancocinemia.",
+    "description": "Herramienta clínica basada en evidencia para calcular dosis orientativa de vancomicina en infusión continua y consultar administración en infusión extendida o continua de betalactámicos en UCI.",
     "about": {
       "@type": "Drug",
-      "name": "Vancomicina"
+      "name": "Vancomicina y betalactámicos"
     },
     "audience": {
       "@type": "MedicalAudience",
@@ -243,44 +197,41 @@
        BREADCRUMB
   ========================== -->
   <nav class="breadcrumb" aria-label="Navegación de migas de pan">
-    <ol itemscope itemtype="https://schema.org/BreadcrumbList" style="list-style: none; padding: 0; margin: 0; display: flex; gap: 0.5rem;">
-      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <a href="https://criticalcaretools.com/" itemprop="item"><span itemprop="name">Inicio</span></a>
-        <meta itemprop="position" content="1" />
+    <ol style="list-style: none; padding: 0; margin: 0; display: flex; gap: 0.5rem;">
+      <li>
+        <a href="https://criticalcaretools.com/">Inicio</a>
+        <span aria-hidden="true">›</span>
       </li>
-      <span aria-hidden="true">›</span>
-      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <span itemprop="name" aria-current="page">Infusión de fármacos</span>
-        <meta itemprop="position" content="2" />
+      <li>
+        <span aria-current="page">Infusión de fármacos</span>
       </li>
     </ol>
   </nav>
 
   <header class="app-header">
-    <span class="page-eyebrow">HERRAMIENTAS CLÍNICAS / FARMACOLOGÍA</span>
-    <h1>Calculadora de vancomicina en infusión continua</h1>
+    <span class="page-eyebrow">HERRAMIENTAS CLÍNICAS BASADAS EN EVIDENCIA / FARMACOLOGÍA</span>
+    <h1>Calculadora de vancomicina en infusión continua y betalactámicos</h1>
     <p class="subtitle">
-      Herramienta orientativa para estimar dosis de vancomicina en pacientes críticos,
-      considerando función renal, peso y meta de vancocinemia.
+      Herramientas clínicas para estimar dosis orientativa de vancomicina en infusión continua
+      y consultar parámetros de reconstitución, dilución, estabilidad e infusión extendida o
+      continua de betalactámicos en pacientes críticos adultos.
     </p>
   </header>
 
   <section class="panel seo-panel">
-    <h2>Uso de vancomicina en cuidados intensivos</h2>
+    <h2>Farmacocinética y optimización antimicrobiana en UCI</h2>
 
     <p>
-      La vancomicina es un antibiótico glicopéptido utilizado en infecciones graves por
-      bacterias Gram positivas, especialmente cuando existe sospecha o confirmación de
-      <strong>Staphylococcus aureus resistente a meticilina</strong>. En el paciente crítico,
-      su dosificación puede ser compleja por los cambios en volumen de distribución,
-      función renal, estado hemodinámico y exposición antibiótica requerida.
+      En el paciente crítico, la farmacocinética de vancomicina y betalactámicos puede alterarse
+      de forma marcada por sepsis, shock, aumento del volumen de distribución, hipoalbuminemia,
+      aclaramiento renal aumentado o lesión renal aguda. Optimizar la exposición antimicrobiana
+      desde las primeras horas es clave para alcanzar metas PK/PD sin exceder límites de toxicidad.
     </p>
 
     <p>
-      Esta calculadora está diseñada como herramienta educativa y de apoyo clínico para
-      estimar dosis orientativas en infusión continua. Sus resultados deben interpretarse
-      siempre junto con la evolución clínica, los niveles plasmáticos, la función renal y
-      las recomendaciones institucionales.
+      Estas herramientas tienen fines educativos y de apoyo clínico. Deben interpretarse junto
+      con el monitoreo terapéutico de fármacos (TDM), función renal dinámica, foco infeccioso,
+      microorganismo y protocolos institucionales.
     </p>
   </section>
 
@@ -306,6 +257,10 @@
     <p class="note">
       Basado en estimación de función renal mediante MDRD y objetivo de vancocinemia.
       Uso educativo. No reemplaza monitoreo terapéutico, guías clínicas ni criterio médico.
+    </p>
+
+    <p class="clinical-scope">
+      <strong>Función clínica y aplicación:</strong> Se aplica en pacientes adultos críticos con sospecha o confirmación de infección grave por cocos Gram positivos (como <em>Staphylococcus aureus</em> resistente a meticilina) para estimar una dosis de carga inicial (25 mg/kg, máximo 2 g) y una dosis orientativa de mantenimiento en infusión continua de 24 h según eGFR estimado (MDRD) y concentración meta. Requiere control de vancocinemia y reevaluación ante cambios renales o terapia de reemplazo renal.
     </p>
 
     <div class="grid-2">
@@ -354,6 +309,10 @@
       <div id="res-notas" class="note" aria-live="polite"></div>
     </div>
 
+    <p class="score-ref">
+      Guía / referencia clínica: Rybak MJ, Le J, Lodise TP, et al. Therapeutic monitoring of vancomycin for serious methicillin-resistant <em>Staphylococcus aureus</em> infections: a revised consensus guideline and review by ASHP, IDSA, PIDS, and SIDP. <em>Am J Health Syst Pharm</em>. 2020;77(11):835–864 (<a href="https://pubmed.ncbi.nlm.nih.gov/32191793/" target="_blank" rel="noopener noreferrer">PubMed 32191793</a>); Levey AS, et al. MDRD glomerular filtration rate estimation.
+    </p>
+
   </section>
 
   <!-- =========================
@@ -369,6 +328,10 @@
         </p>
       </div>
     </div>
+
+    <p class="clinical-scope">
+      <strong>Función clínica y aplicación:</strong> Se consulta en UCI o salas de internación para verificar solventes, concentraciones máximas, estabilidad físico-química a temperatura ambiente, compatibilidad con infusión extendida o continua (optimización del tiempo libre por encima de la CMI, $f\text{T} > \text{CMI}$) y dosis/tiempos de infusión de carga. Verificar siempre ficha técnica local y estabilidad real de cada dilución.
+    </p>
 
     <div class="tabla-controles">
 
@@ -747,6 +710,10 @@
 
     </div>
 
+    <p class="score-ref">
+      Referencia / consenso clínico: Abdul-Aziz MH, Alffenaar JC, Bassetti M, et al. Antimicrobial therapeutic drug monitoring in critically ill adult patients: a position paper. <em>Intensive Care Med</em>. 2020 (<a href="https://pubmed.ncbi.nlm.nih.gov/32383061/" target="_blank" rel="noopener noreferrer">PubMed 32383061</a>); Dulhunty JM, et al. Continuous vs intermittent beta-lactam infusion in critically ill patients (BLING III). <em>JAMA</em>. 2024 (<a href="https://pubmed.ncbi.nlm.nih.gov/38832693/" target="_blank" rel="noopener noreferrer">PubMed 38832693</a>).
+    </p>
+
   </section>
 
   <!-- =========================
@@ -825,13 +792,6 @@
       </dd>
     </dl>
 
-    <h2>Evidencia científica y referencias</h2>
-    <ul>
-      <li>Rybak MJ, Le J, Lodise TP, et al. Therapeutic monitoring of vancomycin for serious methicillin-resistant Staphylococcus aureus infections: a revised consensus guideline. Am J Health Syst Pharm. 2020.</li>
-      <li>IDSA. Clinical practice guidelines for the treatment of methicillin-resistant Staphylococcus aureus infections.</li>
-      <li>ASHP. Guidelines and consensus recommendations on vancomycin therapeutic monitoring.</li>
-    </ul>
-
   </section>
 
   <aside class="panel seo-panel" aria-label="Información del responsable editorial">
@@ -842,7 +802,7 @@
       evidencia para apoyar la evaluación y el tratamiento del paciente crítico.
     </p>
     <p>
-      <time datetime="2026-07">Última actualización: julio de 2026</time>.
+      <time datetime="2026-11">Última actualización: noviembre de 2026</time>.
     </p>
   </aside>
 
@@ -864,6 +824,7 @@
 </footer>
 
 <script src="./farmacos.js" defer></script>
+<script src="./farmacoteca.js" defer></script>
 
 <script>
 if ('serviceWorker' in navigator) {
