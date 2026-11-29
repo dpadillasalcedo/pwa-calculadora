@@ -7,11 +7,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Calculadoras SOFA-1, SOFA-2, APACHE II y SAPS II | UCI</title>
+  <title>Calculadora SAPS II, SOFA-2, APACHE II y SOFA-1 | UCI</title>
 
   <meta
     name="description"
-    content="Calculadoras clínicas basadas en evidencia de SOFA-1, SOFA-2, APACHE II, SAPS II, CLIF-SOFA, PESI, TEP AHA/ACC y PLASMIC para medicina crítica y cuidados intensivos."
+    content="Calculadoras clínicas de SAPS II, SOFA-2, SOFA-1, APACHE II, CLIF-SOFA / ACLF, PESI, TEP AHA/ACC 2026 y PLASMIC score para medicina crítica y urgencias."
   />
 
   <meta
@@ -21,7 +21,7 @@
   <meta name="author" content="Critical Care Tools" />
   <meta name="theme-color" content="#102b40" />
 
-  <!-- Preconnect & Preload para optimización de carga -->
+  <!-- Preconnect, DNS-prefetch & Preload para optimización de carga -->
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
   <link rel="preload" href="/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.css" as="style" />
@@ -30,6 +30,9 @@
        CANONICAL Y HREFLANG
   ========================== -->
   <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
   <link
     rel="canonical"
@@ -102,7 +105,7 @@
   {
     "@context": "https://schema.org",
     "@type": "MedicalWebPage",
-    "name": "Sistemas de puntuación en cuidados intensivos: SOFA-1, SOFA-2, APACHE II, SAPS II y escalas clínicas",
+    "name": "Sistemas de puntuación en cuidados intensivos: SAPS II, SOFA-2, SOFA-1, APACHE II y escalas clínicas",
     "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.html",
     "inLanguage": "es",
     "description": "Calculadoras clínicas basadas en evidencia para evaluar disfunción orgánica, gravedad y riesgo en cuidados intensivos y urgencias.",
@@ -124,6 +127,24 @@
       "name": "Critical Care Tools",
       "url": "https://criticalcaretools.com/"
     }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Escalas clínicas y pronósticas en UCI",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "SOFA-1", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.html#sofa-clasico" },
+      { "@type": "ListItem", "position": 2, "name": "SOFA-2", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.html#sofa-actualizado" },
+      { "@type": "ListItem", "position": 3, "name": "CLIF-SOFA y ACLF", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.html#clif-sofa-aclf" },
+      { "@type": "ListItem", "position": 4, "name": "APACHE II", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.html#apache-ii" },
+      { "@type": "ListItem", "position": 5, "name": "SAPS II", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.html#saps-ii" },
+      { "@type": "ListItem", "position": 6, "name": "Índice PESI y riesgo TEP", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.html#tep-risk" },
+      { "@type": "ListItem", "position": 7, "name": "TEP AHA/ACC 2026", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.html#tep-risk-aha-acc-2026" },
+      { "@type": "ListItem", "position": 8, "name": "PLASMIC Score", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.html#plasmic" }
+    ]
   }
   </script>
 
@@ -209,7 +230,7 @@
   <header class="app-header">
     <span class="page-eyebrow">HERRAMIENTAS CLÍNICAS BASADAS EN EVIDENCIA / ESCALAS</span>
     <h1>Calculadoras de gravedad, disfunción orgánica y riesgo en UCI</h1>
-    <p class="subtitle">Calculadoras clínicas de SOFA-1, SOFA-2, APACHE II, SAPS II, CLIF-SOFA / ACLF, PESI, estratificación TEP AHA/ACC 2026 y PLASMIC score para medicina crítica y urgencias.</p>
+    <p class="subtitle">Calculadoras clínicas de SAPS II, SOFA-2, SOFA-1, APACHE II, CLIF-SOFA / ACLF, PESI, estratificación TEP AHA/ACC 2026 y PLASMIC score para medicina crítica y urgencias.</p>
   </header>
 
   <section class="intro">
@@ -407,7 +428,7 @@
     <div id="sofa_breakdown" class="note" style="display:none;" aria-live="polite"></div>
 
     <p class="score-ref">
-      Estudio / referencia de actualización: Actualización SOFA-2 en <em>JAMA</em>.
+      Estudio / referencia de actualización: Ranzani OT, Singer M, Salluh JIF, et al. Development and Validation of the Sequential Organ Failure Assessment (SOFA)-2 Score. <em>JAMA</em>. 2025;334(23):2090–2103.
       <a href="https://jamanetwork.com/journals/jama/fullarticle/2840822" target="_blank" rel="noopener noreferrer">JAMA Full Article (2840822)</a>.
     </p>
   </section>
@@ -1224,10 +1245,9 @@
       <p><strong>Score 6 or 7</strong> – high risk of severe ADAMTS13 deficiency</p>
     </div>
 
-    <p class="reference">
-      Estudio de derivación y validación: Bendapudi PK, Hurwitz S, Fry A, et al. Derivation and external validation
-      of the PLASMIC score for rapid assessment of adults with thrombotic
-      microangiopathies: a cohort study. Lancet Haematol. 2017;4(4):e157–e164.
+    <p class="score-ref">
+      Estudio de derivación y validación: Bendapudi PK, Hurwitz S, Fry A, et al. Derivation and external validation of the PLASMIC score for rapid assessment of adults with thrombotic microangiopathies: a cohort study. <em>Lancet Haematol</em>. 2017;4(4):e157–e164.
+      <a href="https://pubmed.ncbi.nlm.nih.gov/28285848/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 28285848)</a>.
     </p>
   </section>
 
@@ -1266,7 +1286,7 @@
       (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9813844/" target="_blank" rel="noopener noreferrer">PMC9813844</a>)
       valora fallo multiorgánico en hepatopatía crónica agudizada; <strong>PESI</strong> (<a href="https://pubmed.ncbi.nlm.nih.gov/16020800/" target="_blank" rel="noopener noreferrer">PubMed 16020800</a>) y la
       clasificación <strong>AHA/ACC 2026</strong> (<a href="https://professional.heart.org/en/science-news/2026-guideline-for-the-evaluation-and-management-of-acute-pulmonary-embolism-in-adults" target="_blank" rel="noopener noreferrer">AHA/ACC 2026</a>) estratifican el riesgo en TEP agudo; y
-      <strong>PLASMIC</strong> estima el riesgo de deficiencia grave de ADAMTS13 en adultos con
+      <strong>PLASMIC</strong> (<a href="https://pubmed.ncbi.nlm.nih.gov/28285848/" target="_blank" rel="noopener noreferrer">PubMed 28285848</a>) estima el riesgo de deficiencia grave de ADAMTS13 en adultos con
       sospecha de microangiopatía trombótica.
     </p>
 
@@ -1301,7 +1321,7 @@
       Cuidados Intensivos.
     </p>
     <p>
-      <time datetime="2026-07">Última actualización: Noviembre de 2026</time>.
+      <time datetime="2026-11">Última actualización: Noviembre de 2026</time>.
     </p>
   </aside>
 
@@ -1311,7 +1331,11 @@
 
 <footer class="site-footer">
   <nav class="footer-nav" aria-label="Enlaces del pie de página">
+    <a href="/referencias-bibliograficas/bibliografia.html">Bibliografía</a>
+    <span aria-hidden="true">·</span>
     <a href="/privacidad-cookies/privacidad.html">Política de privacidad</a>
+    <span aria-hidden="true">·</span>
+    <a href="/legal/aviso-legal.html">Aviso legal</a>
   </nav>
 
   <p>
@@ -1324,9 +1348,9 @@
 <script src="/assets/js/analytics-clinical.js" defer></script>
 
 <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/sw.js');
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/service-worker.js").catch(function () {});
     });
   }
 </script>
