@@ -1,11 +1,24 @@
-/* =========================================================
-   aviso-legal.js
-   JS mínimo – preparado para futuras extensiones
-========================================================= */
+(() => {
+  "use strict";
 
-document.addEventListener("DOMContentLoaded", () => {
-  // Placeholder para futuras acciones:
-  // - tracking de aceptación
-  // - scroll a secciones
-  // - versionado del aviso legal
-});
+  document.addEventListener("DOMContentLoaded", () => {
+    /* =========================
+       Año dinámico en footer
+    ========================= */
+    const yearEl = document.getElementById("year");
+    if (yearEl) {
+      yearEl.textContent = String(new Date().getFullYear());
+    }
+
+    /* =========================
+       Foco accesible al navegar por #anclas
+    ========================= */
+    if (window.location.hash) {
+      const target = document.querySelector(window.location.hash);
+      if (target) {
+        target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+      }
+    }
+  });
+})();
