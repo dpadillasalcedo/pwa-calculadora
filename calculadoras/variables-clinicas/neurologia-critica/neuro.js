@@ -36,146 +36,137 @@
       el.innerHTML = html;
     };
 
+    /* =========================================================
+       CAM-ICU
+    ========================================================= */
+    function resetCAMICU() {
+      ["cam_step1", "cam_step2", "cam_step3", "cam_step4"].forEach((id) => {
+        const el = $(id);
+        if (el) el.value = "";
+      });
 
-function resetCAMICU() {
-  ["cam_step1","cam_step2","cam_step3","cam_step4"].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.value = "";
-  });
+      $("card_step2")?.classList.add("hidden");
+      $("cam_step3_wrap")?.classList.add("hidden");
+      $("cam_step4_wrap")?.classList.add("hidden");
+      $("cam_wait")?.classList.add("hidden");
 
-  document.getElementById("card_step2")?.classList.add("hidden");
-  document.getElementById("cam_step3_wrap")?.classList.add("hidden");
-  document.getElementById("cam_step4_wrap")?.classList.add("hidden");
-  document.getElementById("cam_wait")?.classList.add("hidden");
+      setResultBox("resultadoCAMICU");
+      setHTML("interpretacionCAMICU");
+    }
 
-  document.getElementById("resultadoCAMICU").innerHTML = "";
-  document.getElementById("interpretacionCAMICU").innerHTML = "";
-}
+    function evaluarCAMICU() {
+      const s1 = $("cam_step1")?.value;
+      const s2 = $("cam_step2")?.value;
+      const s3 = $("cam_step3")?.value;
+      const s4 = $("cam_step4")?.value;
 
-function evaluarCAMICU() {
-  const s1 = document.getElementById("cam_step1")?.value;
-  const s2 = document.getElementById("cam_step2")?.value;
-  const s3 = document.getElementById("cam_step3")?.value;
-  const s4 = document.getElementById("cam_step4")?.value;
+      const card2 = $("card_step2");
+      const step3Wrap = $("cam_step3_wrap");
+      const step4Wrap = $("cam_step4_wrap");
+      const wait = $("cam_wait");
+      const resultado = $("resultadoCAMICU");
+      const interpretacion = $("interpretacionCAMICU");
 
-  const card2 = document.getElementById("card_step2");
-  const step3Wrap = document.getElementById("cam_step3_wrap");
-  const step4Wrap = document.getElementById("cam_step4_wrap");
-  const wait = document.getElementById("cam_wait");
-  const resultado = document.getElementById("resultadoCAMICU");
-  const interpretacion = document.getElementById("interpretacionCAMICU");
+      if (!resultado || !interpretacion) return;
 
-  resultado.innerHTML = "";
-  interpretacion.innerHTML = "";
+      resultado.innerHTML = "";
+      interpretacion.innerHTML = "";
 
-  if (!s1) {
-    card2?.classList.add("hidden");
-    step3Wrap?.classList.add("hidden");
-    step4Wrap?.classList.add("hidden");
-    wait?.classList.add("hidden");
-    return;
-  }
+      if (!s1) {
+        card2?.classList.add("hidden");
+        step3Wrap?.classList.add("hidden");
+        step4Wrap?.classList.add("hidden");
+        wait?.classList.add("hidden");
+        return;
+      }
 
-  if (s1 === "0") {
-    card2?.classList.add("hidden");
-    step3Wrap?.classList.add("hidden");
-    step4Wrap?.classList.add("hidden");
-    wait?.classList.add("hidden");
+      if (s1 === "0") {
+        card2?.classList.add("hidden");
+        step3Wrap?.classList.add("hidden");
+        step4Wrap?.classList.add("hidden");
+        wait?.classList.add("hidden");
 
-    resultado.innerHTML = "<strong>CAM-ICU:</strong> Negativo.";
-    resultado.className = "resultado result-ok";
-    interpretacion.innerHTML =
-      "Paso 1 negativo. Sin inicio agudo o curso fluctuante: delirium descartado.";
-    return;
-  }
+        resultado.innerHTML = "<strong>CAM-ICU:</strong> Negativo.";
+        resultado.className = "resultado result-ok";
+        interpretacion.innerHTML =
+          "Paso 1 negativo. Sin inicio agudo o curso fluctuante: delirium descartado.";
+        return;
+      }
 
-  card2?.classList.remove("hidden");
+      card2?.classList.remove("hidden");
 
-  if (!s2) {
-    step3Wrap?.classList.add("hidden");
-    step4Wrap?.classList.add("hidden");
-    wait?.classList.remove("hidden");
-    return;
-  }
+      if (!s2) {
+        step3Wrap?.classList.add("hidden");
+        step4Wrap?.classList.add("hidden");
+        wait?.classList.remove("hidden");
+        return;
+      }
 
-  wait?.classList.add("hidden");
+      wait?.classList.add("hidden");
 
-  if (s2 === "0") {
-    step3Wrap?.classList.add("hidden");
-    step4Wrap?.classList.add("hidden");
+      if (s2 === "0") {
+        step3Wrap?.classList.add("hidden");
+        step4Wrap?.classList.add("hidden");
 
-    resultado.innerHTML = "<strong>CAM-ICU:</strong> Negativo.";
-    resultado.className = "resultado result-ok";
-    interpretacion.innerHTML =
-      "Paso 2 negativo. Sin inatención: delirium descartado.";
-    return;
-  }
+        resultado.innerHTML = "<strong>CAM-ICU:</strong> Negativo.";
+        resultado.className = "resultado result-ok";
+        interpretacion.innerHTML =
+          "Paso 2 negativo. Sin inatención: delirium descartado.";
+        return;
+      }
 
-  step3Wrap?.classList.remove("hidden");
+      step3Wrap?.classList.remove("hidden");
 
-  if (!s3) {
-    step4Wrap?.classList.add("hidden");
-    return;
-  }
+      if (!s3) {
+        step4Wrap?.classList.add("hidden");
+        return;
+      }
 
-  if (s3 === "1") {
-    step4Wrap?.classList.add("hidden");
+      if (s3 === "1") {
+        step4Wrap?.classList.add("hidden");
 
-    resultado.innerHTML = "<strong>CAM-ICU:</strong> Positivo.";
-    resultado.className = "resultado result-bad";
-    interpretacion.innerHTML =
-      "Paso 1 y Paso 2 positivos, con Paso 3 positivo: CAM-ICU positivo.";
-    return;
-  }
+        resultado.innerHTML = "<strong>CAM-ICU:</strong> Positivo.";
+        resultado.className = "resultado result-bad";
+        interpretacion.innerHTML =
+          "Paso 1 y Paso 2 positivos, con Paso 3 positivo: CAM-ICU positivo.";
+        return;
+      }
 
-  step4Wrap?.classList.remove("hidden");
+      step4Wrap?.classList.remove("hidden");
 
-  if (!s4) return;
+      if (!s4) return;
 
-  if (s4 === "1") {
-    resultado.innerHTML = "<strong>CAM-ICU:</strong> Positivo.";
-    resultado.className = "resultado result-bad";
-    interpretacion.innerHTML =
-      "Paso 1 y Paso 2 positivos, Paso 3 negativo y Paso 4 positivo: CAM-ICU positivo.";
-    return;
-  }
+      if (s4 === "1") {
+        resultado.innerHTML = "<strong>CAM-ICU:</strong> Positivo.";
+        resultado.className = "resultado result-bad";
+        interpretacion.innerHTML =
+          "Paso 1 y Paso 2 positivos, Paso 3 negativo y Paso 4 positivo: CAM-ICU positivo.";
+        return;
+      }
 
-  resultado.innerHTML = "<strong>CAM-ICU:</strong> Negativo.";
-  resultado.className = "resultado result-ok";
-  interpretacion.innerHTML =
-    "Paso 1 y Paso 2 positivos, pero Paso 3 y Paso 4 negativos: CAM-ICU negativo.";
-}
-
-document.getElementById("camicu")?.addEventListener("change", (e) => {
-  if (e.target.tagName === "SELECT" && e.target.id.startsWith("cam_step")) {
-    evaluarCAMICU();
-  }
-});
-
-document.getElementById("cam_reset")?.addEventListener("click", resetCAMICU);
-
-resetCAMICU();
-
-    
+      resultado.innerHTML = "<strong>CAM-ICU:</strong> Negativo.";
+      resultado.className = "resultado result-ok";
+      interpretacion.innerHTML =
+        "Paso 1 y Paso 2 positivos, pero Paso 3 y Paso 4 negativos: CAM-ICU negativo.";
+    }
 
     /* =========================================================
        NIHSS
        Clasificación automática:
        - NIHSS ≤ 4 -> ACV menor
          -> ACV menor con síntomas discapacitantes si:
-            * Hemianopsia homónima (n_3 === 2)
-            * Neglect (n_11 ≥ 1)
-            * Afasia (n_9 ≥ 1)
-            * Déficit motor contra gravedad (n_5x ≥ 2 o n_6x ≥ 2)
+            - Hemianopsia homónima (n_3 === 2)
+            - Neglect (n_11 ≥ 1)
+            - Afasia (n_9 ≥ 1)
+            - Déficit motor contra gravedad (n_5x ≥ 2 o n_6x ≥ 2)
        - NIHSS 5–15 -> ACV moderado
        - NIHSS > 15 -> ACV severo
     ========================================================= */
-
     function resetNIHSS() {
       [
-        "n_1a","n_1b","n_1c","n_2","n_3","n_4",
-        "n_5a","n_5b","n_6a","n_6b",
-        "n_7","n_8","n_9","n_10","n_11"
+        "n_1a", "n_1b", "n_1c", "n_2", "n_3", "n_4",
+        "n_5a", "n_5b", "n_6a", "n_6b",
+        "n_7", "n_8", "n_9", "n_10", "n_11"
       ].forEach((id) => {
         const el = $(id);
         if (el) el.value = "";
@@ -188,15 +179,13 @@ resetCAMICU();
     function calcularNIHSS() {
       let total = 0;
 
-      // suma SOLO dentro del panel NIHSS (robusto)
       document
         .querySelectorAll('#nihss select[id^="n_"]')
         .forEach((sel) => {
           const v = Number(sel.value);
-          if (Number.isFinite(v)) total += v;
+          if (sel.value !== "" && Number.isFinite(v)) total += v;
         });
 
-      // Discapacitantes (según tu definición)
       const hemianopsia = getSelectInt("n_3") === 2;
       const neglect = (getSelectInt("n_11") ?? 0) >= 1;
       const afasia = (getSelectInt("n_9") ?? 0) >= 1;
@@ -242,119 +231,75 @@ resetCAMICU();
     }
 
     /* =========================================================
-       INIT
+       GLASGOW COMA SCALE
     ========================================================= */
-    function init() {
-      // CAM-ICU: escuchar cambios dentro del panel
-      const camSection = $("camicu");
-      if (camSection) {
-        camSection.addEventListener("change", (e) => {
-          const t = e.target;
-          if (t && t.tagName === "SELECT" && t.id.startsWith("cam_step")) {
-            evaluarCAMICU();
+    function initGlasgow() {
+      const gcsEye = $("gcs_eye");
+      const gcsVerbal = $("gcs_verbal");
+      const gcsMotor = $("gcs_motor");
+      const gcsCalc = $("gcs_calc");
+      const gcsReset = $("gcs_reset");
+      const resultadoGCS = $("resultadoGCS");
+      const interpretacionGCS = $("interpretacionGCS");
+
+      if (gcsCalc) {
+        gcsCalc.addEventListener("click", () => {
+          const eye = parseInt(gcsEye?.value, 10);
+          const verbal = parseInt(gcsVerbal?.value, 10);
+          const motor = parseInt(gcsMotor?.value, 10);
+
+          if (Number.isNaN(eye) || Number.isNaN(verbal) || Number.isNaN(motor)) {
+            if (resultadoGCS) {
+              resultadoGCS.textContent = "Completar todas las variables.";
+              resultadoGCS.className = "resultado result-warn";
+            }
+            if (interpretacionGCS) interpretacionGCS.textContent = "";
+            return;
           }
+
+          const total = eye + verbal + motor;
+
+          if (resultadoGCS) {
+            resultadoGCS.textContent = `Glasgow total: ${total} (E${eye} V${verbal} M${motor})`;
+          }
+
+          let interpretacion = "";
+          let clase = "";
+
+          if (total >= 13) {
+            interpretacion = "Lesión leve.";
+            clase = "result-ok";
+          } else if (total >= 9) {
+            interpretacion = "Lesión moderada.";
+            clase = "result-warn";
+          } else {
+            interpretacion = "Lesión grave. Considerar protección de vía aérea.";
+            clase = "result-bad";
+          }
+
+          if (interpretacionGCS) interpretacionGCS.textContent = interpretacion;
+          if (resultadoGCS) resultadoGCS.className = `resultado ${clase}`;
         });
       }
 
-      // Botones CAM-ICU
-      $("cam_reset")?.addEventListener("click", resetCAMICU);
-
-      // Botones NIHSS
-      $("nihss_reset")?.addEventListener("click", resetNIHSS);
-      $("nihss_calc")?.addEventListener("click", calcularNIHSS);
-
-      // Exponer por si querés testear desde consola / onclick legacy
-      window.evaluarCAMICU = evaluarCAMICU;
-      window.resetCAMICU = resetCAMICU;
-      window.calcularNIHSS = calcularNIHSS;
-      window.resetNIHSS = resetNIHSS;
-
-      // Estado inicial
-      resetCAMICU();
-      resetNIHSS();
-
-      console.log("✅ neuro.js inicializado");
+      if (gcsReset) {
+        gcsReset.addEventListener("click", () => {
+          if (gcsEye) gcsEye.value = "";
+          if (gcsVerbal) gcsVerbal.value = "";
+          if (gcsMotor) gcsMotor.value = "";
+          if (resultadoGCS) {
+            resultadoGCS.textContent = "";
+            resultadoGCS.className = "resultado";
+          }
+          if (interpretacionGCS) interpretacionGCS.textContent = "";
+        });
+      }
     }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", init, { once: true });
-    } else {
-      init();
-    }
-
-  } catch (err) {
-    console.error("❌ Error crítico en neuro.js:", err);
-  }
-})();
-
-// ==========================
-// GLASGOW COMA SCALE
-// ==========================
-
-const gcsEye = document.getElementById("gcs_eye");
-const gcsVerbal = document.getElementById("gcs_verbal");
-const gcsMotor = document.getElementById("gcs_motor");
-const gcsCalc = document.getElementById("gcs_calc");
-const gcsReset = document.getElementById("gcs_reset");
-
-const resultadoGCS = document.getElementById("resultadoGCS");
-const interpretacionGCS = document.getElementById("interpretacionGCS");
-
-if (gcsCalc) {
-  gcsCalc.addEventListener("click", () => {
-
-    const eye = parseInt(gcsEye.value);
-    const verbal = parseInt(gcsVerbal.value);
-    const motor = parseInt(gcsMotor.value);
-
-    if (isNaN(eye) || isNaN(verbal) || isNaN(motor)) {
-      resultadoGCS.textContent = "Completar todas las variables.";
-      interpretacionGCS.textContent = "";
-      return;
-    }
-
-    const total = eye + verbal + motor;
-
-    resultadoGCS.textContent = `Glasgow total: ${total} (E${eye} V${verbal} M${motor})`;
-
-    let interpretacion = "";
-    let clase = "";
-
-    if (total >= 13) {
-      interpretacion = "Lesión leve.";
-      clase = "ok";
-    } else if (total >= 9) {
-      interpretacion = "Lesión moderada.";
-      clase = "warn";
-    } else {
-      interpretacion = "Lesión grave. Considerar protección de vía aérea.";
-      clase = "bad";
-    }
-
-    interpretacionGCS.textContent = interpretacion;
-    resultadoGCS.className = `resultado ${clase}`;
-  });
-}
-
-if (gcsReset) {
-  gcsReset.addEventListener("click", () => {
-    gcsEye.value = "";
-    gcsVerbal.value = "";
-    gcsMotor.value = "";
-    resultadoGCS.textContent = "";
-    interpretacionGCS.textContent = "";
-    resultadoGCS.className = "resultado";
-  });
-}
-
-
 
     /* =========================================================
        ICH SCORE · HEMORRAGIA INTRAPARENQUIMATOSA
     ========================================================= */
-
     function resetICH() {
-
       [
         "ich_gcs",
         "ich_volumen",
@@ -371,7 +316,6 @@ if (gcsReset) {
     }
 
     function calcularICH() {
-
       const gcs = getSelectInt("ich_gcs");
       const volumen = getSelectInt("ich_volumen");
       const ivh = getSelectInt("ich_ivh");
@@ -394,22 +338,7 @@ if (gcsReset) {
         return;
       }
 
-      let total = 0;
-
-      // GCS
-      total += gcs;
-
-      // Volumen hematoma
-      total += volumen;
-
-      // Hemorragia intraventricular
-      total += ivh;
-
-      // Origen infratentorial
-      total += infra;
-
-      // Edad
-      total += edad;
+      const total = gcs + volumen + ivh + infra + edad;
 
       let riesgo = "";
       let clase = "";
@@ -433,9 +362,52 @@ if (gcsReset) {
 
       setHTML(
         "interpretacionICH",
-        `
-        Escala pronóstica en hemorragia intracerebral espontánea.
-        Puntajes elevados se asocian con peor pronóstico funcional y mayor mortalidad.
-        `
+        "Escala pronóstica en hemorragia intracerebral espontánea. Puntajes elevados se asocian con peor pronóstico funcional y mayor mortalidad."
       );
     }
+
+    /* =========================================================
+       INIT
+    ========================================================= */
+    function init() {
+      const camSection = $("camicu");
+      if (camSection) {
+        camSection.addEventListener("change", (e) => {
+          const t = e.target;
+          if (t && t.tagName === "SELECT" && t.id.startsWith("cam_step")) {
+            evaluarCAMICU();
+          }
+        });
+      }
+
+      $("cam_reset")?.addEventListener("click", resetCAMICU);
+      $("nihss_reset")?.addEventListener("click", resetNIHSS);
+      $("nihss_calc")?.addEventListener("click", calcularNIHSS);
+      $("ich_calc")?.addEventListener("click", calcularICH);
+      $("ich_reset")?.addEventListener("click", resetICH);
+
+      initGlasgow();
+
+      window.evaluarCAMICU = evaluarCAMICU;
+      window.resetCAMICU = resetCAMICU;
+      window.calcularNIHSS = calcularNIHSS;
+      window.resetNIHSS = resetNIHSS;
+      window.calcularICH = calcularICH;
+      window.resetICH = resetICH;
+
+      resetCAMICU();
+      resetNIHSS();
+      resetICH();
+
+      console.log("✅ neuro.js inicializado");
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init, { once: true });
+    } else {
+      init();
+    }
+  } catch (err) {
+    console.error("❌ Error crítico en neuro.js:", err);
+  }
+})();
