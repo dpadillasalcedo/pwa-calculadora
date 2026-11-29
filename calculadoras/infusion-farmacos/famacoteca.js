@@ -2,23 +2,27 @@
   "use strict";
 
   /* =========================================================
-     TOGGLE FICHAS
+     TOGGLE DE FICHAS ("Ver ficha" / "Ocultar ficha")
   ========================================================= */
   document.addEventListener("click", (e) => {
     const btn = e.target.closest(".toggle-sheet");
     if (!btn) return;
 
     const card = btn.closest(".drug-card");
-    const sheet = card?.querySelector(".drug-sheet");
+    const sheet = card ? card.querySelector(".drug-sheet") : null;
     if (!sheet) return;
 
-    const isHidden = sheet.classList.toggle("hidden");
-    btn.setAttribute("aria-expanded", String(!isHidden));
-    btn.textContent = isHidden ? "Ver ficha" : "Ocultar ficha";
+    const ahoraOculto = sheet.classList.toggle("hidden");
+    btn.setAttribute("aria-expanded", String(!ahoraOculto));
+    btn.textContent = ahoraOculto ? "Ver ficha" : "Ocultar ficha";
+
+    if (!ahoraOculto) {
+      calcCard(card);
+    }
   });
 
   /* =========================================================
-     CALCULADORAS DE INFUSIÓN ESTÁNDAR
+     CÁLCULO EN TIEMPO REAL DE FICHAS ESTÁNDAR
   ========================================================= */
   document.addEventListener("input", (e) => {
     const card = e.target.closest(".drug-card");
@@ -31,10 +35,12 @@
   });
 
   function calcCard(card) {
+    if (!card) return;
     const type = card.dataset.calc;
-    if (!type || type === "custom") return;
+    if (!type || type === "custom" || type === "none") return;
 
-    const dil = card.querySelector(".dilucion")?.selectedOptions[0];
+    const selectDil = card.querySelector(".dilucion");
+    const dil = selectDil && selectDil.selectedOptions ? selectDil.selectedOptions[0] : null;
     if (!dil) return;
 
     const vel = parseFloat(card.querySelector(".velocidad")?.value);
@@ -89,7 +95,7 @@
   }
 
   /* =========================================================
-     CALCULADORAS PERSONALIZADAS: OSMÓTICOS Y TROMBOLÍTICOS
+     HELPERS Y CALCULADORAS PERSONALIZADAS
   ========================================================= */
   function num(id) {
     const el = document.getElementById(id);
@@ -103,17 +109,14 @@
     if (el) el.innerHTML = html;
   }
 
-  // 1. Solución fisiológica hipertónica al 3%
   function calcularNaCl3() {
     const presSelect = document.getElementById("nacl3_ampolla");
-    const opt = presSelect?.selectedOptions[0];
+    const opt = presSelect && presSelect.selectedOptions ? presSelect.selectedOptions[0] : null;
     const ampMeq = Number(opt?.dataset.meq || 33);
     const ampVol = Number(opt?.dataset.vol || 10);
     const ampLabel = opt?.textContent || "Ampolla NaCl 20% 10 mL (33 mEq)";
 
-    // Preparación estándar ~3% a partir de 450 mL SF 0.9% (66 mEq)
-    // Objetivo ~264 mEq en ~510 mL (≈ 3% / 513 mEq/L) -> faltan ~198 mEq
-    const meqNecesariosPrep = 264 - 66; // 198 mEq
+    const meqNecesariosPrep = 264 - 66;
     const numAmpollasStd = Math.round(meqNecesariosPrep / ampMeq);
     const meqTotalesPrep = 66 + numAmpollasStd * ampMeq;
     const volTotalPrep = 450 + numAmpollasStd * ampVol;
@@ -126,7 +129,6 @@
        <strong>Bolo osmótico rápido:</strong> 150 mL en 20 minutos (aporta aprox. ${((150 / volTotalPrep) * meqTotalesPrep).toFixed(1)} mEq de Na⁺).`
     );
 
-    // Carga lenta de sodio / reposición de déficit en 8 horas
     const peso = num("nacl3_peso");
     const naActual = num("nacl3_na_act");
     const naDeseado = num("nacl3_na_des");
@@ -148,7 +150,7 @@
     }
 
     const meq8h = ((naDeseado - naActual) * 0.6 * peso) / 3;
-    const meqBase500 = 77; // 500 mL SF 0.9%
+    const meqBase500 = 77;
     const meqExtra = Math.max(0, meq8h - meqBase500);
     const ampollasExtra = meqExtra / ampMeq;
     const ampollasRedondeadas = Math.round(ampollasExtra * 10) / 10;
@@ -164,11 +166,10 @@
     );
   }
 
-  // 2. Manitol 15% o 20%
   function calcularManitol() {
     const peso = num("mani_peso");
     const dosisKg = num("mani_dosis");
-    const concPct = num("mani_conc"); // 15 o 20
+    const concPct = num("mani_conc");
 
     if (peso === null || dosisKg === null || concPct === null || peso <= 0 || dosisKg <= 0) {
       setHTML("mani_out", "Ingrese peso (kg) y dosis deseada (0,25 a 1 g/kg).");
@@ -176,7 +177,7 @@
     }
 
     const gramos = peso * dosisKg;
-    const gPorMl = concPct / 100; // 20% -> 0.20 g/mL; 15% -> 0.15 g/mL
+    const gPorMl = concPct / 100;
     const ml = gramos / gPorMl;
 
     setHTML(
@@ -186,7 +187,6 @@
     );
   }
 
-  // 3. Alteplasa (rtPA)
   function calcularAlteplasa() {
     const indicacion = document.getElementById("alt_ind")?.value;
     const peso = num("alt_peso");
@@ -223,7 +223,6 @@
     }
   }
 
-  // 4. Tenecteplasa (TNK)
   function calcularTenecteplasa() {
     const indicacion = document.getElementById("tnk_ind")?.value;
     const peso = num("tnk_peso");
@@ -309,7 +308,6 @@
       filtrar();
     });
 
-    // Listeners de calculadoras personalizadas
     ["nacl3_ampolla", "nacl3_peso", "nacl3_na_act", "nacl3_na_des"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) {
