@@ -7,11 +7,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Calculadoras de Ventilación Mecánica UCI | PBW, Driving Pressure y PCO₂</title>
+  <title>Calculadora Driving Pressure y Ventilación Mecánica UCI | PBW y PCO₂</title>
 
   <meta
     name="description"
-    content="Calculadoras de ventilación mecánica basadas en evidencia para UCI: PBW, Driving Pressure y compliance estática del sistema respiratorio, ajuste de PCO₂, componente resistivo y presión transpulmonar dinámica."
+    content="Calculadoras de ventilación mecánica y driving pressure para UCI: peso corporal predicho (PBW), compliance estática, ajuste de PCO₂, componente resistivo, presión transpulmonar, P0.1 y POCC."
   />
 
   <meta
@@ -22,7 +22,7 @@
   <meta name="author" content="Critical Care Tools" />
   <meta name="theme-color" content="#102b40" />
 
-  <!-- Preconnect & Preload para optimización de carga -->
+  <!-- Preconnect, DNS-prefetch & Preload para optimización de carga -->
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
   <link rel="preload" href="/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.css?v=6" as="style" />
@@ -31,6 +31,9 @@
        CANONICAL Y HREFLANG
   ========================== -->
   <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
   <link
     rel="canonical"
@@ -134,6 +137,22 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Calculadoras de ventilación mecánica en UCI",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Peso corporal predicho (PBW)", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html#peso-predicho" },
+      { "@type": "ListItem", "position": 2, "name": "Ajuste de PCO₂", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html#ajuste-pco2" },
+      { "@type": "ListItem", "position": 3, "name": "Driving Pressure y compliance del sistema respiratorio", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html#driving-pressure" },
+      { "@type": "ListItem", "position": 4, "name": "Componente resistivo", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html#componente-resistivo" },
+      { "@type": "ListItem", "position": 5, "name": "Presión transpulmonar y mecánica respiratoria", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html#presion-transpulmonar" },
+      { "@type": "ListItem", "position": 6, "name": "P0.1 y POCC en ventilación mecánica", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html#tablas-drive-respiratorio" }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
       {
@@ -157,7 +176,7 @@
         "name": "¿Qué significa una compliance estática baja del sistema respiratorio?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "La compliance del sistema respiratorio es una medición estática que incluye tanto el pulmón como la caja torácica. Una compliance baja indica que se requiere mayor presión por unidad de volumen administrado, lo cual puede deberse a patología pulmonar (SDRA, edema, atelectasias) o de la pared torácica/abdominal (obesidad, hipertensión intraabdominal, derrame o alteraciones torácicas)."
+          "text": "La compliance del sistema respiratorio es una medición estática que incluye tanto el pulmón como la caja torácica. Una compliance baja indica que se genera más presión por unidad de volumen administrado, lo cual puede deberse a patología pulmonar (SDRA, edema, atelectasias) o de la pared torácica/abdominal (obesidad, hipertensión intraabdominal, derrame o alteraciones torácicas)."
         }
       },
       {
@@ -365,7 +384,7 @@
     <div id="resultadoPCO2Detalle" class="note" aria-live="polite"></div>
 
     <p class="score-ref">
-      Fundamento fisiológico: Relación inversa entre ventilación alveolar ($\dot{V}_A$) y $\text{PaCO}_2$ ($\text{PaCO}_2 \propto \dot{V}\text{CO}_2 / \dot{V}_A$) en fisiología respiratoria clínica; West JB, Luks AM. <em>West's Respiratory Physiology: The Essentials</em>. Wolters Kluwer.
+      Fundamento fisiológico: Relación inversa entre ventilación alveolar y PaCO₂ en fisiología respiratoria clínica; West JB, Luks AM. <em>West's Respiratory Physiology: The Essentials</em>. Wolters Kluwer.
     </p>
   </section>
 
@@ -753,7 +772,13 @@
 
 <footer class="site-footer">
   <nav class="footer-nav" aria-label="Enlaces del pie de página">
+    <a href="/referencias-bibliograficas/bibliografia.html">Bibliografía</a>
+    <span aria-hidden="true">·</span>
+    <a href="/legal/aviso-legal.html">Aviso legal</a>
+    <span aria-hidden="true">·</span>
     <a href="/privacidad-cookies/privacidad.html">Política de privacidad</a>
+    <span aria-hidden="true">·</span>
+    <a href="/">Inicio</a>
   </nav>
 
   <p>
@@ -767,11 +792,11 @@
 <script src="/assets/js/analytics-clinical.js" defer></script>
 
 <script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('/sw.js');
-  });
-}
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+    });
+  }
 </script>
 
 </body>
