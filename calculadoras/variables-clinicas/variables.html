@@ -5,14 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- SEO Básicos -->
-  <title>Variables Clínicas en UCI Basadas en Evidencia | Critical Care Tools</title>
-  <meta name="description" content="Variables clínicas basadas en evidencia para UCI: neurología crítica, ventilación mecánica, monitoreo hemodinámico, equilibrio ácido-base y sistemas de puntuación." />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <title>Variables Clínicas y Escalas UCI | Critical Care Tools</title>
+  <meta
+    name="description"
+    content="Calculadoras de variables clínicas y escalas UCI basadas en evidencia: ventilación mecánica, driving pressure, hemodinamia, ácido-base, anion gap y scores pronósticos."
+  />
+  <meta
+    name="robots"
+    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  />
   <meta name="author" content="Critical Care Tools" />
   <meta name="theme-color" content="#102b40" />
 
-  <!-- Preconnect & Preload para rendimiento -->
+  <!-- Preconnect, DNS-prefetch & Preload para rendimiento -->
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
   <link rel="preload" href="/calculadoras/variables-clinicas/variables.css" as="style" />
 
   <!-- Enlaces Canónicos y Multilenguaje -->
@@ -21,8 +28,11 @@
   <link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/calculadorasen/variablesen/variablesen.html" />
   <link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/" />
 
-  <!-- Recursos -->
+  <!-- PWA y Recursos -->
   <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="stylesheet" href="/calculadoras/variables-clinicas/variables.css" />
 
   <!-- Google tag (gtag.js) - Google Analytics 4 -->
@@ -31,7 +41,7 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-WQREHQ56Q4', { send_page_view: true });
+    gtag('config', 'G-WQREHQ56Q4', { send_page_view: true, transport_type: 'beacon' });
   </script>
 
   <!-- Datos Estructurados JSON-LD -->
@@ -68,6 +78,10 @@
       "@type": "MedicalSpecialty",
       "name": "Critical Care"
     },
+    "audience": {
+      "@type": "MedicalAudience",
+      "audienceType": "HealthcareProfessional"
+    },
     "isPartOf": {
       "@type": "WebSite",
       "name": "Critical Care Tools",
@@ -78,6 +92,46 @@
       "name": "Critical Care Tools",
       "url": "https://criticalcaretools.com/"
     }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Módulos de variables clínicas en UCI",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Neurología crítica",
+        "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/neurologia-critica/neuro.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Ventilación mecánica",
+        "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Monitoreo hemodinámico",
+        "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/monitoreo-hemodinamico/monitoreo.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Ácido-base y medio interno",
+        "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/estado-acido-base/acido-base.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "Sistemas de puntuación",
+        "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.html"
+      }
+    ]
   }
   </script>
 
@@ -169,11 +223,11 @@
       </nav>
 
       <header class="page-header">
-        <span class="eyebrow">HERRAMIENTAS CLÍNICAS / UCI</span>
+        <span class="eyebrow">HERRAMIENTAS CLÍNICAS BASADAS EN EVIDENCIA / UCI</span>
         <h1>Variables clínicas en cuidados intensivos</h1>
         <p class="subtitle">
           Calculadoras y recursos basados en evidencia para evaluar variables neurológicas,
-          ventilatorias, hemodinámicas, ácido-base y pronósticas en el paciente crítico.
+          ventilatorias, hemodinámicas, ácido-base y escalas pronósticas en el paciente crítico.
         </p>
       </header>
 
@@ -221,7 +275,7 @@
               <h3>Ventilación mecánica</h3>
               <p>
                 Índices de oxigenación y mecánica respiratoria (compliance, driving pressure,
-                potencia mecánica y protección pulmonar) en soporte ventilatorio invasivo.
+                potencia mecánica, P0.1, POCC y protección pulmonar) en soporte ventilatorio invasivo.
               </p>
             </a>
           </article>
@@ -232,7 +286,8 @@
               <h3>Monitoreo hemodinámico</h3>
               <p>
                 Parámetros de perfusión y función cardiovascular: presión arterial media, gasto y
-                volumen sistólico, resistencias vasculares y aporte/consumo de oxígeno.
+                volumen sistólico, resistencias vasculares, elastancia dinámica, acoplamiento
+                ventriculoarterial y aporte/consumo de oxígeno.
               </p>
             </a>
           </article>
@@ -242,8 +297,8 @@
               <div class="icon" aria-hidden="true">🩸</div>
               <h3>Ácido-base y medio interno</h3>
               <p>
-                Herramientas para análisis gasométrico, brecha aniónica, compensación esperada,
-                trastornos mixtos y alteraciones electrolíticas y osmóticas.
+                Herramientas para análisis gasométrico, brecha aniónica corregida por albúmina,
+                delta-delta, compensación esperada, trastornos mixtos y alteraciones electrolíticas y osmóticas.
               </p>
             </a>
           </article>
@@ -253,8 +308,8 @@
               <div class="icon" aria-hidden="true">📈</div>
               <h3>Sistemas de puntuación</h3>
               <p>
-                Escalas de disfunción orgánica, severidad y alerta clínica utilizadas en UCI y
-                urgencias, con atención a su población de validación y finalidad pronóstica.
+                Escalas de disfunción orgánica, severidad y pronóstico utilizadas en UCI y
+                urgencias (SOFA-2, SAPS II, APACHE II), con atención a su población de validación.
               </p>
             </a>
           </article>
@@ -344,12 +399,12 @@
       <aside class="about-mini" aria-label="Información editorial">
         <h2>Responsable editorial y revisión</h2>
         <p>
-          Contenido redactado y revisado por una médica residente de Medicina Crítica y Cuidados
-          Intensivos. Critical Care Tools elabora recursos educativos orientados a profesionales
-          de la salud con base en literatura científica y guías clínicas.
+          Contenido elaborado y revisado por un médico con formación en Medicina Crítica y
+          Cuidados Intensivos. Critical Care Tools elabora recursos educativos orientados a
+          profesionales de la salud con base en literatura científica y guías clínicas.
         </p>
         <p>
-          <time datetime="2026-07">Última actualización: julio de 2026</time>.
+          <time datetime="2026-11">Última actualización: noviembre de 2026</time>.
         </p>
       </aside>
     </main>
@@ -357,7 +412,9 @@
     <footer class="site-footer">
       <nav class="footer-nav" aria-label="Enlaces del pie de página">
         <a href="/">Inicio</a>
+        <a href="/referencias-bibliograficas/bibliografia.html">Bibliografía</a>
         <a href="/privacidad-cookies/privacidad.html">Política de privacidad</a>
+        <a href="/legal/aviso-legal.html">Aviso legal</a>
       </nav>
 
       <p>
@@ -366,5 +423,13 @@
       </p>
     </footer>
   </div>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
