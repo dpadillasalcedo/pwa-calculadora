@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /service-worker.js
+Disallow: /sw.js
 
-# Sitemap principal (multi-idioma EN + ES)
+Host: https://criticalcaretools.com
+
+# Sitemap principal (multi-idioma ES + EN)
 Sitemap: https://criticalcaretools.com/sitemap.xml
