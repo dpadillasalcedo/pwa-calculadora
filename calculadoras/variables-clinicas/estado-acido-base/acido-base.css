@@ -13,143 +13,305 @@ html {
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-    Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
-  background: #f8fafc;
-  color: #0f172a;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: #f6faf9;
+  color: #142b3b;
   line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* =========================
    VARIABLES
 ========================= */
 :root {
-  --primary: #020617;
-  --primary-soft: #0f172a;
-  --text-soft: #475569;
-  --muted: #64748b;
+  --navy: #102b40;
+  --deep: #0c2335;
+  --ink: #142b3b;
+  --muted: #546b79;
+  --teal: #056665;
+  --mint: #5de0d2;
+  --line: #d8e5e8;
+  --pale: #f3f8f8;
   --surface: #ffffff;
   --border: #e2e8f0;
   --radius: 14px;
-  --radius-lg: 22px;
+  --radius-lg: 15px;
   --shadow-sm: 0 6px 18px rgba(2, 6, 23, 0.05);
   --shadow-md: 0 14px 36px rgba(2, 6, 23, 0.08);
   --container: 960px;
 }
 
 /* =========================
-   LAYOUT
-========================= */
-.container {
-  width: min(100% - 2rem, var(--container));
-  margin-inline: auto;
-  padding: 1.2rem 0 2.5rem;
-}
-
-/* =========================
-   LINKS / NAV
+   LINKS / TOPBAR / BREADCRUMB
 ========================= */
 a {
-  color: var(--primary-soft);
+  color: inherit;
   text-decoration: none;
-  transition: 0.25s ease;
+  transition: 0.2s ease;
 }
 
-a:hover {
-  color: var(--primary);
-  text-decoration: underline;
-}
-
-.language-switcher,
-.breadcrumb {
-  font-size: 0.9rem;
-  color: var(--muted);
-  margin-bottom: 1rem;
-}
-
-.language-switcher a {
-  color: var(--muted);
-}
-
-.language-switcher a.active,
-.language-switcher .active {
-  color: var(--primary);
+.skip-link {
+  position: absolute;
+  top: -80px;
+  left: 16px;
+  z-index: 10;
+  padding: 10px 14px;
+  background: #fff;
+  color: var(--navy);
+  border-radius: 6px;
   font-weight: 600;
 }
 
+.skip-link:focus {
+  top: 12px;
+}
+
+.site-top {
+  background: var(--deep);
+  color: #fff;
+}
+
+.site-top .topbar {
+  width: min(calc(100% - 48px), 1160px);
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-inline: auto;
+  padding: 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  white-space: nowrap;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+.brand strong {
+  color: var(--mint);
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--mint);
+  border-radius: 10px;
+  color: var(--mint);
+  font-size: 26px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.top-nav > a {
+  color: #fff;
+  padding-block: 6px;
+}
+
+.top-nav > a:hover,
+.top-nav .language-switcher a:hover {
+  color: var(--mint);
+}
+
+.top-nav .language-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 13px;
+  border: 1px solid #ffffff50;
+  border-radius: 100px;
+  color: #fff;
+}
+
+.top-nav .language-switcher a[aria-current] {
+  color: var(--mint);
+  font-weight: 750;
+}
+
+main.container {
+  width: min(calc(100% - 48px), var(--container));
+  margin-inline: auto;
+  padding: 28px 0 65px;
+}
+
 .breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  font-size: 0.875rem;
+  color: var(--muted);
   margin-bottom: 1.5rem;
 }
 
 .breadcrumb a {
-  color: var(--text-soft);
+  color: var(--teal);
 }
 
-.breadcrumb span:last-child {
-  color: var(--primary);
-  font-weight: 600;
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb [aria-current] {
+  color: var(--ink);
+  font-weight: 650;
 }
 
 /* =========================
-   HEADER
+   HEADER & ÍNDICE
 ========================= */
+.page-eyebrow {
+  display: block;
+  color: var(--teal);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
 .app-header {
   margin-bottom: 2rem;
 }
 
 .app-header h1 {
-  font-size: clamp(2rem, 4vw, 2.6rem);
+  font-size: clamp(2.2rem, 4.7vw, 3.6rem);
   font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  margin: 0 0 0.7rem;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 14px 0 0.8rem;
+  color: var(--navy);
 }
 
 .subtitle,
 .seo-intro {
-  color: var(--text-soft);
+  color: var(--muted);
   font-size: 1.05rem;
-  max-width: 780px;
+  max-width: 820px;
+}
+
+.calculator-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0 0 30px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.calculator-nav a {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--teal);
+  font-size: 0.87rem;
+  font-weight: 700;
+}
+
+.calculator-nav a:hover {
+  border-color: var(--teal);
+  background: #e5f5f3;
 }
 
 /* =========================
-   TITLES
+   TITLES & BLOQUES CLÍNICOS
 ========================= */
 h2 {
   font-size: 1.45rem;
-  color: var(--primary);
-  margin-bottom: 0.9rem;
+  color: var(--navy);
+  margin: 0 0 0.9rem;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
 }
 
 h3 {
   font-size: 1.08rem;
-  color: var(--primary);
-  margin-top: 1.8rem;
+  color: var(--navy);
+  margin-top: 1.6rem;
   margin-bottom: 0.6rem;
 }
 
+h4 {
+  font-size: 0.98rem;
+  color: var(--navy);
+  margin: 1.1rem 0 0.35rem;
+}
+
+.clinical-scope {
+  margin: 0.75rem 0 1.15rem;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--teal);
+  border-radius: 0 10px 10px 0;
+  background: var(--pale);
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.clinical-scope strong {
+  color: var(--ink);
+}
+
+.score-ref {
+  margin: 1rem 0 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.score-ref a {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* =========================
-   PANEL
+   PANEL & FIELDSET
 ========================= */
 .panel {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: 1.6rem;
+  padding: clamp(22px, 3.5vw, 36px);
   margin-bottom: 1.6rem;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 8px 26px #1037470a;
+  scroll-margin-top: 24px;
 }
 
-.panel h2 {
-  margin-top: 0;
+fieldset {
+  margin-top: 1.2rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fbfdfd;
 }
 
-/* =========================
-   FORMULA BOX
-========================= */
+legend {
+  padding: 0 8px;
+  font-weight: 700;
+}
+
+legend h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
 .formula-box {
-  background: #f8fafc;
-  border: 1px solid #dbe4ee;
+  background: var(--pale);
+  border: 1px solid var(--line);
   border-radius: 10px;
   padding: 16px;
   margin-bottom: 20px;
@@ -173,7 +335,7 @@ h3 {
 }
 
 /* =========================
-   FORM
+   FORM & BUTTON
 ========================= */
 label {
   display: block;
@@ -181,56 +343,59 @@ label {
   margin-top: 0.8rem;
   margin-bottom: 0.3rem;
   font-weight: 600;
-  color: var(--primary-soft);
+  color: var(--ink);
 }
 
 input {
   width: 100%;
-  padding: 0.65rem;
-  border-radius: 10px;
-  border: 1px solid var(--border);
+  min-height: 44px;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #bacdd1;
   font-size: 0.95rem;
   background: #ffffff;
-  color: var(--primary);
+  color: var(--ink);
 }
 
 input:focus {
   outline: none;
-  border-color: #94a3b8;
-  box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.2);
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px #067e7d35;
 }
 
-/* =========================
-   BUTTON
-========================= */
 button {
   margin-top: 1rem;
   width: 100%;
-  padding: 0.75rem;
-  border-radius: 999px;
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
   border: none;
-  background: var(--primary);
-  color: white;
+  background: var(--teal);
+  color: #ffffff;
   font-size: 0.95rem;
   font-weight: 700;
   cursor: pointer;
-  transition: 0.25s ease;
+  transition: 0.2s ease;
 }
 
 button:hover {
-  transform: translateY(-2px);
+  background: #055554;
+  transform: translateY(-1px);
   box-shadow: var(--shadow-md);
 }
 
-/* =========================
-   RESULTADOS
-========================= */
 .result {
   margin-top: 1rem;
-  padding: 0.9rem;
+  padding: 0.9rem 1rem;
   border-radius: 10px;
-  background: #f1f5f9;
+  border-left: 3px solid var(--teal);
+  background: #edf8f6;
   font-weight: 600;
+}
+
+.result:empty,
+.note:empty {
+  display: none;
 }
 
 .note {
@@ -239,18 +404,26 @@ button:hover {
   color: var(--muted);
 }
 
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 1.5rem 0;
+}
+
 /* =========================
-   TABLAS
+   TABLAS & ALGORITMOS SIEMPRE VISIBLES
 ========================= */
 .table-wrapper {
   margin-bottom: 2rem;
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 .acid-base-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.9rem;
-  background: white;
+  background: var(--surface);
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
@@ -258,171 +431,92 @@ button:hover {
 
 .acid-base-table th,
 .acid-base-table td {
-  padding: 0.7rem;
-  border-bottom: 1px solid var(--border);
+  padding: 0.75rem;
+  border: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
 }
 
-.acid-base-table .section th {
-  background: #f1f5f9;
+.acid-base-table thead th {
+  background: #e5f5f3;
   font-weight: 700;
-  color: var(--primary);
+  color: var(--navy);
 }
 
-.acid-base-table .content td,
 .acid-base-table td {
-  color: var(--text-soft);
+  color: var(--muted);
+}
+
+.algorithm-content {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.algorithm-content h2 {
+  margin-top: 0;
+  margin-bottom: 0.85rem;
+}
+
+.algorithm-content h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.algorithm-content ul {
+  margin: 0.6rem 0 1rem 1.2rem;
+  padding: 0;
+}
+
+.algorithm-content li {
+  margin-bottom: 0.45rem;
 }
 
 /* =========================
-   SEO PANEL
+   SEO PANEL & FAQ
 ========================= */
 .seo-panel {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: clamp(1.6rem, 3vw, 2.4rem);
-  box-shadow: var(--shadow-sm);
+  padding: clamp(22px, 3.5vw, 36px);
+  box-shadow: 0 8px 26px #1037470a;
   margin-top: 2rem;
   margin-bottom: 2rem;
 }
 
 .seo-panel p {
-  color: var(--text-soft);
+  color: var(--muted);
   margin-bottom: 1rem;
-  line-height: 1.8;
+  line-height: 1.75;
   max-width: 840px;
 }
 
 .seo-panel strong {
-  color: var(--primary);
+  color: var(--ink);
 }
 
-/* =========================
-   COLLAPSIBLE ALGORITMOS
-========================= */
-.collapsible-box {
-  max-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition:
-    max-height 0.4s ease,
-    opacity 0.3s ease,
-    padding-top 0.3s ease,
-    margin-top 0.3s ease;
-}
-
-.collapsible-box.active {
-  max-height: 12000px;
-  opacity: 1;
-  margin-top: 1.2rem;
-}
-
-/* =========================
-   TOGGLE BUTTON
-========================= */
-.toggle-btn {
-  width: 100%;
-  padding: 0.85rem 1rem;
-  border: none;
-  border-radius: 14px;
-  background: var(--primary);
-  color: white;
-  font-size: 0.95rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    background 0.25s ease,
-    transform 0.2s ease,
-    box-shadow 0.25s ease;
-}
-
-.toggle-btn:hover {
-  background: var(--primary-soft);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-md);
-}
-
-/* =========================
-   CONTENIDO ALGORITMOS
-========================= */
-#contenidoAlgoritmoAlcalosis,
-#contenidoAlgoritmoHiponatremiaHipotonica {
-  color: var(--text-soft);
-  line-height: 1.75;
-}
-
-#contenidoAlgoritmoAlcalosis h2,
-#contenidoAlgoritmoHiponatremiaHipotonica h2 {
-  margin-top: 0;
-  margin-bottom: 1rem;
-  color: var(--primary);
-  font-size: 1.4rem;
-}
-
-#contenidoAlgoritmoAlcalosis h3,
-#contenidoAlgoritmoHiponatremiaHipotonica h3 {
-  margin-top: 1.6rem;
-  margin-bottom: 0.6rem;
-  color: var(--primary);
-  font-size: 1rem;
-}
-
-#contenidoAlgoritmoAlcalosis p,
-#contenidoAlgoritmoHiponatremiaHipotonica p {
-  margin: 0.7rem 0;
-}
-
-#contenidoAlgoritmoAlcalosis ul,
-#contenidoAlgoritmoHiponatremiaHipotonica ul {
-  margin: 0.7rem 0 1rem 1.2rem;
+.faq-list {
+  margin: 0;
   padding: 0;
 }
 
-#contenidoAlgoritmoAlcalosis li,
-#contenidoAlgoritmoHiponatremiaHipotonica li {
-  margin-bottom: 0.45rem;
+.faq-list dt {
+  margin-top: 20px;
 }
 
-/* =========================
-   TABLAS INTERNAS
-========================= */
-#contenidoAlgoritmoAlcalosis .acid-base-table,
-#contenidoAlgoritmoHiponatremiaHipotonica .acid-base-table {
-  margin-top: 1rem;
-  margin-bottom: 1.5rem;
+.faq-list dt h3 {
+  margin: 0 0 6px;
 }
 
-#contenidoAlgoritmoAlcalosis table,
-#contenidoAlgoritmoHiponatremiaHipotonica table {
-  width: 100%;
-  border-collapse: collapse;
-  background: white;
-  border-radius: 12px;
-  overflow: hidden;
+.faq-list dd {
+  margin: 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
 }
 
-#contenidoAlgoritmoAlcalosis th,
-#contenidoAlgoritmoAlcalosis td,
-#contenidoAlgoritmoHiponatremiaHipotonica th,
-#contenidoAlgoritmoHiponatremiaHipotonica td {
-  padding: 0.75rem;
-  border: 1px solid var(--border);
-  text-align: left;
-  vertical-align: top;
-}
-
-#contenidoAlgoritmoAlcalosis th,
-#contenidoAlgoritmoHiponatremiaHipotonica th {
-  background: #f1f5f9;
-  color: var(--primary);
-  font-weight: 700;
-}
-
-#contenidoAlgoritmoAlcalosis td,
-#contenidoAlgoritmoHiponatremiaHipotonica td {
-  color: var(--text-soft);
+.faq-list dd:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
 /* =========================
@@ -430,60 +524,46 @@ button:hover {
 ========================= */
 footer,
 .site-footer {
-  border-top: 1px solid var(--border);
-  padding: 2rem 0;
+  background: var(--deep);
+  color: #d2e0e5;
+  padding: 35px 20px;
   text-align: center;
+  font-size: 0.86rem;
 }
 
 .footer-nav {
-  margin-bottom: 0.7rem;
+  margin-bottom: 8px;
 }
 
 .footer-nav a {
-  font-weight: 600;
-  color: var(--primary);
-  text-decoration: none;
+  color: #d2e0e5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .footer-nav a:hover {
-  text-decoration: underline;
+  color: var(--mint);
 }
 
 footer p,
 .site-footer p {
-  font-size: 0.92rem;
-  color: var(--muted);
   margin: 0;
+  color: #d2e0e5;
 }
 
 /* =========================
-   ACCESSIBILITY
+   ACCESSIBILITY & RESPONSIVE
 ========================= */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible {
-  outline: 3px solid rgba(15, 23, 42, 0.25);
+  outline: 3px solid var(--teal);
   outline-offset: 3px;
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
 @media (max-width: 768px) {
-  .container {
-    width: min(100% - 1rem, var(--container));
-  }
-
   .app-header h1 {
-    font-size: 1.8rem;
-  }
-
-  .panel {
-    padding: 1.2rem;
-  }
-
-  .seo-panel {
-    padding: 1.3rem;
+    font-size: 1.9rem;
   }
 
   .acid-base-table {
@@ -495,64 +575,39 @@ input:focus-visible {
 
   .acid-base-table th,
   .acid-base-table td {
-    padding: 0.55rem;
-  }
-
-  .toggle-btn {
-    font-size: 0.9rem;
-    padding: 0.8rem;
-  }
-
-  #contenidoAlgoritmoAlcalosis h2,
-  #contenidoAlgoritmoHiponatremiaHipotonica h2 {
-    font-size: 1.2rem;
-  }
-
-  #contenidoAlgoritmoAlcalosis h3,
-  #contenidoAlgoritmoHiponatremiaHipotonica h3 {
-    font-size: 0.95rem;
+    padding: 0.6rem;
   }
 }
 
-/* Identidad visual compartida */
-:root { --primary: #102b40; --primary-soft: #0c2335; --text-soft: #546b79; --muted: #546b79; --border: #d8e5e8; --container: 960px; }
-body { background: #f6faf9; color: #142b3b; font-family: system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
-.container { width: min(calc(100% - 48px),var(--container)); }
-.skip-link { position: absolute; top: -80px; left: 16px; z-index: 10; padding: 10px 14px; background: #fff; color: #102b40; }
-.skip-link:focus { top: 12px; }
-.site-top { background: #0c2335; color: white; }
-.site-top .topbar { width: min(calc(100% - 48px),1160px); min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0; }
-.brand { display: inline-flex; align-items: center; gap: 11px; white-space: nowrap; color: white; font-size: 1.1rem; font-weight: 650; letter-spacing: -.03em; }
-.brand:hover { color: white; text-decoration: none; }
-.brand strong { color: #5de0d2; }
-.brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border: 1.5px solid #5de0d2; border-radius: 10px; color: #5de0d2; font-size: 26px; font-weight: 300; line-height: 1; }
-.top-nav { display: flex; align-items: center; gap: 28px; font-size: .88rem; font-weight: 650; }
-.top-nav > a { color: white; }
-.top-nav > a:hover, .top-nav .language-switcher a:hover { color: #5de0d2; text-decoration: none; }
-.top-nav .language-switcher { display: inline-flex; align-items: center; gap: 9px; margin: 0; padding: 5px 13px; border: 1px solid #ffffff50; border-radius: 100px; color: white; }
-.top-nav .language-switcher a { color: white; }
-.top-nav .language-switcher a[aria-current] { color: #5de0d2; font-weight: 750; }
-main.container { padding-top: 28px; padding-bottom: 65px; }
-.page-eyebrow { display: block; color: #067e7d; font-size: .72rem; font-weight: 800; letter-spacing: .15em; }
-.app-header h1 { margin-top: 14px; font-size: clamp(2.4rem,4.7vw,3.8rem); }
-.breadcrumb { display: flex; flex-wrap: wrap; gap: 9px; }
-.breadcrumb a { color: #067e7d; }
-.calculator-nav { display: flex; flex-wrap: wrap; gap: 9px; margin: 0 0 30px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: white; }
-.calculator-nav a { padding: 7px 12px; border: 1px solid var(--border); border-radius: 7px; color: #067e7d; font-size: .87rem; font-weight: 700; }
-.calculator-nav a:hover { border-color: #067e7d; background: #e5f5f3; text-decoration: none; }
-.panel, .seo-panel { border-radius: 15px; box-shadow: 0 8px 26px #1037470a; scroll-margin-top: 24px; }
-.panel { padding: clamp(22px,3.5vw,36px); }
-.formula-box { background: #f3f8f8; border-color: var(--border); }
-input { min-height: 44px; border-color: #bacdd1; }
-input:focus { border-color: #067e7d; box-shadow: 0 0 0 3px #067e7d35; }
-button, .toggle-btn { min-height: 44px; border-radius: 8px; background: #067e7d; }
-button:hover, .toggle-btn:hover { background: #056868; }
-.result { border-left: 3px solid #067e7d; background: #edf8f6; }
-.result:empty, .note:empty { display: none; }
-.acid-base-table .section th { background: #e5f5f3; }
-.table-wrapper { max-width: 100%; overflow-x: auto; }
-.site-footer { background: #0c2335; border: 0; padding: 35px 20px; }
-.site-footer p, .footer-nav a { color: #d2e0e5; }
-.footer-nav a:hover { color: #5de0d2; }
-@media(max-width:650px) { .container { width: min(calc(100% - 32px),var(--container)); } .site-top .topbar { width: min(calc(100% - 32px),1160px); min-height: 72px; flex-wrap: wrap; gap: 13px; padding-block: 14px; } .top-nav { gap: 15px; flex-wrap: wrap; font-size: .8rem; } }
-@media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+@media (max-width: 650px) {
+  main.container {
+    width: min(calc(100% - 32px), var(--container));
+    padding-top: 22px;
+    padding-bottom: 52px;
+  }
+
+  .site-top .topbar {
+    width: min(calc(100% - 32px), 1160px);
+    min-height: 72px;
+    flex-wrap: wrap;
+    gap: 13px;
+    padding-block: 14px;
+  }
+
+  .top-nav {
+    gap: 15px;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
