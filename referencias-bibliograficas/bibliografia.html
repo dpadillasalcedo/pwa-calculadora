@@ -1,55 +1,17 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-
-  <!-- =========================
-       Cookiebot (SIEMPRE PRIMERO)
-  ========================== -->
-  <script
-    id="Cookiebot"
-    src="https://consent.cookiebot.com/uc.js"
-    data-cbid="501a395d-6225-4f22-a958-ac2d84bdbd7a"
-    data-blockingmode="auto"
-    type="text/javascript">
-  </script>
-
-  <!-- =========================
-       Google Consent Mode v2 (ANTES de gtag.js)
-  ========================== -->
-  <script data-cookieconsent="ignore">
-    window.dataLayer = window.dataLayer || [];
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-
-    gtag("consent", "default", {
-      ad_personalization: "denied",
-      ad_storage: "denied",
-      ad_user_data: "denied",
-      analytics_storage: "denied",
-      functionality_storage: "denied",
-      personalization_storage: "denied",
-      security_storage: "granted",
-      wait_for_update: 500
-    });
-
-    gtag("set", "ads_data_redaction", true);
-    gtag("set", "url_passthrough", false);
-  </script>
-
   <!-- =========================
        META BÁSICOS
   ========================== -->
   <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="google-adsense-account" content="ca-pub-2985318585101906" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>Bibliografía científica | Critical Care Tools</title>
 
   <meta
     name="description"
-    content="Bibliografía científica y referencias utilizadas en las calculadoras clínicas y herramientas de cuidados intensivos de Critical Care Tools. Uso educativo y de apoyo clínico."
+    content="Bibliografía científica, guías clínicas y estudios de validación que respaldan todas las calculadoras y herramientas de Critical Care Tools en medicina crítica y cuidados intensivos."
   />
 
   <meta
@@ -57,19 +19,16 @@
     content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
   />
   <meta name="author" content="Critical Care Tools" />
-  <meta name="theme-color" content="#020617" />
+  <meta name="theme-color" content="#102b40" />
 
   <!-- =========================
-       CANONICAL
+       CANONICAL Y HREFLANG
   ========================== -->
   <link
     rel="canonical"
     href="https://criticalcaretools.com/referencias-bibliograficas/bibliografia.html"
   />
 
-  <!-- =========================
-       HREFLANG
-  ========================== -->
   <link
     rel="alternate"
     hreflang="es"
@@ -87,56 +46,12 @@
   />
 
   <!-- =========================
-       OPEN GRAPH
+       PERFORMANCE & PWA
   ========================== -->
-  <meta property="og:type" content="article" />
-  <meta property="og:locale" content="es_ES" />
-  <meta property="og:site_name" content="Critical Care Tools" />
-  <meta property="og:title" content="Bibliografía científica | Critical Care Tools" />
-  <meta
-    property="og:description"
-    content="Bibliografía científica y referencias utilizadas en las calculadoras clínicas y herramientas de cuidados intensivos de Critical Care Tools."
-  />
-  <meta
-    property="og:url"
-    content="https://criticalcaretools.com/referencias-bibliograficas/bibliografia.html"
-  />
-
-  <!-- Opcional: activa estas etiquetas solo si ya tienes una imagen OG real -->
-  <!--
-  <meta property="og:image" content="https://criticalcaretools.com/assets/img/og/bibliografia-es.jpg" />
-  <meta property="og:image:alt" content="Bibliografía científica de Critical Care Tools" />
-  -->
-
-  <!-- =========================
-       TWITTER CARDS
-  ========================== -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Bibliografía científica | Critical Care Tools" />
-  <meta
-    name="twitter:description"
-    content="Bibliografía científica y referencias utilizadas en las calculadoras clínicas y herramientas de cuidados intensivos de Critical Care Tools."
-  />
-
-  <!-- Opcional: activa esta etiqueta solo si ya tienes una imagen real -->
-  <!--
-  <meta name="twitter:image" content="https://criticalcaretools.com/assets/img/og/bibliografia-es.jpg" />
-  -->
-
-  <!-- =========================
-       PERFORMANCE
-  ========================== -->
-  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-  <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
-  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
-  <link rel="preconnect" href="https://consent.cookiebot.com" />
-  <link rel="dns-prefetch" href="https://consent.cookiebot.com" />
-
-  <!-- =========================
-       PWA
-  ========================== -->
   <link rel="manifest" href="/manifest.json" />
+  <link rel="preload" href="/referencias-bibliograficas/bibliografia.css" as="style" />
 
   <!-- =========================
        CSS
@@ -147,22 +62,11 @@
        GOOGLE ANALYTICS GA4
   ========================== -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQREHQ56Q4"></script>
-  <script data-cookieconsent="ignore">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
-    gtag('config', 'G-WQREHQ56Q4', {
-      anonymize_ip: true,
-      send_page_view: true
-    });
-  </script>
-
-  <!-- =========================
-       GOOGLE ADS
-  ========================== -->
-  <script
-    async
-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2985318585101906"
-    crossorigin="anonymous">
+    gtag('config', 'G-WQREHQ56Q4', { send_page_view: true, transport_type: 'beacon' });
   </script>
 
   <!-- =========================
@@ -199,7 +103,7 @@
     "name": "Bibliografía científica | Critical Care Tools",
     "url": "https://criticalcaretools.com/referencias-bibliograficas/bibliografia.html",
     "inLanguage": "es",
-    "description": "Bibliografía científica y referencias utilizadas en las calculadoras clínicas y herramientas de cuidados intensivos de Critical Care Tools.",
+    "description": "Bibliografía científica, guías internacionales y estudios clínicos que respaldan las calculadoras y herramientas de Critical Care Tools.",
     "isPartOf": {
       "@type": "WebSite",
       "name": "Critical Care Tools",
@@ -219,200 +123,499 @@
     "url": "https://criticalcaretools.com/"
   }
   </script>
-
 </head>
 
 <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-<main class="app container">
-
-  <!-- =========================
-       LANGUAGE SWITCHER
-  ========================= -->
-<div class="language-switcher">
-  <a href="/en/referencias-bibliograficasen/referenciasen.html">EN</a> |
-  <a href="/referencias-bibliograficas/bibliografia.html">ES</a>
-</div>
-
-  <!-- =========================
-       BREADCRUMB
-  ========================= -->
-<nav class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/index.html">Inicio</a>
-  <span aria-hidden="true">›</span>
-  <span>Bibliografía</span>
-</nav>
-
-
-  <!-- =========================
-       HEADER
-  ========================= -->
-  <header class="app-header">
-    <h1>Bibliografía científica</h1>
-    <p class="subtitle">
-      Evidencia científica que respalda las calculadoras y herramientas clínicas de Critical Care Tools.
-    </p>
+  <header class="site-top">
+    <div class="topbar">
+      <a class="brand" href="/" aria-label="Critical Care Tools, inicio">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Critical Care <strong>Tools</strong></span>
+      </a>
+      <nav class="top-nav" aria-label="Navegación principal">
+        <a href="/">Inicio</a>
+        <a href="/calculadoras/variables-clinicas/variables.html">Variables clínicas</a>
+        <span class="language-switcher" aria-label="Idioma">
+          <a href="/referencias-bibliograficas/bibliografia.html" lang="es" hreflang="es" aria-current="page">ES</a>
+          <span aria-hidden="true">/</span>
+          <a href="/en/referencias-bibliograficasen/referenciasen.html" lang="en" hreflang="en">EN</a>
+        </span>
+      </nav>
+    </div>
   </header>
 
-  <!-- =========================
-       CONTENIDO
-  ========================= -->
-  <section class="panel">
+  <main id="contenido" class="app container">
 
     <!-- =========================
-         VENTILACIÓN MECÁNICA
-    ========================= -->
-    <h2>Ventilación mecánica y distrés respiratorio</h2>
-    <ol>
-      <li>
-        Fan E, Del Sorbo L, Goligher EC, et al.
-        <em>Mechanical Ventilation in Adult Patients with Acute Respiratory Distress Syndrome</em>.
-        <strong>New England Journal of Medicine</strong>. 2017.
-      </li>
-      <li>
-        Amato MBP, Meade MO, Slutsky AS, et al.
-        <em>Driving Pressure and Survival in the Acute Respiratory Distress Syndrome</em>.
-        <strong>New England Journal of Medicine</strong>. 2015.
-      </li>
-    </ol>
-
-    <!-- =========================
-         ÁCIDO–BASE
-    ========================= -->
-    <h2>Ácido–base y electrolitos</h2>
-    <ol>
-      <li>
-        Kellum JA, Elbers PWG.
-        <em>Stewart’s Textbook of Acid–Base</em>.
-        <strong>Elsevier</strong>. 2019.
-      </li>
-      <li>
-        Kraut JA, Madias NE.
-        <em>Metabolic Acidosis: Pathophysiology and Treatment</em>.
-        <strong>Nature Reviews Nephrology</strong>. 2018.
-      </li>
-    </ol>
-
-    <!-- =========================
-         HEMODINAMIA
-    ========================= -->
-    <h2>Monitoreo hemodinámico</h2>
-    <ol>
-      <li>
-        Cecconi M, De Backer D, Antonelli M, et al.
-        <em>Consensus on circulatory shock and hemodynamic monitoring</em>.
-        <strong>Intensive Care Medicine</strong>. 2014.
-      </li>
-      <li>
-        Magder S.
-        <em>Understanding central venous pressure</em>.
-        <strong>Critical Care</strong>. 2015.
-      </li>
-    </ol>
-
-    <!-- =========================
-         FÁRMACOS – VANCOMICINA
-    ========================= -->
-    <h2>Fármacos en cuidados intensivos (Vancomicina)</h2>
-    <ol>
-      <li>
-        Rybak MJ, Le J, Lodise TP, et al.
-        <em>Therapeutic Monitoring of Vancomycin for Serious MRSA Infections</em>.
-        <strong>American Journal of Health-System Pharmacy</strong>. 2020.
-      </li>
-      <li>
-        UpToDate.
-        <em>Vancomycin: Parenteral dosing, monitoring, and adverse effects in adults</em>.
-        <strong>UpToDate</strong>. Última actualización vigente.
-      </li>
-    </ol>
-
-    
-      <!-- =========================
-         SOPORTE NUTRICIONAL EN UCI
-    ========================= -->
-    <h2>Soporte nutricional en el paciente crítico</h2>
-    <ol>
-      <li>
-        McClave SA, Taylor BE, Martindale RG, et al.
-        <em>Guidelines for the Provision and Assessment of Nutrition Support Therapy
-        in the Adult Critically Ill Patient</em>.
-        <strong>ASPEN / SCCM</strong>.
-        <strong>Journal of Parenteral and Enteral Nutrition (JPEN)</strong>. 2016.
-        doi:10.1177/0148607115621863
-      </li>
-      <li>
-        Singer P, Blaser AR, Berger MM, et al.
-        <em>ESPEN guideline on clinical nutrition in the intensive care unit</em>.
-        <strong>ESPEN</strong>.
-        <strong>Clinical Nutrition</strong>. 2019.
-        doi:10.1016/j.clnu.2018.08.037
-      </li>
-      <li>
-        Casaer MP, Van den Berghe G.
-        <em>Nutrition in the Acute Phase of Critical Illness</em>.
-        <strong>New England Journal of Medicine</strong>. 2014.
-      </li>
-      <li>
-        Heyland DK, Weijs PJM, Coss-Bu JA, et al.
-        <em>Protein Delivery in the Intensive Care Unit: Optimal or Suboptimal?</em>.
-        <strong>Critical Care</strong>. 2017.
-      </li>
-      <li>
-        Berger MM, Pichard C.
-        <em>Best timing for energy provision during critical illness</em>.
-        <strong>Critical Care</strong>. 2012.
-      </li>
-    </ol>
-
-    <!-- =========================
-         SCORES Y PRONÓSTICO
-    ========================= -->
-    <h2>Sistemas de puntuación y pronóstico en UCI</h2>
-    <ol>
-      <li>
-        Ranzani OT, Singer M, Salluh JIF, et al.
-        <em>Development and Validation of the Sequential Organ Failure Assessment (SOFA)-2 Score</em>.
-        <strong>JAMA</strong>. 2025;334(23):2090–2103.
-        doi:10.1001/jama.2025.20516
-      </li>
-      <li>
-        Knaus WA, Draper EA, Wagner DP, et al.
-        <em>APACHE II: A Severity of Disease Classification System</em>.
-        <strong>Critical Care Medicine</strong>. 1985.
-      </li>
-      <li>
-        Le Gall JR, Lemeshow S, Saulnier F.
-        <em>A New Simplified Acute Physiology Score (SAPS II)</em>.
-        <strong>JAMA</strong>. 1993.
-      </li>
-    </ol>
-
-  </section>
-
-</main>
-
-
-<!-- =========================
-     FOOTER
-========================= -->
-<footer class="site-footer">
-  <div class="footer-inner">
-    <nav class="footer-nav" aria-label="Footer">
-      <a href="/legal/aviso-legal.html">Aviso legal</a>
-      <span aria-hidden="true">·</span>
-      <a href="/privacidad-cookies/privacidad.html">Privacidad y Cookies</a>
+         BREADCRUMB
+    ========================== -->
+    <nav class="breadcrumb" aria-label="Navegación de migas de pan">
+      <ol style="list-style: none; padding: 0; margin: 0; display: flex; gap: 0.5rem;">
+        <li>
+          <a href="https://criticalcaretools.com/">Inicio</a>
+          <span aria-hidden="true">›</span>
+        </li>
+        <li>
+          <span aria-current="page">Bibliografía científica</span>
+        </li>
+      </ol>
     </nav>
 
-    <p class="footer-copy">
-      © 2026 Critical Care Tools · Uso educativo y de apoyo clínico.
-      No reemplaza el juicio médico ni las guías institucionales.
-    </p>
-  </div>
-</footer>
+    <!-- =========================
+         HEADER
+    ========================== -->
+    <header class="app-header">
+      <span class="page-eyebrow">EVIDENCIA CIENTÍFICA / REFERENCIAS</span>
+      <h1>Bibliografía científica</h1>
+      <p class="subtitle">
+        Estudios originales, consensos internacionales y guías clínicas que respaldan cada una de las calculadoras y herramientas de Critical Care Tools.
+      </p>
+    </header>
 
-<script src="referencias-bibliograficas/bibliografia.js"></script>
+    <!-- =========================
+         CONTROLES DE BÚSQUEDA Y FILTRO
+    ========================== -->
+    <section class="bib-controls" aria-label="Filtrar referencias bibliográficas">
+      <div>
+        <label for="buscarBibliografia">Buscar por autor, tema o revista</label>
+        <input
+          type="search"
+          id="buscarBibliografia"
+          placeholder="Ej. Amato, SOFA-2, Vancomycin, Talmor, ESPEN…"
+          autocomplete="off"
+        />
+      </div>
+
+      <div>
+        <label for="filtroArea">Filtrar por área temática</label>
+        <select id="filtroArea">
+          <option value="all">Todas las áreas</option>
+          <option value="ventilacion">Ventilación mecánica</option>
+          <option value="neurologia">Neurología crítica</option>
+          <option value="hemodinamia">Monitoreo hemodinámico</option>
+          <option value="acido-base">Ácido–base y electrolitos</option>
+          <option value="farmacos">Farmacología e infusión en UCI</option>
+          <option value="nutricion">Soporte nutricional</option>
+          <option value="scores">Scores y pronóstico</option>
+        </select>
+      </div>
+    </section>
+
+    <p id="contadorBibliografia" class="bib-count" aria-live="polite"></p>
+
+    <!-- =========================
+         CONTENIDO
+    ========================== -->
+    <section class="panel">
+
+      <!-- VENTILACIÓN MECÁNICA -->
+      <div class="bib-section" data-area="ventilacion">
+        <h2>Ventilación mecánica y distrés respiratorio</h2>
+        <ol>
+          <li>
+            The Acute Respiratory Distress Syndrome Network.
+            <em>Ventilation with lower tidal volumes as compared with traditional tidal volumes for acute lung injury and the acute respiratory distress syndrome</em>.
+            <strong>N Engl J Med</strong>. 2000;342(18):1301–1308.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/10793162/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 10793162)</a>.
+          </li>
+          <li>
+            West JB, Luks AM.
+            <em>West's Respiratory Physiology: The Essentials</em> (Relación inversa entre ventilación alveolar y PaCO₂).
+            <strong>Wolters Kluwer</strong>.
+          </li>
+          <li>
+            Amato MBP, Meade MO, Slutsky AS, et al.
+            <em>Driving pressure and survival in the acute respiratory distress syndrome</em>.
+            <strong>N Engl J Med</strong>. 2015;372(8):747–755.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/25693014/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 25693014)</a>.
+          </li>
+          <li>
+            Lucangelo U, Bernabè F, Blanch L.
+            <em>Lung mechanics at the bedside: make it simple</em>.
+            <strong>Curr Opin Crit Care</strong>. 2007;13(1):64–72.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/17198051/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 17198051)</a>.
+          </li>
+          <li>
+            Talmor D, Sarge T, Malhotra A, et al.
+            <em>Mechanical ventilation guided by esophageal pressure in acute lung injury</em>.
+            <strong>N Engl J Med</strong>. 2008;359(20):2095–2104.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/19001507/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 19001507)</a>.
+          </li>
+          <li>
+            Whitelaw WA, Derenne JP, Milic-Emili J.
+            <em>Occlusion pressure as a measure of respiratory center output in conscious man (P0.1)</em>.
+            <strong>Respir Physiol</strong>. 1975;23(2):181–199.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/1138276/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 1138276)</a>.
+          </li>
+          <li>
+            Bertoni M, Telias I, Urrea M, et al.
+            <em>A novel non-invasive method to detect excessively high respiratory effort and dynamic transpulmonary driving pressure during mechanical ventilation (POCC)</em>.
+            <strong>Crit Care</strong>. 2019;23(1):346.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/31661029/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 31661029)</a>.
+          </li>
+        </ol>
+      </div>
+
+      <!-- NEUROLOGÍA CRÍTICA -->
+      <div class="bib-section" data-area="neurologia">
+        <h2>Neurología crítica</h2>
+        <ol>
+          <li>
+            Teasdale G, Jennett B.
+            <em>Assessment of coma and impaired consciousness. A practical scale (Glasgow Coma Scale)</em>.
+            <strong>Lancet</strong>. 1974;2(7872):81–84.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/4136544/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 4136544)</a>.
+          </li>
+          <li>
+            Ely EW, Inouye SK, Bernard GR, et al.
+            <em>Delirium in mechanically ventilated patients: validity and reliability of the confusion assessment method for the intensive care unit (CAM-ICU)</em>.
+            <strong>JAMA</strong>. 2001;286(21):2703–2710.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/11730456/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 11730456)</a>.
+          </li>
+          <li>
+            Brott T, Adams HP Jr, Olinger CP, et al.
+            <em>Measurements of acute cerebral infarction: a clinical examination scale (NIHSS)</em>.
+            <strong>Stroke</strong>. 1989;20(7):864–870.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/2749846/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 2749846)</a>.
+          </li>
+          <li>
+            Fisher CM, Kistler JP, Davis JM.
+            <em>Relation of cerebral vasospasm to subarachnoid hemorrhage visualized by computerized tomographic scanning</em>.
+            <strong>Neurosurgery</strong>. 1980;6(1):1–9.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/7354892/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 7354892)</a>.
+          </li>
+          <li>
+            Hunt WE, Hess RM.
+            <em>Surgical risk as related to time of intervention in the repair of intracranial aneurysms</em>.
+            <strong>J Neurosurg</strong>. 1968;28(1):14–20.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/5635959/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 5635959)</a>.
+          </li>
+          <li>
+            Marshall LF, Marshall SB, Klauber MR, et al.
+            <em>A new classification of head injury based on computerized tomography</em>.
+            <strong>J Neurosurg</strong>. 1991;75(Suppl):S14–S20.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/1856807/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 1856807)</a>.
+          </li>
+          <li>
+            Hemphill JC 3rd, Bonovich DC, Besmertis L, Manley GT, Johnston SC.
+            <em>The ICH score: a simple, reliable grading scale for intracerebral hemorrhage</em>.
+            <strong>Stroke</strong>. 2001;32(4):891–897.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/11283388/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 11283388)</a>.
+          </li>
+        </ol>
+      </div>
+
+      <!-- HEMODINAMIA -->
+      <div class="bib-section" data-area="hemodinamia">
+        <h2>Monitoreo hemodinámico</h2>
+        <ol>
+          <li>
+            Porter TR, Shillcutt SK, Adams MS, et al.
+            <em>Guidelines for the use of echocardiography as a monitor for therapeutic intervention in patients with shock</em>.
+            <strong>J Am Soc Echocardiogr</strong>. 2015;28(1):40–56.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/25559474/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 25559474)</a>.
+          </li>
+          <li>
+            Lang RM, Badano LP, Mor-Avi V, et al.
+            <em>Recommendations for cardiac chamber quantification by echocardiography in adults (TAPSE y MAPSE)</em>.
+            <strong>J Am Soc Echocardiogr</strong>. 2015;28(1):1–39.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/25440110/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 25440110)</a>.
+          </li>
+          <li>
+            Vincent JL, De Backer D.
+            <em>Circulatory shock</em>.
+            <strong>N Engl J Med</strong>. 2013;369(18):1726–1734.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/24171518/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 24171518)</a>.
+          </li>
+          <li>
+            Cecconi M, De Backer D, Antonelli M, et al.
+            <em>Consensus on circulatory shock and hemodynamic monitoring. Task force of the European Society of Intensive Care Medicine</em>.
+            <strong>Intensive Care Med</strong>. 2014;40(12):1795–1815.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/25392034/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 25392034)</a>.
+          </li>
+          <li>
+            Monge García MI, Gil Cano A, Gracia Romero M.
+            <em>Dynamic arterial elastance to predict arterial pressure response to volume loading in preload-dependent patients (Eadyn)</em>.
+            <strong>Crit Care</strong>. 2011;15(1):R15.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/21226909/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 21226909)</a>.
+          </li>
+          <li>
+            Guarracino F, Ferro B, Morelli A, et al.
+            <em>Ventriculoarterial decoupling in human septic shock (VAC)</em>.
+            <strong>Crit Care</strong>. 2014;18(2):R80.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/24755020/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 24755020)</a>.
+          </li>
+          <li>
+            Swan HJC, Ganz W, Forrester J, et al.
+            <em>Catheterization of the heart in man with use of a flow-directed balloon-tipped catheter</em>.
+            <strong>N Engl J Med</strong>. 1970;283(9):447–451.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/4918447/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 4918447)</a>.
+          </li>
+          <li>
+            Humbert M, Kovacs G, Hoeper MM, et al.
+            <em>2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension</em>.
+            <strong>Eur Heart J</strong>. 2022;43(38):3618–3731.
+          </li>
+        </ol>
+      </div>
+
+      <!-- ÁCIDO–BASE Y ELECTROLITOS -->
+      <div class="bib-section" data-area="acido-base">
+        <h2>Ácido–base y electrolitos</h2>
+        <ol>
+          <li>
+            Figge J, Jabor A, Kazda A, Fencl V.
+            <em>Anion gap and hypoalbuminemia</em>.
+            <strong>Crit Care Med</strong>. 1998;26(11):1807–1810.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/9824066/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 9824066)</a>.
+          </li>
+          <li>
+            Kraut JA, Madias NE.
+            <em>Serum anion gap: its uses and limitations in clinical medicine (Delta-Delta)</em>.
+            <strong>Clin J Am Soc Nephrol</strong>. 2007;2(1):162–174.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/17699395/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 17699395)</a>.
+          </li>
+          <li>
+            Katz MA.
+            <em>Hyperglycemia-induced hyponatremia—calculation of expected serum sodium depression</em>.
+            <strong>N Engl J Med</strong>. 1973;289(16):843–844.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/4700060/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 4700060)</a>.
+          </li>
+          <li>
+            Payne RB, Little AJ, Williams RB, Milner JR.
+            <em>Interpretation of serum calcium in patients with abnormal serum proteins</em>.
+            <strong>Br Med J</strong>. 1973;4(5893):643–646.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/4725841/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 4725841)</a>.
+          </li>
+          <li>
+            Berend K, de Vries AP, Gans RO.
+            <em>Physiological approach to assessment of acid-base disturbances</em>.
+            <strong>N Engl J Med</strong>. 2014;371(15):1434–1445.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/25295562/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 25295562)</a>.
+          </li>
+          <li>
+            Khanna A, Kurtzman NA.
+            <em>Metabolic alkalosis</em>.
+            <strong>J Nephrol</strong>. 2006;19(Suppl 9):S86–S96.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/16736446/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 16736446)</a>.
+          </li>
+          <li>
+            Spasovski G, Vanholder R, Allolio B, et al.
+            <em>Clinical practice guideline on diagnosis and treatment of hyponatraemia</em>.
+            <strong>Intensive Care Med</strong>. 2014;40(3):320–331.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/24569931/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 24569931)</a>.
+          </li>
+        </ol>
+      </div>
+
+      <!-- FARMACOLOGÍA E INFUSIÓN EN UCI -->
+      <div class="bib-section" data-area="farmacos">
+        <h2>Farmacología e infusión en cuidados intensivos</h2>
+        <ol>
+          <li>
+            Rybak MJ, Le J, Lodise TP, et al.
+            <em>Therapeutic monitoring of vancomycin for serious methicillin-resistant Staphylococcus aureus infections: a revised consensus guideline and review by ASHP, IDSA, PIDS, and SIDP</em>.
+            <strong>Am J Health Syst Pharm</strong>. 2020;77(11):835–864.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/32191793/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 32191793)</a>.
+          </li>
+          <li>
+            Abdul-Aziz MH, Alffenaar JC, Bassetti M, et al.
+            <em>Antimicrobial therapeutic drug monitoring in critically ill adult patients: a position paper</em>.
+            <strong>Intensive Care Med</strong>. 2020;46(6):1127–1153.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/32383061/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 32383061)</a>.
+          </li>
+          <li>
+            Dulhunty JM, Brett SJ, De Waele JJ, et al.
+            <em>Continuous vs intermittent beta-lactam infusion in critically ill patients with sepsis (BLING III)</em>.
+            <strong>JAMA</strong>. 2024;332(8):629–637.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/38832693/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 38832693)</a>.
+          </li>
+          <li>
+            Evans L, Rhodes A, Alhazzani W, et al.
+            <em>Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021</em>.
+            <strong>Intensive Care Med</strong>. 2021;47(11):1181–1247.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/34599691/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 34599691)</a>.
+          </li>
+          <li>
+            De Backer D, Biston P, Devriendt J, et al.
+            <em>Comparison of dopamine and norepinephrine in the treatment of shock (SOAP II)</em>.
+            <strong>N Engl J Med</strong>. 2010;362(9):779–789.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/20200382/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 20200382)</a>.
+          </li>
+          <li>
+            Russell JA, Walley KR, Singer J, et al.
+            <em>Vasopressin versus norepinephrine infusion in patients with septic shock (VASST)</em>.
+            <strong>N Engl J Med</strong>. 2008;358(9):877–887.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/18305265/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 18305265)</a>.
+          </li>
+          <li>
+            Ibarra-Estrada M, Kattan E, Aguilera-González P, et al.
+            <em>Early adjunctive methylene blue in patients with septic shock: a randomized controlled trial</em>.
+            <strong>Crit Care</strong>. 2023;27(1):110.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/36915146/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 36915146)</a>.
+          </li>
+          <li>
+            Mathew R, Di Santo P, Jung RG, et al.
+            <em>Milrinone as Compared with Dobutamine in the Treatment of Cardiogenic Shock (DOREMI)</em>.
+            <strong>N Engl J Med</strong>. 2021;385(6):516–525.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/34347952/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 34347952)</a>.
+          </li>
+          <li>
+            Mebazaa A, Nieminen MS, Packer M, et al.
+            <em>Levosimendan vs dobutamine for patients with acute decompensated heart failure (SURVIVE)</em>.
+            <strong>JAMA</strong>. 2007;297(17):1883–1891.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/17473298/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 17473298)</a>.
+          </li>
+          <li>
+            Devlin JW, Skrobik Y, Gélinas C, et al.
+            <em>Clinical Practice Guidelines for the Prevention and Management of Pain, Agitation/Sedation, Delirium, Immobility, and Sleep Disruption in Adult Patients in the ICU (PADIS)</em>.
+            <strong>Crit Care Med</strong>. 2018;46(9):e825–e873.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/30113379/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 30113379)</a>.
+          </li>
+          <li>
+            Shehabi Y, Howe BD, Bellomo R, et al.
+            <em>Early Sedation with Dexmedetomidine in Critically Ill Patients (SPICE III)</em>.
+            <strong>N Engl J Med</strong>. 2019;380(26):2506–2517.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/31112380/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 31112380)</a>.
+          </li>
+          <li>
+            Murray MJ, DeBlock H, Erstad B, et al.
+            <em>Clinical Practice Guidelines for Sustained Neuromuscular Blockade in the Adult Critically Ill Patient</em>.
+            <strong>Crit Care Med</strong>. 2016;44(11):2079–2103.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/27755068/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 27755068)</a>.
+          </li>
+          <li>
+            Cook AM, Morgan Jones G, Hawryluk GWJ, et al.
+            <em>Guidelines for the Acute Treatment of Cerebral Edema in Neurocritical Care Patients (Solución hipertónica y Manitol)</em>.
+            <strong>Neurocrit Care</strong>. 2020;32(3):647–666.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/32227294/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 32227294)</a>.
+          </li>
+          <li>
+            Powers WJ, Rabinstein AA, Ackerson T, et al.
+            <em>Guidelines for the Early Management of Patients With Acute Ischemic Stroke (Alteplasa / Tenecteplasa)</em>.
+            <strong>Stroke</strong>. 2019;50(12):e344–e418.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/31662037/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 31662037)</a>.
+          </li>
+          <li>
+            Menon BK, Buck BH, Singh N, et al.
+            <em>Intravenous tenecteplase compared with alteplase for acute ischaemic stroke in Canada (AcT)</em>.
+            <strong>Lancet</strong>. 2022;400(10347):161–169.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/35779553/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 35779553)</a>.
+          </li>
+          <li>
+            Byrne RA, Rossello X, Coughlan JJ, et al.
+            <em>2023 ESC Guidelines for the management of acute coronary syndromes (Trombólisis en IAMCEST: Alteplasa, Tenecteplasa, Reteplasa, Estreptocinasa)</em>.
+            <strong>Eur Heart J</strong>. 2023;44(38):3720–3826.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/37622654/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 37622654)</a>.
+          </li>
+        </ol>
+      </div>
+
+      <!-- SOPORTE NUTRICIONAL -->
+      <div class="bib-section" data-area="nutricion">
+        <h2>Soporte nutricional en el paciente crítico</h2>
+        <ol>
+          <li>
+            Singer P, Blaser AR, Berger MM, et al.
+            <em>ESPEN practical and partially revised guideline: Clinical nutrition in the intensive care unit</em>.
+            <strong>Clin Nutr</strong>. 2023;42(9):1671–1689.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/37279824/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 37279824)</a>.
+          </li>
+          <li>
+            McClave SA, Taylor BE, Martindale RG, et al.
+            <em>Guidelines for the Provision and Assessment of Nutrition Support Therapy in the Adult Critically Ill Patient: SCCM and A.S.P.E.N.</em>
+            <strong>JPEN J Parenter Enteral Nutr</strong>. 2016;40(2):159–211.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/26773077/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 26773077)</a>.
+          </li>
+          <li>
+            Fiaccadori E, Sabatino A, Barazzoni R, et al.
+            <em>ESPEN practical guideline on clinical nutrition in hospitalized patients with acute or chronic kidney disease</em>.
+            <strong>Clin Nutr</strong>. 2024.
+          </li>
+          <li>
+            Weir JB.
+            <em>New methods for calculating metabolic rate with special reference to protein metabolism (Calorimetría indirecta)</em>.
+            <strong>J Physiol</strong>. 1949;109(1-2):1–9.
+          </li>
+        </ol>
+      </div>
+
+      <!-- SCORES Y PRONÓSTICO -->
+      <div class="bib-section" data-area="scores">
+        <h2>Sistemas de puntuación y pronóstico en UCI</h2>
+        <ol>
+          <li>
+            Ranzani OT, Singer M, Salluh JIF, et al.
+            <em>Development and Validation of the Sequential Organ Failure Assessment (SOFA)-2 Score</em>.
+            <strong>JAMA</strong>. 2025;334(23):2090–2103.
+            doi:10.1001/jama.2025.20516
+          </li>
+          <li>
+            Vincent JL, Moreno R, Takala J, et al.
+            <em>The SOFA (Sepsis-related Organ Failure Assessment) score to describe organ dysfunction/failure</em>.
+            <strong>Intensive Care Med</strong>. 1996;22(7):707–710.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/8844239/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 8844239)</a>.
+          </li>
+          <li>
+            Knaus WA, Draper EA, Wagner DP, Zimmerman JE.
+            <em>APACHE II: a severity of disease classification system</em>.
+            <strong>Crit Care Med</strong>. 1985;13(10):818–829.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/3928249/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 3928249)</a>.
+          </li>
+          <li>
+            Le Gall JR, Lemeshow S, Saulnier F.
+            <em>A new Simplified Acute Physiology Score (SAPS II) based on a European/North American multicenter study</em>.
+            <strong>JAMA</strong>. 1993;270(24):2957–2963.
+            <a href="https://pubmed.ncbi.nlm.nih.gov/8254858/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 8254858)</a>.
+          </li>
+        </ol>
+      </div>
+
+    </section>
+
+    <aside class="panel" aria-label="Información del responsable editorial">
+      <h2>Responsable editorial</h2>
+      <p>
+        Contenido elaborado y revisado por un médico con formación en Medicina Crítica y
+        Cuidados Intensivos. Critical Care Tools desarrolla recursos educativos basados en
+        evidencia para apoyar la evaluación del paciente crítico.
+      </p>
+      <p>
+        <time datetime="2026-11">Última actualización: noviembre de 2026</time>.
+      </p>
+    </aside>
+
+  </main>
+
+  <!-- =========================
+       FOOTER
+  ========================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav class="footer-nav" aria-label="Enlaces del pie de página">
+        <a href="/legal/aviso-legal.html">Aviso legal</a>
+        <span aria-hidden="true">·</span>
+        <a href="/privacidad-cookies/privacidad.html">Política de privacidad</a>
+      </nav>
+
+      <p class="footer-copy">
+        © 2026 Critical Care Tools · Uso educativo y de apoyo clínico.
+        No reemplaza el juicio médico ni las guías institucionales.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/referencias-bibliograficas/bibliografia.js" defer></script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+      });
+    }
+  </script>
 
 </body>
 </html>
-
