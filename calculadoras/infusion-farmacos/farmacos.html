@@ -32,6 +32,8 @@
   ========================== -->
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
   <link rel="canonical" href="https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacos.html" />
 
@@ -330,7 +332,7 @@
     </div>
 
     <p class="clinical-scope">
-      <strong>Función clínica y aplicación:</strong> Se consulta en UCI o salas de internación para verificar solventes, concentraciones máximas, estabilidad físico-química a temperatura ambiente, compatibilidad con infusión extendida o continua (optimización del tiempo libre por encima de la CMI, $f\text{T} > \text{CMI}$) y dosis/tiempos de infusión de carga. Verificar siempre ficha técnica local y estabilidad real de cada dilución.
+      <strong>Función clínica y aplicación:</strong> Se consulta en UCI o salas de internación para verificar solventes, concentraciones máximas, estabilidad físico-química a temperatura ambiente, compatibilidad con infusión extendida o continua (optimización del tiempo libre por encima de la CMI, <em>f</em>T &gt; CMI) y dosis/tiempos de infusión de carga. Verificar siempre ficha técnica local y estabilidad real de cada dilución.
     </p>
 
     <div class="tabla-controles">
@@ -348,6 +350,7 @@
           type="button"
           class="filtro-btn active"
           id="btnTodos"
+          aria-pressed="true"
         >
           Todos
         </button>
@@ -356,6 +359,7 @@
           type="button"
           class="filtro-btn"
           id="btnIC"
+          aria-pressed="false"
         >
           Admiten IC
         </button>
@@ -823,13 +827,12 @@
   </div>
 </footer>
 
-<script src="./farmacos.js" defer></script>
-<script src="./farmacoteca.js" defer></script>
+<script src="/calculadoras/infusion-farmacos/farmacos.js?v=4" defer></script>
 
 <script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('/sw.js');
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js").catch(function () {});
   });
 }
 </script>
