@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- SEO Básicos -->
-  <title>Variables Clínicas en UCI | Calculadoras para Paciente Crítico</title>
-  <meta name="description" content="Calculadoras de variables clínicas para cuidados intensivos: neurología crítica, ventilación mecánica, monitoreo hemodinámico, ácido-base y sistemas de puntuación en UCI." />
+  <title>Variables Clínicas en UCI Basadas en Evidencia | Critical Care Tools</title>
+  <meta name="description" content="Variables clínicas basadas en evidencia para UCI: neurología crítica, ventilación mecánica, monitoreo hemodinámico, equilibrio ácido-base y sistemas de puntuación." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="author" content="Critical Care Tools" />
   <meta name="theme-color" content="#102b40" />
@@ -21,42 +21,15 @@
   <link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/calculadorasen/variablesen/variablesen.html" />
   <link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/" />
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="es_ES" />
-  <meta property="og:locale:alternate" content="en_US" />
-  <meta property="og:site_name" content="Critical Care Tools" />
-  <meta property="og:title" content="Variables Clínicas en UCI | Calculadoras para Paciente Crítico" />
-  <meta property="og:description" content="Hub de herramientas clínicas para neurología crítica, ventilación mecánica, monitoreo hemodinámico, equilibrio ácido-base y sistemas de puntuación en UCI." />
-  <meta property="og:url" content="https://criticalcaretools.com/calculadoras/variables-clinicas/variables.html" />
-  <meta property="og:image" content="https://criticalcaretools.com/assets/og-image.jpg" />
-
-  <!-- Twitter Cards -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Variables Clínicas en UCI | Calculadoras para Paciente Crítico" />
-  <meta name="twitter:description" content="Herramientas clínicas para evaluación fisiológica, respiratoria, hemodinámica, neurológica y metabólica del paciente crítico." />
-  <meta name="twitter:image" content="https://criticalcaretools.com/assets/og-image.jpg" />
-
   <!-- Recursos -->
   <link rel="manifest" href="/manifest.json" />
   <link rel="stylesheet" href="/calculadoras/variables-clinicas/variables.css" />
 
-  <script id="cookieyes" type="text/javascript" src="https://cdn-cookieyes.com/client_data/d895ae9ef0cf6d2de45bbe28/script.js"></script>
-
-  
-  <!-- GA4: Consent Mode & Tag Manager -->
+  <!-- Google tag (gtag.js) - Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQREHQ56Q4"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    
-    gtag('consent', 'default', {
-      'analytics_storage': 'granted',
-      'ad_storage': 'denied',
-      'ad_user_data': 'denied',
-      'ad_personalization': 'denied'
-    });
-
     gtag('js', new Date());
     gtag('config', 'G-WQREHQ56Q4', { send_page_view: true });
   </script>
@@ -90,7 +63,7 @@
     "name": "Variables clínicas en cuidados intensivos",
     "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/variables.html",
     "inLanguage": "es",
-    "description": "Herramientas clínicas para evaluación de variables fisiológicas, respiratorias, hemodinámicas, neurológicas y metabólicas en el paciente crítico.",
+    "description": "Herramientas clínicas basadas en evidencia para evaluación de variables fisiológicas, respiratorias, hemodinámicas, neurológicas y metabólicas en el paciente crítico.",
     "about": {
       "@type": "MedicalSpecialty",
       "name": "Critical Care"
@@ -116,10 +89,18 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "¿Qué son las variables clínicas?",
+        "name": "¿Qué son las variables clínicas y cómo se usan en UCI?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Son parámetros fisiológicos, bioquímicos, ventilatorios, neurológicos o hemodinámicos que ayudan a evaluar el estado del paciente y su evolución durante la atención clínica."
+          "text": "Son parámetros fisiológicos, bioquímicos, ventilatorios, neurológicos, hemodinámicos o pronósticos que ayudan a cuantificar la disfunción orgánica, monitorizar la respuesta terapéutica y detectar deterioro clínico de forma temprana."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿En qué evidencia científica se fundamentan estas calculadoras?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Se basan en ecuaciones fisiológicas establecidas, estudios de validación originales y guías clínicas de medicina intensiva. Cada módulo y herramienta específica debe consultarse junto con sus referencias y criterios de validación."
         }
       },
       {
@@ -127,23 +108,15 @@
         "name": "¿Las calculadoras reemplazan el criterio médico?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Son herramientas de apoyo. La decisión final siempre debe basarse en la valoración integral del paciente y en el juicio del equipo tratante."
+          "text": "No. Son herramientas de apoyo educativo y clínico. La decisión final siempre debe basarse en la valoración integral del paciente, la tendencia temporal de los parámetros y el juicio del equipo tratante."
         }
       },
       {
         "@type": "Question",
-        "name": "¿Pueden utilizarse en urgencias?",
+        "name": "¿Pueden utilizarse en urgencias o áreas de reanimación?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Muchas herramientas pueden ser útiles en urgencias, especialmente para detección de gravedad, evaluación respiratoria, shock, sepsis o deterioro neurológico."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Cada cuánto deben reevaluarse?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Depende de la condición del paciente. En escenarios inestables, las variables clínicas deben reevaluarse de forma frecuente y compararse con la tendencia previa."
+          "text": "Muchas variables y escalas son útiles en urgencias y reanimación para estimar gravedad, oxigenación, perfusión, desequilibrios ácido-base o estado neurológico, siempre integradas al contexto clínico."
         }
       },
       {
@@ -151,7 +124,7 @@
         "name": "¿Estas herramientas sirven para pacientes pediátricos?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Solo deben usarse en pediatría si la escala o fórmula fue validada para esa población. Muchas herramientas de medicina crítica adulta no son directamente extrapolables."
+          "text": "Solo deben aplicarse a población pediátrica cuando la ecuación o escala haya sido específicamente validada para niños. Muchas fórmulas y puntuaciones de UCI de adultos no son directamente extrapolables."
         }
       }
     ]
@@ -172,6 +145,7 @@
         <nav class="top-nav" aria-label="Navegación principal">
           <a href="/">Inicio</a>
           <a href="#modulos">Módulos</a>
+          <a href="#evidencia-clinica">Evidencia</a>
           <span class="language-switcher" aria-label="Idioma">
             <a href="/calculadoras/variables-clinicas/variables.html" lang="es" hreflang="es" aria-current="page">ES</a>
             <span aria-hidden="true">/</span>
@@ -183,15 +157,13 @@
 
     <main id="contenido" class="app container">
       <nav class="breadcrumb" aria-label="Navegación de migas de pan">
-        <ol itemscope itemtype="https://schema.org/BreadcrumbList" style="list-style: none; padding: 0; margin: 0; display: flex; gap: 0.5rem;">
-          <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-            <a href="/" itemprop="item"><span itemprop="name">Inicio</span></a>
-            <meta itemprop="position" content="1" />
+        <ol style="list-style: none; padding: 0; margin: 0; display: flex; gap: 0.5rem;">
+          <li>
+            <a href="/">Inicio</a>
+            <span aria-hidden="true">›</span>
           </li>
-          <span aria-hidden="true">›</span>
-          <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-            <span itemprop="name" aria-current="page">Variables clínicas</span>
-            <meta itemprop="position" content="2" />
+          <li>
+            <span aria-current="page">Variables clínicas</span>
           </li>
         </ol>
       </nav>
@@ -200,25 +172,25 @@
         <span class="eyebrow">HERRAMIENTAS CLÍNICAS / UCI</span>
         <h1>Variables clínicas en cuidados intensivos</h1>
         <p class="subtitle">
-          Herramientas clínicas para evaluar parámetros neurológicos, respiratorios,
-          hemodinámicos, metabólicos y pronósticos en el paciente crítico.
+          Calculadoras y recursos basados en evidencia para evaluar variables neurológicas,
+          ventilatorias, hemodinámicas, ácido-base y pronósticas en el paciente crítico.
         </p>
       </header>
 
       <section class="intro-content" aria-labelledby="intro-title">
-        <h2 id="intro-title">Evaluación integral del paciente crítico</h2>
+        <h2 id="intro-title">Evaluación fisiológica integrada del paciente crítico</h2>
         <p>
-          Las variables clínicas son uno de los pilares del manejo del paciente crítico.
-          Su interpretación permite valorar el estado fisiológico, reconocer deterioro
-          temprano, estimar gravedad, monitorizar la respuesta al tratamiento y apoyar
-          decisiones clínicas en escenarios de alta complejidad.
+          Las variables clínicas constituyen una base fundamental en la medicina intensiva moderna.
+          Cuantificar parámetros fisiológicos, respiratorios, hemodinámicos, metabólicos y
+          neurológicos ayuda a identificar disfunción orgánica incipiente, valorar la gravedad
+          del cuadro y evaluar la respuesta a intervenciones como ventilación mecánica,
+          reanimación con fluidos o soporte vasoactivo.
         </p>
         <p>
-          En la Unidad de Cuidados Intensivos, ningún parámetro debe interpretarse de forma
-          aislada. La oxigenación, la ventilación, la perfusión, el estado neurológico,
-          el equilibrio ácido-base y los sistemas de puntuación deben analizarse de manera
-          integrada, considerando la historia clínica, el examen físico, la evolución temporal
-          y el contexto terapéutico del paciente.
+          En el paciente crítico, los parámetros rara vez deben analizarse de forma aislada.
+          Un valor aislado de presión arterial, saturación, pH o puntuación clínica tiene mayor
+          significado cuando se interpreta junto con la tendencia evolutiva, la exploración física,
+          las comorbilidades y el soporte orgánico en curso.
         </p>
       </section>
 
@@ -228,7 +200,7 @@
             <span class="eyebrow">EXPLORA LAS HERRAMIENTAS</span>
             <h2 id="modules-title">Módulos disponibles</h2>
           </div>
-          <p>Herramientas organizadas por área clínica para facilitar la evaluación del paciente crítico adulto.</p>
+          <p>Módulos organizados por dominio fisiopatológico para la evaluación del adulto crítico.</p>
         </div>
 
         <div class="menu">
@@ -237,8 +209,8 @@
               <div class="icon" aria-hidden="true">🧠</div>
               <h3>Neurología crítica</h3>
               <p>
-                Escalas y herramientas para valorar conciencia, delirium, accidente cerebrovascular,
-                hemorragia subaracnoidea y lesión cerebral traumática.
+                Escalas clínicas validadas para evaluar nivel de conciencia, sedación/agitación,
+                delirium, ictus, hemorragia subaracnoidea y trauma craneoencefálico.
               </p>
             </a>
           </article>
@@ -248,8 +220,8 @@
               <div class="icon" aria-hidden="true">🫁</div>
               <h3>Ventilación mecánica</h3>
               <p>
-                Parámetros respiratorios para evaluar mecánica pulmonar, protección ventilatoria,
-                driving pressure, compliance y oxigenación.
+                Índices de oxigenación y mecánica respiratoria (compliance, driving pressure,
+                potencia mecánica y protección pulmonar) en soporte ventilatorio invasivo.
               </p>
             </a>
           </article>
@@ -259,8 +231,8 @@
               <div class="icon" aria-hidden="true">🩺</div>
               <h3>Monitoreo hemodinámico</h3>
               <p>
-                Herramientas para analizar perfusión, gasto cardíaco, presión arterial media,
-                resistencia vascular y transporte de oxígeno.
+                Parámetros de perfusión y función cardiovascular: presión arterial media, gasto y
+                volumen sistólico, resistencias vasculares y aporte/consumo de oxígeno.
               </p>
             </a>
           </article>
@@ -270,8 +242,8 @@
               <div class="icon" aria-hidden="true">🩸</div>
               <h3>Ácido-base y medio interno</h3>
               <p>
-                Recursos para interpretar gases arteriales, anión gap, trastornos metabólicos,
-                trastornos respiratorios y alteraciones del medio interno.
+                Herramientas para análisis gasométrico, brecha aniónica, compensación esperada,
+                trastornos mixtos y alteraciones electrolíticas y osmóticas.
               </p>
             </a>
           </article>
@@ -281,103 +253,100 @@
               <div class="icon" aria-hidden="true">📈</div>
               <h3>Sistemas de puntuación</h3>
               <p>
-                Scores de gravedad, pronóstico y deterioro clínico como SOFA, APACHE, SAPS,
-                NEWS y otras escalas utilizadas en medicina crítica.
+                Escalas de disfunción orgánica, severidad y alerta clínica utilizadas en UCI y
+                urgencias, con atención a su población de validación y finalidad pronóstica.
               </p>
             </a>
           </article>
         </div>
       </section>
 
-      <section class="seo-content" aria-label="Información clínica y preguntas frecuentes">
-        <h2>¿Por qué son importantes las variables clínicas en UCI?</h2>
+      <section id="evidencia-clinica" class="seo-content" aria-label="Evidencia científica, limitaciones y preguntas frecuentes">
+        <h2>Base científica y selección de fórmulas</h2>
         <p>
-          El paciente crítico suele presentar alteraciones simultáneas de múltiples sistemas
-          orgánicos. Por esta razón, la toma de decisiones requiere integrar información de
-          diferentes dominios: respiratorio, cardiovascular, neurológico, renal, metabólico
-          y hematológico.
+          Las calculadoras de este apartado se construyen a partir de ecuaciones fisiológicas
+          consolidadas, publicaciones originales de validación y guías de práctica clínica de
+          sociedades de medicina crítica. Cuando existen distintas variantes o modificaciones de una
+          fórmula o escala, es fundamental verificar cuál corresponde al protocolo o estudio de
+          referencia utilizado.
         </p>
         <p>
-          Las calculadoras clínicas ayudan a estandarizar esa evaluación. Su uso puede reducir
-          errores de cálculo, mejorar la comunicación entre profesionales y facilitar el
-          seguimiento de tendencias. Sin embargo, su utilidad depende de la calidad de los datos
-          ingresados y de una interpretación clínica adecuada.
-        </p>
-
-        <h2>Uso clínico responsable</h2>
-        <p>
-          Estas herramientas tienen un propósito educativo y de apoyo clínico. No sustituyen
-          el juicio médico, la valoración directa del paciente ni los protocolos institucionales.
-          Los resultados deben interpretarse siempre junto con la situación clínica, la evolución
-          temporal y los objetivos terapéuticos.
+          La precisión del resultado depende directamente de la calidad de los datos de entrada
+          (por ejemplo, unidades correctas, peso predicho vs. real, valores arteriales o venosos
+          adecuados) y de la comprensión de los supuestos fisiológicos de cada ecuación.
         </p>
 
-        <h2>Limitaciones</h2>
+        <h2>Uso clínico responsable y alcance</h2>
         <p>
-          Las calculadoras pueden no ser aplicables a todas las poblaciones, especialmente si
-          fueron validadas en adultos y se utilizan en pacientes pediátricos, obstétricos o con
-          condiciones clínicas muy específicas. Además, algunos scores fueron diseñados para
-          estratificación poblacional y no para definir decisiones terapéuticas individuales.
+          Estas herramientas tienen fines educativos y de apoyo clínico. No sustituyen la
+          evaluación médica presencial, el diagnóstico individualizado ni las guías o protocolos
+          de cada hospital o unidad de cuidados intensivos.
         </p>
 
-        <h2>Evidencia científica</h2>
+        <h2>Limitaciones metodológicas y poblacionales</h2>
         <p>
-          Las herramientas de Critical Care Tools deben basarse en literatura científica revisada
-          por pares, guías clínicas internacionales, consensos de sociedades científicas y estudios
-          originales cuando corresponda. Cada calculadora individual debe incluir sus referencias
-          específicas, idealmente con DOI, PMID o enlace a la publicación.
+          Las escalas y ecuaciones validadas en pacientes adultos críticos pueden perder exactitud
+          o no ser aplicables en pacientes pediátricos, neonatales, gestantes o en situaciones
+          clínicas no contempladas en los estudios originales. Asimismo, muchos scores de
+          gravedad están diseñados para caracterizar cohortes o apoyar la vigilancia clínica y no
+          deben emplearse por sí solos para tomar decisiones terapéuticas definitivas.
         </p>
 
         <h2>Preguntas frecuentes</h2>
         <dl class="faq-list">
-          <dt><h3>¿Qué son las variables clínicas?</h3></dt>
+          <dt><h3>¿Qué son las variables clínicas y cómo se usan en UCI?</h3></dt>
           <dd>
             <p>
-              Son parámetros fisiológicos, bioquímicos, ventilatorios, neurológicos o hemodinámicos
-              que ayudan a evaluar el estado del paciente y su evolución durante la atención clínica.
+              Son parámetros fisiológicos, bioquímicos, ventilatorios, neurológicos, hemodinámicos
+              o pronósticos que ayudan a cuantificar la disfunción orgánica, monitorizar la
+              respuesta terapéutica y detectar deterioro clínico de forma temprana.
+            </p>
+          </dd>
+
+          <dt><h3>¿En qué evidencia científica se fundamentan estas calculadoras?</h3></dt>
+          <dd>
+            <p>
+              Se basan en ecuaciones fisiológicas establecidas, estudios de validación originales y
+              guías clínicas de medicina intensiva. Cada módulo y herramienta específica debe
+              consultarse junto con sus referencias y criterios de validación.
             </p>
           </dd>
 
           <dt><h3>¿Las calculadoras reemplazan el criterio médico?</h3></dt>
           <dd>
             <p>
-              No. Son herramientas de apoyo. La decisión final siempre debe basarse en la valoración
-              integral del paciente y en el juicio del equipo tratante.
+              No. Son herramientas de apoyo educativo y clínico. La decisión final siempre debe
+              basarse en la valoración integral del paciente, la tendencia temporal de los
+              parámetros y el juicio del equipo tratante.
             </p>
           </dd>
 
-          <dt><h3>¿Pueden utilizarse en urgencias?</h3></dt>
+          <dt><h3>¿Pueden utilizarse en urgencias o áreas de reanimación?</h3></dt>
           <dd>
             <p>
-              Muchas herramientas pueden ser útiles en urgencias, especialmente para detección de
-              gravedad, evaluación respiratoria, shock, sepsis o deterioro neurológico. Aun así,
-              deben interpretarse dentro del contexto clínico.
-            </p>
-          </dd>
-
-          <dt><h3>¿Cada cuánto deben reevaluarse?</h3></dt>
-          <dd>
-            <p>
-              Depende de la condición del paciente. En escenarios inestables, las variables clínicas
-              deben reevaluarse de forma frecuente y compararse con la tendencia previa.
+              Muchas variables y escalas son útiles en urgencias y reanimación para estimar
+              gravedad, oxigenación, perfusión, desequilibrios ácido-base o estado neurológico,
+              siempre integradas al contexto clínico.
             </p>
           </dd>
 
           <dt><h3>¿Estas herramientas sirven para pacientes pediátricos?</h3></dt>
           <dd>
             <p>
-              Solo deben usarse en pediatría si la escala o fórmula fue validada para esa población.
-              Muchas herramientas de medicina crítica adulta no son directamente extrapolables.
+              Solo deben aplicarse a población pediátrica cuando la ecuación o escala haya sido
+              específicamente validada para niños. Muchas fórmulas y puntuaciones de UCI de adultos
+              no son directamente extrapolables.
             </p>
           </dd>
         </dl>
       </section>
 
       <aside class="about-mini" aria-label="Información editorial">
-        <h2>Responsable editorial</h2>
+        <h2>Responsable editorial y revisión</h2>
         <p>
-          Contenido elaborado y revisado por una médica residente de Medicina Crítica y Cuidados Intensivos. Critical Care Tools desarrolla recursos
-          educativos basados en evidencia para apoyar la evaluación del paciente crítico.
+          Contenido redactado y revisado por una médica residente de Medicina Crítica y Cuidados
+          Intensivos. Critical Care Tools elabora recursos educativos orientados a profesionales
+          de la salud con base en literatura científica y guías clínicas.
         </p>
         <p>
           <time datetime="2026-07">Última actualización: julio de 2026</time>.
