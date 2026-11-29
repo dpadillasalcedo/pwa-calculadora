@@ -6,13 +6,12 @@
   ========================== -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google-adsense-account" content="ca-pub-2985318585101906" />
 
   <title>Calculadoras de Ventilación Mecánica UCI | PBW, Driving Pressure y PCO₂</title>
 
   <meta
     name="description"
-    content="Calculadoras de ventilación mecánica para UCI: peso corporal predicho PBW, Driving Pressure, compliance, ajuste de PCO₂, componente resistivo y presión transpulmonar."
+    content="Calculadoras de ventilación mecánica basadas en evidencia para UCI: PBW, Driving Pressure y compliance estática del sistema respiratorio, ajuste de PCO₂, componente resistivo y presión transpulmonar dinámica."
   />
 
   <meta
@@ -26,8 +25,6 @@
   <!-- Preconnect & Preload para optimización de carga -->
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
-  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
   <link rel="preload" href="/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.css?v=6" as="style" />
 
   <!-- =========================
@@ -57,30 +54,6 @@
   />
 
   <!-- =========================
-       OPEN GRAPH & TWITTER
-  ========================== -->
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="es_ES" />
-  <meta property="og:locale:alternate" content="en_US" />
-  <meta property="og:site_name" content="Critical Care Tools" />
-  <meta property="og:title" content="Calculadoras de Ventilación Mecánica UCI | PBW, Driving Pressure y PCO₂" />
-  <meta
-    property="og:description"
-    content="Herramientas clínicas para calcular PBW, Driving Pressure, compliance, ajuste de PCO₂ y presión transpulmonar en UCI."
-  />
-  <meta
-    property="og:url"
-    content="https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html"
-  />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Calculadoras de Ventilación Mecánica UCI | PBW, Driving Pressure y PCO₂" />
-  <meta
-    name="twitter:description"
-    content="Calculadoras clínicas para ventilación mecánica protectora en pacientes críticos adultos."
-  />
-
-  <!-- =========================
        CSS
   ========================== -->
   <link
@@ -88,32 +61,15 @@
     href="/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.css?v=6"
   />
 
-<script id="cookieyes" type="text/javascript" src="https://cdn-cookieyes.com/client_data/d895ae9ef0cf6d2de45bbe28/script.js"></script>
-
-  
   <!-- =========================
-       GOOGLE ANALYTICS GA4 (Corregido: 'granted')
+       GOOGLE ANALYTICS GA4
   ========================== -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQREHQ56Q4"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', {
-      'analytics_storage': 'granted',
-      'ad_storage': 'denied',
-      'ad_user_data': 'denied',
-      'ad_personalization': 'denied'
-    });
     gtag('js', new Date());
     gtag('config', 'G-WQREHQ56Q4', { send_page_view: true, transport_type: 'beacon' });
-  </script>
-
-  <!-- =========================
-       ADSENSE
-  ========================== -->
-  <script async
-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2985318585101906"
-    crossorigin="anonymous">
   </script>
 
   <!-- =========================
@@ -151,7 +107,7 @@
     "@context": "https://schema.org",
     "@type": "MedicalWebPage",
     "name": "Calculadoras de Ventilación Mecánica UCI",
-    "description": "Herramientas para cálculo de PBW, Driving Pressure, compliance, ajuste de PCO2, componente resistivo y presión transpulmonar en ventilación mecánica invasiva.",
+    "description": "Herramientas basadas en evidencia para cálculo de PBW, Driving Pressure y compliance estática del sistema respiratorio, ajuste de PCO2, componente resistivo y presión transpulmonar dinámica.",
     "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html",
     "inLanguage": "es",
     "about": {
@@ -185,7 +141,7 @@
         "name": "¿Qué volumen tidal utilizar en ventilación protectora?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "En pacientes con SDRA se suele utilizar un volumen tidal aproximado de 6 mL/kg de peso corporal predicho, ajustando según presión plateau, Driving Pressure, oxigenación, ventilación y tolerancia clínica."
+          "text": "En pacientes con SDRA se suele utilizar un volumen tidal aproximado de 6 mL/kg de peso corporal predicho (PBW), ajustando según presión plateau, Driving Pressure, oxigenación, ventilación y tolerancia clínica."
         }
       },
       {
@@ -193,15 +149,15 @@
         "name": "¿Qué Driving Pressure se considera elevada?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No existe un único punto de corte universal para todos los pacientes, pero valores elevados deben motivar revisión del volumen tidal, PEEP, compliance y estrategia ventilatoria global."
+          "text": "No existe un único punto de corte universal para todos los pacientes, pero valores elevados (habitualmente >15 cmH2O en SDRA) deben motivar revisión del volumen tidal, PEEP, compliance y estrategia ventilatoria global."
         }
       },
       {
         "@type": "Question",
-        "name": "¿Qué significa una compliance baja?",
+        "name": "¿Qué significa una compliance estática baja del sistema respiratorio?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Una compliance baja indica que se genera más presión por cada unidad de volumen administrado. Puede observarse en SDRA, edema pulmonar, atelectasias, obesidad, hipertensión abdominal o alteraciones de la pared torácica."
+          "text": "La compliance del sistema respiratorio es una medición estática que incluye tanto el pulmón como la caja torácica. Una compliance baja indica que se requiere mayor presión por unidad de volumen administrado, lo cual puede deberse a patología pulmonar (SDRA, edema, atelectasias) o de la pared torácica/abdominal (obesidad, hipertensión intraabdominal, derrame o alteraciones torácicas)."
         }
       },
       {
@@ -214,10 +170,10 @@
       },
       {
         "@type": "Question",
-        "name": "¿Cuándo interpretar presión transpulmonar?",
+        "name": "¿Cuándo interpretar presión transpulmonar como medición dinámica?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Puede ser útil en pacientes seleccionados con mecánica compleja, especialmente cuando la presión pleural o la pared torácica influyen de forma importante en las presiones medidas en la vía aérea."
+          "text": "La presión transpulmonar (y sus componentes dinámicos a lo largo del ciclo respiratorio) es útil en pacientes seleccionados con mecánica compleja, especialmente cuando la presión pleural o la caja torácica influyen de forma importante en las presiones de la vía aérea."
         }
       },
       {
@@ -233,7 +189,7 @@
         "name": "¿Qué indica una POCC muy negativa?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Puede sugerir esfuerzo inspiratorio excesivo y riesgo de lesión pulmonar autoinfligida por el paciente, especialmente durante ventilación asistida."
+          "text": "Puede sugerir esfuerzo inspiratorio excesivo y riesgo de lesión pulmonar autoinfligida por el paciente (P-SILI), especialmente durante ventilación asistida."
         }
       },
       {
@@ -276,20 +232,17 @@
        BREADCRUMB
   ========================== -->
   <nav class="breadcrumb" aria-label="Navegación de migas de pan">
-    <ol itemscope itemtype="https://schema.org/BreadcrumbList" style="list-style: none; padding: 0; margin: 0; display: flex; gap: 0.5rem;">
-      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <a href="https://criticalcaretools.com/" itemprop="item"><span itemprop="name">Inicio</span></a>
-        <meta itemprop="position" content="1" />
+    <ol style="list-style: none; padding: 0; margin: 0; display: flex; gap: 0.5rem;">
+      <li>
+        <a href="https://criticalcaretools.com/">Inicio</a>
+        <span aria-hidden="true">›</span>
       </li>
-      <span aria-hidden="true">›</span>
-      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <a href="https://criticalcaretools.com/calculadoras/variables-clinicas/variables.html" itemprop="item"><span itemprop="name">Variables clínicas</span></a>
-        <meta itemprop="position" content="2" />
+      <li>
+        <a href="https://criticalcaretools.com/calculadoras/variables-clinicas/variables.html">Variables clínicas</a>
+        <span aria-hidden="true">›</span>
       </li>
-      <span aria-hidden="true">›</span>
-      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <span itemprop="name" aria-current="page">Ventilación mecánica</span>
-        <meta itemprop="position" content="3" />
+      <li>
+        <span aria-current="page">Ventilación mecánica</span>
       </li>
     </ol>
   </nav>
@@ -298,12 +251,10 @@
        HEADER
   ========================== -->
   <header class="app-header">
-    <span class="eyebrow">HERRAMIENTAS CLÍNICAS / VENTILACIÓN</span>
+    <span class="eyebrow">HERRAMIENTAS CLÍNICAS BASADAS EN EVIDENCIA / VENTILACIÓN</span>
     <h1>Calculadoras de ventilación mecánica para pacientes en UCI</h1>
     <p class="subtitle">
-      Herramientas para calcular peso corporal predicho, Driving Pressure, compliance,
-      ajuste de PCO₂, componente resistivo, presión transpulmonar y parámetros de
-      ventilación mecánica protectora en pacientes críticos adultos.
+      Herramientas clínicas para calcular peso corporal predicho (PBW), Driving Pressure y compliance estática del sistema respiratorio, ajuste orientativo de PCO₂, componente resistivo y presión transpulmonar dinámica en ventilación mecánica invasiva.
     </p>
   </header>
 
@@ -311,27 +262,17 @@
     <h2>Evaluación de la mecánica ventilatoria en cuidados intensivos</h2>
 
     <p>
-      La ventilación mecánica invasiva es una intervención frecuente en la Unidad de Cuidados
-      Intensivos para sostener el intercambio gaseoso, disminuir el trabajo respiratorio y
-      estabilizar pacientes con insuficiencia respiratoria aguda. Su ajuste requiere integrar
-      oxigenación, ventilación minuto, presión de vía aérea, distensibilidad pulmonar, resistencia
-      y sincronía paciente-ventilador.
+      La ventilación mecánica invasiva es una intervención central en la Unidad de Cuidados
+      Intensivos para sostener el intercambio gaseoso, reducir el trabajo respiratorio y
+      estabilizar pacientes con insuficiencia respiratoria aguda. Su ajuste seguro requiere
+      integrar oxigenación, ventilación minuto, presiones en la vía aérea, distensibilidad
+      (compliance), resistencia, esfuerzo del paciente y sincronía con el ventilador.
     </p>
 
     <p>
-      Esta sección reúne herramientas orientativas para apoyar la ventilación protectora del
-      paciente crítico adulto. Los resultados deben interpretarse junto con gasometría arterial,
-      mecánica respiratoria, presión plateau, PEEP, volumen corriente, sedación, esfuerzo
-      inspiratorio y evolución clínica.
-    </p>
-
-    <h2>¿Qué incluye esta página?</h2>
-
-    <p>
-      Incluye cálculo de peso corporal predicho para estimar volumen tidal, ajuste orientativo
-      de PCO₂ según ventilación minuto, Driving Pressure y compliance, componente resistivo,
-      presión transpulmonar, compliance pulmonar y parámetros relacionados con drive respiratorio
-      como P0.1 y POCC.
+      Esta sección reúne calculadoras orientativas para apoyar la ventilación mecánica protectora
+      en adultos críticos. Los cálculos no sustituyen el análisis de curvas del ventilador, la
+      gasometría arterial, la exploración clínica ni los protocolos institucionales.
     </p>
   </section>
 
@@ -351,7 +292,10 @@
     <h2><span aria-hidden="true">🫁</span> Peso corporal predicho (PBW)</h2>
 
     <p class="note">
-      Cálculo basado en ARDSnet. Se utiliza para definir ventilación protectora.
+      Cálculo basado en ARDSnet a partir de talla y sexo biológico.
+    </p>
+    <p class="clinical-scope">
+      <strong>Función clínica y aplicación:</strong> Se utiliza en pacientes adultos bajo ventilación mecánica invasiva para estimar el tamaño pulmonar esperado y titular volúmenes tidales protectores (por ejemplo, 6 mL/kg de PBW en SDRA), evitando sobredistensión por usar peso corporal real en pacientes con sobrepeso u obesidad.
     </p>
 
     <div class="form-group">
@@ -371,6 +315,11 @@
     </button>
 
     <div id="resultadoPeso" class="result" aria-live="polite"></div>
+
+    <p class="score-ref">
+      Ensayo / protocolo de referencia: The Acute Respiratory Distress Syndrome Network. Ventilation with lower tidal volumes as compared with traditional tidal volumes for acute lung injury and the acute respiratory distress syndrome. <em>N Engl J Med</em>. 2000;342(18):1301–1308.
+      <a href="https://pubmed.ncbi.nlm.nih.gov/10793162/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 10793162)</a>.
+    </p>
   </section>
 
   <!-- =========================
@@ -380,8 +329,10 @@
     <h2><span aria-hidden="true">🫁</span> Ajuste de PCO₂</h2>
 
     <p class="note">
-      Relación inversa entre PCO₂ y ventilación minuto.
-      No reemplaza gasometría ni criterio clínico.
+      Estimación orientativa basada en la relación inversa entre PCO₂ alveolar/arterial y ventilación minuto.
+    </p>
+    <p class="clinical-scope">
+      <strong>Función clínica y aplicación:</strong> Apoya el ajuste de ventilación minuto (frecuencia respiratoria o volumen tidal) en pacientes ventilados cuando se busca modificar la PaCO₂, siempre priorizando metas de protección pulmonar, pH, hipercapnia permisiva cuando esté indicada y ausencia de atrapamiento aéreo (auto-PEEP).
     </p>
 
     <div class="form-group">
@@ -412,6 +363,10 @@
 
     <div id="resultadoPCO2" class="result" aria-live="polite"></div>
     <div id="resultadoPCO2Detalle" class="note" aria-live="polite"></div>
+
+    <p class="score-ref">
+      Fundamento fisiológico: Relación inversa entre ventilación alveolar ($\dot{V}_A$) y $\text{PaCO}_2$ ($\text{PaCO}_2 \propto \dot{V}\text{CO}_2 / \dot{V}_A$) en fisiología respiratoria clínica; West JB, Luks AM. <em>West's Respiratory Physiology: The Essentials</em>. Wolters Kluwer.
+    </p>
   </section>
 
   <!-- =========================
@@ -421,9 +376,11 @@
     <h2><span aria-hidden="true">🫁</span> Driving Pressure (ΔP) y complacencia pulmonar</h2>
 
     <p class="note">
-      <strong>ΔP = Pplat − PEEP</strong><br>
-      <strong>Compliance (Crs) = Vt / ΔP</strong><br>
-      Evaluación del estrés pulmonar y la mecánica respiratoria.
+      <strong>Mediciones estáticas:</strong> <strong>ΔP = Pplat − PEEP</strong> y <strong>Compliance del sistema respiratorio (C<sub>rs</sub>) = Vt / ΔP</strong>.<br>
+      Aclaración: la <strong>compliance del sistema respiratorio</strong> incluye tanto <strong>la caja torácica como el pulmón</strong>.
+    </p>
+    <p class="clinical-scope">
+      <strong>Función clínica y aplicación:</strong> Evalúa de forma estática la presión de distensión cíclica (ΔP) y la compliance del sistema respiratorio (pulmón + caja torácica) en pacientes bajo ventilación controlada con pausa inspiratoria adecuada y sin esfuerzo muscular activo. Ayuda a estimar el riesgo de estrés/strain mecánico en SDRA e insuficiencia respiratoria aguda.
     </p>
 
     <div class="form-group">
@@ -443,6 +400,11 @@
 
     <div id="resultadoDeltaP" class="result" aria-live="polite"></div>
     <div id="interpretacionDeltaP" class="note" aria-live="polite"></div>
+
+    <p class="score-ref">
+      Estudio de relevancia clínica: Amato MBP, Meade MO, Slutsky AS, et al. Driving pressure and survival in the acute respiratory distress syndrome. <em>N Engl J Med</em>. 2015;372(8):747–755.
+      <a href="https://pubmed.ncbi.nlm.nih.gov/25693014/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 25693014)</a>.
+    </p>
   </section>
 
   <!-- =========================
@@ -455,6 +417,9 @@
       <strong>Componente resistivo = Presión pico − Presión plateau</strong><br>
       Si se ingresa el flujo inspiratorio, también se calcula la
       <strong>resistencia de la vía aérea (Raw)</strong>.
+    </p>
+    <p class="clinical-scope">
+      <strong>Función clínica y aplicación:</strong> Diferencia el aumento de presión pico debido a resistencia al flujo en la vía aérea o el circuito respecto a cambios en la presión plateau. Se aplica ante presiones pico elevadas para evaluar secreciones, broncoespasmo, obstrucción/acodamiento del tubo endotraqueal o flujo inspiratorio alto.
     </p>
 
     <div class="form-group">
@@ -476,6 +441,11 @@
 
     <div id="resultadoResistivo" class="result" aria-live="polite"></div>
     <div id="interpretacionResistivo" class="note" aria-live="polite"></div>
+
+    <p class="score-ref">
+      Referencia de mecánica respiratoria: Lucangelo U, Bernabè F, Blanch L. Lung mechanics at the bedside: make it simple. <em>Curr Opin Crit Care</em>. 2007;13(1):64–72.
+      <a href="https://pubmed.ncbi.nlm.nih.gov/17198051/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 17198051)</a>.
+    </p>
   </section>
 
   <!-- =========================
@@ -483,6 +453,13 @@
   ========================== -->
   <section id="presion-transpulmonar" class="panel transpulmonary-calculator">
     <h2><span aria-hidden="true">🫁</span> Presión transpulmonar y mecánica respiratoria</h2>
+
+    <p class="note">
+      <strong>Mediciones dinámicas:</strong> Evalúa la presión transpulmonar y sus componentes dinámicos a lo largo del ciclo respiratorio mediante presión esofágica (P<sub>es</sub>).
+    </p>
+    <p class="clinical-scope">
+      <strong>Función clínica y aplicación:</strong> Se aplica como medición dinámica en pacientes seleccionados con mecánica respiratoria compleja (por ejemplo, obesidad severa, hipertensión intraabdominal, alteraciones de la pared torácica o SDRA moderado-severo) para distinguir el aporte pulmonar del de la caja torácica y orientar la titulación de PEEP o prevención de sobredistensión.
+    </p>
 
     <div class="grid-2">
       <div>
@@ -528,11 +505,16 @@
 
       <p><strong>Componente pulmonar de la presión:</strong> <span id="ptp-lung-component">--</span>%</p>
       <p><strong>Componente de caja torácica:</strong> <span id="ptp-chest-component">--</span>%</p>
-      
+
       <p class="note">
         *La presencia de presiones transpulmonares negativas al final de la espiración es indicativa de tendencia al colapso. Por lo tanto algunos autores sugieren titular la PEEP hasta hacerla ligeramente positiva. Valores a tener en cuenta: Ptranspulmonar inspiratoria &lt; 20 cmH₂O para prevenir sobredistensión; Ptranspulmonar espiratoria 0–10 cmH₂O para prevenir colapso.
       </p>
     </div>
+
+    <p class="score-ref">
+      Ensayo / referencia clínica: Talmor D, Sarge T, Malhotra A, et al. Mechanical ventilation guided by esophageal pressure in acute lung injury. <em>N Engl J Med</em>. 2008;359(20):2095–2104.
+      <a href="https://pubmed.ncbi.nlm.nih.gov/19001507/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 19001507)</a>.
+    </p>
   </section>
 
   <!-- =========================
@@ -555,8 +537,10 @@
       <h2>P0.1 y POCC en ventilación mecánica</h2>
 
       <p>
-        La P0.1 y la POCC son herramientas útiles para estimar el drive respiratorio
-        y el esfuerzo inspiratorio durante la ventilación mecánica asistida.
+        La P0.1 y la POCC son herramientas clínicas para estimar el drive respiratorio central
+        y el esfuerzo inspiratorio durante la ventilación mecánica asistida, apoyando el
+        ajuste del soporte ventilatorio, la sedación y la evaluación de asincronías o riesgo
+        de P-SILI.
       </p>
 
       <h3>P0.1</h3>
@@ -627,6 +611,10 @@
           </tr>
         </tbody>
       </table>
+
+      <p class="score-ref">
+        Referencias de referencia clínica: Whitelaw WA, Derenne JP, Milic-Emili J. Occlusion pressure as a measure of respiratory center output in conscious man. <em>Respir Physiol</em>. 1975 (<a href="https://pubmed.ncbi.nlm.nih.gov/1138276/" target="_blank" rel="noopener noreferrer">PubMed 1138276</a>); Bertoni M, Telias I, Urrea M, et al. A novel non-invasive method to detect excessively high respiratory effort and dynamic transpulmonary driving pressure during mechanical ventilation. <em>Crit Care</em>. 2019 (<a href="https://pubmed.ncbi.nlm.nih.gov/31661029/" target="_blank" rel="noopener noreferrer">PubMed 31661029</a>).
+      </p>
     </div>
   </section>
 
@@ -644,19 +632,19 @@
       inducida por ventilación.
     </p>
 
-    <h3>Peso corporal predicho</h3>
+    <h3>Peso corporal predicho (PBW)</h3>
     <p>
       El peso corporal predicho se calcula a partir de la talla y el sexo, y se utiliza para
       estimar el volumen tidal en ventilación protectora. A diferencia del peso real, refleja
       mejor el tamaño pulmonar esperado.
     </p>
 
-    <h3>Driving Pressure y compliance</h3>
+    <h3>Driving Pressure y compliance estática del sistema respiratorio</h3>
     <p>
-      La Driving Pressure corresponde a la diferencia entre presión plateau y PEEP. Una
-      Driving Pressure elevada puede sugerir mayor estrés mecánico sobre el pulmón. La compliance
-      del sistema respiratorio ayuda a interpretar la relación entre volumen administrado y
-      presión generada.
+      La Driving Pressure corresponde a la diferencia entre presión plateau y PEEP en mediciones
+      estáticas, mientras que la compliance del sistema respiratorio incluye tanto el pulmón
+      como la caja torácica. Interpretar ambos parámetros junto con la PEEP ayuda a valorar el
+      estrés mecánico y distinguir causas pulmonares de extrapulmonares.
     </p>
 
     <h3>Componente resistivo</h3>
@@ -666,12 +654,12 @@
       estrecho, acodamiento del circuito o aumento del flujo inspiratorio.
     </p>
 
-    <h3>Presión transpulmonar</h3>
+    <h3>Presión transpulmonar (mediciones dinámicas)</h3>
     <p>
-      La presión transpulmonar intenta diferenciar la presión aplicada al pulmón de la presión
-      absorbida por la pared torácica. Puede ser útil en escenarios seleccionados, especialmente
-      cuando la mecánica del sistema respiratorio está influida por obesidad, hipertensión
-      abdominal, edema o alteraciones marcadas de la caja torácica.
+      La presión transpulmonar y sus evaluaciones dinámicas buscan diferenciar la presión
+      aplicada al pulmón de la presión absorbida por la pared torácica. Pueden ser útiles en
+      escenarios seleccionados, especialmente cuando la mecánica del sistema respiratorio está
+      influida por obesidad, hipertensión abdominal, edema o alteraciones marcadas de la caja torácica.
     </p>
 
     <h3>P0.1 y POCC</h3>
@@ -700,12 +688,13 @@
         </p>
       </dd>
 
-      <dt><h3>¿Qué significa una compliance baja?</h3></dt>
+      <dt><h3>¿Qué significa una compliance estática baja del sistema respiratorio?</h3></dt>
       <dd>
         <p>
-          Una compliance baja indica que se genera más presión por cada unidad de volumen administrado.
-          Puede observarse en SDRA, edema pulmonar, atelectasias, obesidad, hipertensión abdominal o
-          alteraciones de la pared torácica.
+          La compliance del sistema respiratorio es una medición estática que incluye tanto el pulmón
+          como la caja torácica. Una compliance baja indica que se genera más presión por cada unidad
+          de volumen administrado y puede observarse en SDRA, edema pulmonar, atelectasias, obesidad,
+          hipertensión abdominal o alteraciones de la pared torácica.
         </p>
       </dd>
 
@@ -718,11 +707,12 @@
         </p>
       </dd>
 
-      <dt><h3>¿Cuándo interpretar presión transpulmonar?</h3></dt>
+      <dt><h3>¿Cuándo interpretar presión transpulmonar como medición dinámica?</h3></dt>
       <dd>
         <p>
-          Puede ser útil en pacientes seleccionados con mecánica compleja, especialmente cuando la presión
-          pleural o la pared torácica influyen de forma importante en las presiones medidas en la vía aérea.
+          Puede ser útil en pacientes seleccionados con mecánica compleja (mediciones dinámicas),
+          especialmente cuando la presión pleural o la caja torácica influyen de forma importante en
+          las presiones medidas en la vía aérea.
         </p>
       </dd>
 
@@ -756,7 +746,7 @@
     <ul>
       <li>The Acute Respiratory Distress Syndrome Network. Ventilation with lower tidal volumes as compared with traditional tidal volumes for acute lung injury and the acute respiratory distress syndrome. N Engl J Med. 2000.</li>
       <li>Amato MBP, Meade MO, Slutsky AS, et al. Driving pressure and survival in the acute respiratory distress syndrome. N Engl J Med. 2015.</li>
-      <li>Guías internacionales y consensos sobre ventilación mecánica protectora en cuidados intensivos.</li>
+      <li>Talmor D, Sarge T, Malhotra A, et al. Mechanical ventilation guided by esophageal pressure in acute lung injury. N Engl J Med. 2008.</li>
     </ul>
   </section>
 
