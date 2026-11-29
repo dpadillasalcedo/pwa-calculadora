@@ -1,5 +1,3 @@
-console.log("neuro.js cargado correctamente");
-
 /* =========================================================
    HELPERS
 ========================================================= */
@@ -12,10 +10,14 @@ function setHTML(id, html) {
   if (el) el.innerHTML = html;
 }
 
+function setText(id, text) {
+  const el = $(id);
+  if (el) el.textContent = text;
+}
+
 function getSelectInt(id) {
   const el = $(id);
-  if (!el) return null;
-  if (el.value === "") return null;
+  if (!el || el.value === "") return null;
   const n = Number(el.value);
   return Number.isFinite(n) ? n : null;
 }
@@ -32,13 +34,9 @@ function setResultBox(id, html, kind) {
    INIT
 ========================================================= */
 document.addEventListener("DOMContentLoaded", () => {
-  // CAM-ICU init
   resetCAMICU();
-
-  // NIHSS init
   resetNIHSS();
 
-  // Bind CAM-ICU events
   ["cam_step1", "cam_step2", "cam_step3", "cam_step4"].forEach((id) => {
     const el = $(id);
     if (el) el.addEventListener("change", evaluarCAMICU);
@@ -57,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
    - Excepto: si paso 1 o 2 es negativo, muestra negativo temprano
 ========================================================= */
 function resetCAMICU() {
-  ["cam_step1","cam_step2","cam_step3","cam_step4"].forEach((id) => {
+  ["cam_step1", "cam_step2", "cam_step3", "cam_step4"].forEach((id) => {
     const el = $(id);
     if (el) el.value = "";
   });
@@ -69,7 +67,7 @@ function resetCAMICU() {
   if (wait) wait.classList.remove("hidden");
 
   setResultBox("resultadoCAMICU", "", null);
-  setHTML("interpretacionCAMICU", "");
+  setText("interpretacionCAMICU", "");
 }
 
 function evaluarCAMICU() {
@@ -81,16 +79,16 @@ function evaluarCAMICU() {
   const steps34 = $("cam_steps34");
   const wait = $("cam_wait");
 
-  // Aún no completó paso 1 y 2 → no mostrar resultado
+  // Aún no completó paso 1 y 2 -> no mostrar resultado
   if (s1 === null || s2 === null) {
     if (steps34) steps34.classList.add("hidden");
     if (wait) wait.classList.remove("hidden");
     setResultBox("resultadoCAMICU", "", null);
-    setHTML("interpretacionCAMICU", "");
+    setText("interpretacionCAMICU", "");
     return;
   }
 
-  // Si alguno es negativo temprano → conclusión negativa inmediata
+  // Si alguno es negativo temprano -> conclusión negativa inmediata
   if (s1 === 0 || s2 === 0) {
     if (steps34) steps34.classList.add("hidden");
     if (wait) wait.classList.add("hidden");
@@ -101,22 +99,19 @@ function evaluarCAMICU() {
       "result-ok"
     );
 
-    setHTML(
+    setText(
       "interpretacionCAMICU",
       "Si cambia el estado mental o la atención, repetir la evaluación. Interpretar en contexto clínico."
     );
     return;
   }
 
-  // Paso 1 y 2 positivos → habilitar pasos 3/4
+  // Paso 1 y 2 positivos -> habilitar pasos 3/4
   if (steps34) steps34.classList.remove("hidden");
   if (wait) wait.classList.add("hidden");
 
-  // Regla del usuario:
-  // No mostrar resultado hasta completar paso 3 o 4,
-  // salvo negativo temprano (ya cubierto).
-  const has3 = (s3 !== null);
-  const has4 = (s4 !== null);
+  const has3 = s3 !== null;
+  const has4 = s4 !== null;
 
   if (!has3 && !has4) {
     setResultBox(
@@ -124,15 +119,13 @@ function evaluarCAMICU() {
       "Completar <strong>Paso 3</strong> o <strong>Paso 4</strong> para concluir la evaluación.",
       "result-warn"
     );
-    setHTML("interpretacionCAMICU", "");
+    setText("interpretacionCAMICU", "");
     return;
   }
 
-  // Conclusión:
-  // Positivo si 1 + 2 + (3 o 4)
-  const positivo = (s3 === 1) || (s4 === 1);
+  // Conclusión: Positivo si 1 + 2 + (3 o 4)
+  const positivo = s3 === 1 || s4 === 1;
 
-  // Si se respondió uno de los pasos y es positivo → ya concluye positivo
   if (positivo) {
     setResultBox(
       "resultadoCAMICU",
@@ -140,15 +133,14 @@ function evaluarCAMICU() {
       "result-bad"
     );
 
-    setHTML(
+    setText(
       "interpretacionCAMICU",
       "Compatible con delirium según CAM-ICU. Confirmar factores precipitantes (sepsis, hipoxemia, sedación, abstinencia, etc.) y plan de manejo."
     );
     return;
   }
 
-  // Si ninguno de los respondidos es positivo, solo podemos concluir negativo si:
-  // - se completaron ambos (3 y 4) y ambos negativos
+  // Negativo solo si ambos (3 y 4) fueron completados y ninguno es positivo
   if (has3 && has4 && s3 === 0 && s4 === 0) {
     setResultBox(
       "resultadoCAMICU",
@@ -156,7 +148,7 @@ function evaluarCAMICU() {
       "result-ok"
     );
 
-    setHTML(
+    setText(
       "interpretacionCAMICU",
       "Si hay sospecha clínica, repetir evaluación y revisar sedación/analgesia, sueño, dolor y entorno."
     );
@@ -169,7 +161,7 @@ function evaluarCAMICU() {
     "Resultado aún <strong>inconcluso</strong>: falta completar el otro paso (3 o 4) para descartar.",
     "result-warn"
   );
-  setHTML("interpretacionCAMICU", "");
+  setText("interpretacionCAMICU", "");
 }
 
 /* =========================================================
@@ -180,15 +172,15 @@ function evaluarCAMICU() {
 ========================================================= */
 function resetNIHSS() {
   const ids = [
-    "n_1a","n_1b","n_1c","n_2","n_3","n_4","n_5a","n_5b","n_6a","n_6b",
-    "n_7","n_8","n_9","n_10","n_11"
+    "n_1a", "n_1b", "n_1c", "n_2", "n_3", "n_4", "n_5a", "n_5b", "n_6a", "n_6b",
+    "n_7", "n_8", "n_9", "n_10", "n_11"
   ];
   ids.forEach((id) => {
     const el = $(id);
     if (el) el.value = "";
   });
   setResultBox("resultadoNIHSS", "", null);
-  setHTML("interpretacionNIHSS", "");
+  setText("interpretacionNIHSS", "");
 }
 
 function calcularNIHSS() {
@@ -196,16 +188,16 @@ function calcularNIHSS() {
     ["1a", "n_1a"],
     ["1b", "n_1b"],
     ["1c", "n_1c"],
-    ["2",  "n_2"],
-    ["3",  "n_3"],
-    ["4",  "n_4"],
+    ["2", "n_2"],
+    ["3", "n_3"],
+    ["4", "n_4"],
     ["5a", "n_5a"],
     ["5b", "n_5b"],
     ["6a", "n_6a"],
     ["6b", "n_6b"],
-    ["7",  "n_7"],
-    ["8",  "n_8"],
-    ["9",  "n_9"],
+    ["7", "n_7"],
+    ["8", "n_8"],
+    ["9", "n_9"],
     ["10", "n_10"],
     ["11", "n_11"]
   ];
@@ -228,31 +220,29 @@ function calcularNIHSS() {
       `Faltan ítems por completar: <strong>${faltantes.join(", ")}</strong>.`,
       "result-warn"
     );
-    setHTML("interpretacionNIHSS", "");
+    setText("interpretacionNIHSS", "");
     return;
   }
 
-  // Flags de “menor discapacitante”
-  // - Hemianopsia homónima: visual completo (n_3 == 2)
-  // - Neglect: n_11 >= 1
-  // - Afasia: n_9 >= 1
-  // - Déficit motor contra la gravedad: arm/leg >= 2
   const visual = getSelectInt("n_3");
   const neglect = getSelectInt("n_11");
   const afasia = getSelectInt("n_9");
-  const motorArm = Math.max(getSelectInt("n_5a"), getSelectInt("n_5b"));
-  const motorLeg = Math.max(getSelectInt("n_6a"), getSelectInt("n_6b"));
+  const armA = getSelectInt("n_5a");
+  const armB = getSelectInt("n_5b");
+  const legA = getSelectInt("n_6a");
+  const legB = getSelectInt("n_6b");
 
-  const flagHemianopsiaHomonima = (visual === 2);
-  const flagNeglect = (neglect !== null && neglect >= 1);
-  const flagAfasia = (afasia !== null && afasia >= 1);
-  const flagMotorContraGravedad =
-    (motorArm !== null && motorArm >= 2) || (motorLeg !== null && motorLeg >= 2);
+  const motorArm = Math.max(armA ?? 0, armB ?? 0);
+  const motorLeg = Math.max(legA ?? 0, legB ?? 0);
+
+  const flagHemianopsiaHomonima = visual === 2;
+  const flagNeglect = neglect !== null && neglect >= 1;
+  const flagAfasia = afasia !== null && afasia >= 1;
+  const flagMotorContraGravedad = motorArm >= 2 || motorLeg >= 2;
 
   const discapacitante =
     flagHemianopsiaHomonima || flagNeglect || flagAfasia || flagMotorContraGravedad;
 
-  // Clasificación simple: menor / moderado / severo
   let clasif = "";
   if (total <= 4) {
     clasif = discapacitante ? "ACV menor discapacitante" : "ACV menor";
@@ -268,15 +258,23 @@ function calcularNIHSS() {
   if (flagAfasia) flagsTxt.push("afasia");
   if (flagMotorContraGravedad) flagsTxt.push("déficit motor contra la gravedad");
 
+  const kind = clasif.includes("severo")
+    ? "result-bad"
+    : clasif.includes("moderado")
+    ? "result-warn"
+    : "result-ok";
+
   setResultBox(
     "resultadoNIHSS",
     `<strong>NIHSS total:</strong> ${total} · <strong>${clasif}</strong>`,
-    (clasif.includes("severo") ? "result-bad" : clasif.includes("moderado") ? "result-warn" : "result-ok")
+    kind
   );
 
-  const detalleFlags = (total <= 4 && discapacitante)
+  const detalleFlags = total <= 4 && discapacitante
     ? `<br><br><strong>Criterios de discapacidad detectados:</strong> ${flagsTxt.join(", ")}.`
-    : (flagsTxt.length ? `<br><br><strong>Hallazgos presentes:</strong> ${flagsTxt.join(", ")}.` : "");
+    : flagsTxt.length
+    ? `<br><br><strong>Hallazgos presentes:</strong> ${flagsTxt.join(", ")}.`
+    : "";
 
   setHTML(
     "interpretacionNIHSS",
