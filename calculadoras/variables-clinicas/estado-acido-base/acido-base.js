@@ -28,14 +28,14 @@ function calcularAnionGapCorregido() {
   const hco3 = getNum("ab_hco3");
   let alb = getNum("ab_alb");
 
-  if ([na, k, cl, hco3].some(v => v === null)) {
+  if ([na, k, cl, hco3].some((v) => v === null)) {
     setText("resultadoAnionGap", "Complete todos los valores");
     return;
   }
 
   if (!Number.isFinite(alb) || alb <= 0) alb = 4;
 
-  const ag = (na + k) - (cl + hco3);
+  const ag = na + k - (cl + hco3);
   const agCorr = ag + 2.5 * (4 - alb);
 
   setHTML(
@@ -84,7 +84,7 @@ function calcularDeltaGap() {
     return;
   }
 
-  let interp =
+  const interp =
     deltaDelta < 1
       ? "Sugiere otra acidosis metabólica asociada. Evaluar hipercloremia u otras causas."
       : deltaDelta <= 2
@@ -97,7 +97,6 @@ function calcularDeltaGap() {
   );
   setText("interpretacionDeltaGap", interp);
 }
-
 
 /* =========================
    SODIO CORREGIDO
@@ -142,55 +141,15 @@ function calcularCalcioCorregido() {
 }
 
 /* =========================
-   🔑 EXPONER FUNCIONES
+   EXPONER FUNCIONES
 ========================= */
 window.calcularAnionGapCorregido = calcularAnionGapCorregido;
 window.calcularDeltaGap = calcularDeltaGap;
 window.calcularSodioCorregido = calcularSodioCorregido;
 window.calcularCalcioCorregido = calcularCalcioCorregido;
 
-document.querySelectorAll('.content').forEach(row => {
-  row.addEventListener('click', () => {
-    row.classList.toggle('active');
+document.querySelectorAll(".content").forEach((row) => {
+  row.addEventListener("click", () => {
+    row.classList.toggle("active");
   });
 });
-
-function toggleAlgoritmoAlcalosis() {
-  const box = document.getElementById("contenidoAlgoritmoAlcalosis");
-  const btn = document.querySelector("#algoritmo-alcalosis .toggle-btn");
-
-  if (!box || !btn) return;
-
-  box.classList.toggle("active");
-
-  const abierto = box.classList.contains("active");
-  btn.textContent = abierto
-    ? "Ocultar algoritmo de alcalosis metabólica"
-    : "Mostrar algoritmo de alcalosis metabólica";
-
-  btn.setAttribute("aria-expanded", abierto ? "true" : "false");
-}
-
-window.toggleAlgoritmoAlcalosis = toggleAlgoritmoAlcalosis;
-
-/* =========================
-   TOGGLE HIPONATREMIA HIPOTÓNICA
-========================= */
-function toggleAlgoritmoHiponatremiaHipotonica() {
-  const box = document.getElementById("contenidoAlgoritmoHiponatremiaHipotonica");
-  const btn = document.querySelector("#algoritmo-hiponatremia-hipotonica .toggle-btn");
-
-  if (!box || !btn) return;
-
-  box.classList.toggle("active");
-
-  const abierto = box.classList.contains("active");
-
-  btn.textContent = abierto
-    ? "Ocultar algoritmo de hiponatremia hipotónica"
-    : "Mostrar algoritmo de hiponatremia hipotónica";
-
-  btn.setAttribute("aria-expanded", abierto ? "true" : "false");
-}
-
-window.toggleAlgoritmoHiponatremiaHipotonica = toggleAlgoritmoHiponatremiaHipotonica;
