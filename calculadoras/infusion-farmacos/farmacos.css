@@ -259,40 +259,44 @@ h3 {
 }
 
 /* =========================
-   CTA FARMACOTECA
+   CTA FARMACOTECA (ANCHO COMPLETO)
 ========================= */
 .cta-nav {
+  width: 100%;
   margin-bottom: 1.6rem;
 }
 
-.nav-links {
+.cta-nav .nav-links {
   display: flex;
-  justify-content: flex-start;
-  flex-wrap: wrap;
+  width: 100%;
 }
 
-.nav-link {
-  display: inline-flex;
+.cta-nav .nav-link.nav-primary {
+  display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  min-height: 54px;
+  padding: 0.95rem 1.85rem;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  border-radius: 10px;
+  background: var(--teal, #056665);
+  color: #ffffff;
+  border: 1px solid var(--teal, #056665);
+  box-shadow: 0 8px 22px rgba(16, 43, 64, 0.14);
   text-decoration: none;
-  padding: 0.75rem 1.25rem;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 0.95rem;
   transition: 0.2s ease;
 }
 
-.nav-primary {
-  background: #e5f5f3;
-  color: var(--teal);
-}
-
-.nav-primary:hover {
-  background: #cdf0eb;
-  color: #045453;
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-md);
+.cta-nav .nav-link.nav-primary:hover,
+.cta-nav .nav-link.nav-primary:focus-visible {
+  background: #045453;
+  border-color: #045453;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(16, 43, 64, 0.2);
 }
 
 /* =========================
@@ -784,8 +788,11 @@ select:focus-visible {
     flex-direction: column;
   }
 
-  .nav-link {
+  .cta-nav .nav-link.nav-primary {
     width: 100%;
+    min-height: 52px;
+    padding: 0.9rem 1.4rem;
+    font-size: 1.02rem;
     text-align: center;
   }
 
@@ -851,36 +858,5 @@ select:focus-visible {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
-  }
-}
-
-.cta-nav .nav-link.nav-primary {
-  min-height: 54px;
-  padding: 0.95rem 1.85rem;
-  font-size: 1.08rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  border-radius: 10px;
-  background: var(--teal, #056665);
-  color: #ffffff;
-  border: 1px solid var(--teal, #056665);
-  box-shadow: 0 8px 22px rgba(16, 43, 64, 0.14);
-}
-
-.cta-nav .nav-link.nav-primary:hover,
-.cta-nav .nav-link.nav-primary:focus-visible {
-  background: #045453;
-  border-color: #045453;
-  color: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(16, 43, 64, 0.2);
-}
-
-@media (max-width: 768px) {
-  .cta-nav .nav-link.nav-primary {
-    width: 100%;
-    min-height: 52px;
-    padding: 0.9rem 1.4rem;
-    font-size: 1.02rem;
   }
 }
