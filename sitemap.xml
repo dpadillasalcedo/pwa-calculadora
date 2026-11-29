@@ -1,803 +1,266 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <!-- =========================
-       META BÁSICOS Y RENDIMIENTO
-  ========================== -->
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>Calculadora Driving Pressure y Ventilación Mecánica UCI | PBW y PCO₂</title>
-
-  <meta
-    name="description"
-    content="Calculadoras de ventilación mecánica y driving pressure para UCI: peso corporal predicho (PBW), compliance estática, ajuste de PCO₂, componente resistivo, presión transpulmonar, P0.1 y POCC."
-  />
-
-  <meta
-    name="robots"
-    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-  />
-
-  <meta name="author" content="Critical Care Tools" />
-  <meta name="theme-color" content="#102b40" />
-
-  <!-- Preconnect, DNS-prefetch & Preload para optimización de carga -->
-  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
-  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-  <link rel="preload" href="/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.css?v=6" as="style" />
-
-  <!-- =========================
-       CANONICAL Y HREFLANG
-  ========================== -->
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-
-  <link
-    rel="canonical"
-    href="https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html"
-  />
-
-  <link
-    rel="alternate"
-    hreflang="es"
-    href="https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html"
-  />
-  <link
-    rel="alternate"
-    hreflang="en"
-    href="https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html"
-  />
-  <link
-    rel="alternate"
-    hreflang="x-default"
-    href="https://criticalcaretools.com/"
-  />
-
-  <!-- =========================
-       CSS
-  ========================== -->
-  <link
-    rel="stylesheet"
-    href="/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.css?v=6"
-  />
-
-  <!-- =========================
-       GOOGLE ANALYTICS GA4
-  ========================== -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQREHQ56Q4"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-WQREHQ56Q4', { send_page_view: true, transport_type: 'beacon' });
-  </script>
-
-  <!-- =========================
-       DATOS ESTRUCTURADOS (JSON-LD)
-  ========================== -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Inicio",
-        "item": "https://criticalcaretools.com/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Variables clínicas",
-        "item": "https://criticalcaretools.com/calculadoras/variables-clinicas/variables.html"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Ventilación mecánica",
-        "item": "https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html"
-      }
-    ]
-  }
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "MedicalWebPage",
-    "name": "Calculadoras de Ventilación Mecánica UCI",
-    "description": "Herramientas basadas en evidencia para cálculo de PBW, Driving Pressure y compliance estática del sistema respiratorio, ajuste de PCO2, componente resistivo y presión transpulmonar dinámica.",
-    "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html",
-    "inLanguage": "es",
-    "about": {
-      "@type": "MedicalProcedure",
-      "name": "Ventilación mecánica invasiva"
-    },
-    "audience": {
-      "@type": "MedicalAudience",
-      "audienceType": "HealthcareProfessional"
-    },
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "Critical Care Tools",
-      "url": "https://criticalcaretools.com/"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Critical Care Tools",
-      "url": "https://criticalcaretools.com/"
-    }
-  }
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "name": "Calculadoras de ventilación mecánica en UCI",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Peso corporal predicho (PBW)", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html#peso-predicho" },
-      { "@type": "ListItem", "position": 2, "name": "Ajuste de PCO₂", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html#ajuste-pco2" },
-      { "@type": "ListItem", "position": 3, "name": "Driving Pressure y compliance del sistema respiratorio", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html#driving-pressure" },
-      { "@type": "ListItem", "position": 4, "name": "Componente resistivo", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html#componente-resistivo" },
-      { "@type": "ListItem", "position": 5, "name": "Presión transpulmonar y mecánica respiratoria", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html#presion-transpulmonar" },
-      { "@type": "ListItem", "position": 6, "name": "P0.1 y POCC en ventilación mecánica", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html#tablas-drive-respiratorio" }
-    ]
-  }
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "¿Qué volumen tidal utilizar en ventilación protectora?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "En pacientes con SDRA se suele utilizar un volumen tidal aproximado de 6 mL/kg de peso corporal predicho (PBW), ajustando según presión plateau, Driving Pressure, oxigenación, ventilación y tolerancia clínica."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Qué Driving Pressure se considera elevada?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No existe un único punto de corte universal para todos los pacientes, pero valores elevados (habitualmente >15 cmH2O en SDRA) deben motivar revisión del volumen tidal, PEEP, compliance y estrategia ventilatoria global."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Qué significa una compliance estática baja del sistema respiratorio?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "La compliance del sistema respiratorio es una medición estática que incluye tanto el pulmón como la caja torácica. Una compliance baja indica que se genera más presión por unidad de volumen administrado, lo cual puede deberse a patología pulmonar (SDRA, edema, atelectasias) o de la pared torácica/abdominal (obesidad, hipertensión intraabdominal, derrame o alteraciones torácicas)."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿La presión pico alta siempre indica lesión pulmonar?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. La presión pico puede aumentar por resistencia de la vía aérea, secreciones o flujo inspiratorio elevado. Para valorar estrés alveolar suele ser más útil analizar presión plateau y Driving Pressure."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Cuándo interpretar presión transpulmonar como medición dinámica?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "La presión transpulmonar (y sus componentes dinámicos a lo largo del ciclo respiratorio) es útil en pacientes seleccionados con mecánica compleja, especialmente cuando la presión pleural o la caja torácica influyen de forma importante en las presiones de la vía aérea."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Qué indica una P0.1 elevada?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Sugiere aumento del drive respiratorio. Puede asociarse a dolor, ansiedad, hipoxemia, acidosis, fiebre, subasistencia ventilatoria o aumento de demanda metabólica."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Qué indica una POCC muy negativa?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Puede sugerir esfuerzo inspiratorio excesivo y riesgo de lesión pulmonar autoinfligida por el paciente (P-SILI), especialmente durante ventilación asistida."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Estas calculadoras reemplazan al ventilador o a las guías?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. Son herramientas educativas y de apoyo. La decisión clínica debe basarse en el estado del paciente, curvas ventilatorias, gasometría, mecánica pulmonar, objetivos terapéuticos y guías institucionales."
-        }
-      }
-    ]
-  }
-  </script>
-</head>
-
-<body>
-<a class="skip-link" href="#contenido">Saltar al contenido</a>
-
-<header class="site-top">
-  <div class="topbar container">
-    <a class="brand" href="/" aria-label="Critical Care Tools, inicio">
-      <span class="brand-mark" aria-hidden="true">+</span>
-      <span>Critical Care <strong>Tools</strong></span>
-    </a>
-    <nav class="top-nav" aria-label="Navegación principal">
-      <a href="/">Inicio</a>
-      <a href="/calculadoras/variables-clinicas/variables.html">Variables clínicas</a>
-      <span class="language-switcher" aria-label="Idioma">
-        <a href="/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html" lang="es" hreflang="es" aria-current="page">ES</a>
-        <span aria-hidden="true">/</span>
-        <a href="/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html" lang="en" hreflang="en">EN</a>
-      </span>
-    </nav>
-  </div>
-</header>
-
-<main id="contenido" class="app container">
-
-  <!-- =========================
-       BREADCRUMB
-  ========================== -->
-  <nav class="breadcrumb" aria-label="Navegación de migas de pan">
-    <ol style="list-style: none; padding: 0; margin: 0; display: flex; gap: 0.5rem;">
-      <li>
-        <a href="https://criticalcaretools.com/">Inicio</a>
-        <span aria-hidden="true">›</span>
-      </li>
-      <li>
-        <a href="https://criticalcaretools.com/calculadoras/variables-clinicas/variables.html">Variables clínicas</a>
-        <span aria-hidden="true">›</span>
-      </li>
-      <li>
-        <span aria-current="page">Ventilación mecánica</span>
-      </li>
-    </ol>
-  </nav>
-
-  <!-- =========================
-       HEADER
-  ========================== -->
-  <header class="app-header">
-    <span class="eyebrow">HERRAMIENTAS CLÍNICAS BASADAS EN EVIDENCIA / VENTILACIÓN</span>
-    <h1>Calculadoras de ventilación mecánica para pacientes en UCI</h1>
-    <p class="subtitle">
-      Herramientas clínicas para calcular peso corporal predicho (PBW), Driving Pressure y compliance estática del sistema respiratorio, ajuste orientativo de PCO₂, componente resistivo y presión transpulmonar dinámica en ventilación mecánica invasiva.
-    </p>
-  </header>
-
-  <section class="panel seo-panel">
-    <h2>Evaluación de la mecánica ventilatoria en cuidados intensivos</h2>
-
-    <p>
-      La ventilación mecánica invasiva es una intervención central en la Unidad de Cuidados
-      Intensivos para sostener el intercambio gaseoso, reducir el trabajo respiratorio y
-      estabilizar pacientes con insuficiencia respiratoria aguda. Su ajuste seguro requiere
-      integrar oxigenación, ventilación minuto, presiones en la vía aérea, distensibilidad
-      (compliance), resistencia, esfuerzo del paciente y sincronía con el ventilador.
-    </p>
-
-    <p>
-      Esta sección reúne calculadoras orientativas para apoyar la ventilación mecánica protectora
-      en adultos críticos. Los cálculos no sustituyen el análisis de curvas del ventilador, la
-      gasometría arterial, la exploración clínica ni los protocolos institucionales.
-    </p>
-  </section>
-
-  <nav class="calculator-nav" aria-label="Ir a una calculadora">
-    <a href="#peso-predicho">Peso predicho</a>
-    <a href="#ajuste-pco2">Ajuste de PCO₂</a>
-    <a href="#driving-pressure">Driving pressure</a>
-    <a href="#componente-resistivo">Componente resistivo</a>
-    <a href="#presion-transpulmonar">Presión transpulmonar</a>
-    <a href="#tablas-drive-respiratorio">P0.1 y POCC</a>
-  </nav>
-
-  <!-- =========================
-       PESO PREDICHO
-  ========================== -->
-  <section id="peso-predicho" class="panel">
-    <h2><span aria-hidden="true">🫁</span> Peso corporal predicho (PBW)</h2>
-
-    <p class="note">
-      Cálculo basado en ARDSnet a partir de talla y sexo biológico.
-    </p>
-    <p class="clinical-scope">
-      <strong>Función clínica y aplicación:</strong> Se utiliza en pacientes adultos bajo ventilación mecánica invasiva para estimar el tamaño pulmonar esperado y titular volúmenes tidales protectores (por ejemplo, 6 mL/kg de PBW en SDRA), evitando sobredistensión por usar peso corporal real en pacientes con sobrepeso u obesidad.
-    </p>
-
-    <div class="form-group">
-      <label for="talla">Talla (cm)</label>
-      <input type="number" id="talla" min="80" max="250" placeholder="Ej: 175" />
-
-      <label for="sexo">Sexo</label>
-      <select id="sexo">
-        <option value="">Seleccione…</option>
-        <option value="hombre">Hombre</option>
-        <option value="mujer">Mujer</option>
-      </select>
-    </div>
-
-    <button type="button" onclick="calcularPesoIdeal()">
-      Calcular PBW
-    </button>
-
-    <div id="resultadoPeso" class="result" aria-live="polite"></div>
-
-    <p class="score-ref">
-      Ensayo / protocolo de referencia: The Acute Respiratory Distress Syndrome Network. Ventilation with lower tidal volumes as compared with traditional tidal volumes for acute lung injury and the acute respiratory distress syndrome. <em>N Engl J Med</em>. 2000;342(18):1301–1308.
-      <a href="https://pubmed.ncbi.nlm.nih.gov/10793162/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 10793162)</a>.
-    </p>
-  </section>
-
-  <!-- =========================
-       AJUSTE DE PCO2
-  ========================== -->
-  <section id="ajuste-pco2" class="panel">
-    <h2><span aria-hidden="true">🫁</span> Ajuste de PCO₂</h2>
-
-    <p class="note">
-      Estimación orientativa basada en la relación inversa entre PCO₂ alveolar/arterial y ventilación minuto.
-    </p>
-    <p class="clinical-scope">
-      <strong>Función clínica y aplicación:</strong> Apoya el ajuste de ventilación minuto (frecuencia respiratoria o volumen tidal) en pacientes ventilados cuando se busca modificar la PaCO₂, siempre priorizando metas de protección pulmonar, pH, hipercapnia permisiva cuando esté indicada y ausencia de atrapamiento aéreo (auto-PEEP).
-    </p>
-
-    <div class="form-group">
-      <label for="pco2Act">PCO₂ actual (mmHg)</label>
-      <input type="number" id="pco2Act" step="0.1" placeholder="Ej: 50" />
-
-      <label for="pco2Des">PCO₂ deseada (mmHg)</label>
-      <input type="number" id="pco2Des" step="0.1" placeholder="Ej: 40" />
-
-      <div class="grid-2">
-        <div>
-          <label for="fr_actual">FR actual (rpm)</label>
-          <input type="number" id="fr_actual" placeholder="Ej: 20" />
-        </div>
-        <div>
-          <label for="vt_actual">VT actual (mL)</label>
-          <input type="number" id="vt_actual" placeholder="Ej: 450" />
-        </div>
-      </div>
-
-      <label for="vmin_actual">Ventilación minuto actual (L/min)</label>
-      <input type="number" id="vmin_actual" step="0.1" placeholder="Ej: 9.0" />
-    </div>
-
-    <button type="button" onclick="ajustarPCO2()">
-      Calcular ajuste
-    </button>
-
-    <div id="resultadoPCO2" class="result" aria-live="polite"></div>
-    <div id="resultadoPCO2Detalle" class="note" aria-live="polite"></div>
-
-    <p class="score-ref">
-      Fundamento fisiológico: Relación inversa entre ventilación alveolar y PaCO₂ en fisiología respiratoria clínica; West JB, Luks AM. <em>West's Respiratory Physiology: The Essentials</em>. Wolters Kluwer.
-    </p>
-  </section>
-
-  <!-- =========================
-       DRIVING PRESSURE
-  ========================== -->
-  <section id="driving-pressure" class="panel">
-    <h2><span aria-hidden="true">🫁</span> Driving Pressure (ΔP) y complacencia del sistema respiratorio </h2>
-
-    <p class="note">
-      <strong>Mediciones estáticas:</strong> <strong>ΔP = Pplat − PEEP</strong> y <strong>Compliance del sistema respiratorio (C<sub>rs</sub>) = Vt / ΔP</strong>.<br>
-      Aclaración: la <strong>compliance del sistema respiratorio</strong> incluye tanto <strong>la caja torácica como el pulmón</strong>.
-    </p>
-    <p class="clinical-scope">
-      <strong>Función clínica y aplicación:</strong> Evalúa de forma estática la presión de distensión cíclica (ΔP) y la compliance del sistema respiratorio (pulmón + caja torácica) en pacientes bajo ventilación controlada con pausa inspiratoria adecuada y sin esfuerzo muscular activo. Ayuda a estimar el riesgo de estrés/strain mecánico en SDRA e insuficiencia respiratoria aguda.
-    </p>
-
-    <div class="form-group">
-      <label for="pplat">Presión Plateau (cmH₂O)</label>
-      <input type="number" id="pplat" step="0.1" placeholder="Ej: 22" />
-
-      <label for="peep">PEEP (cmH₂O)</label>
-      <input type="number" id="peep" step="0.1" placeholder="Ej: 10" />
-
-      <label for="vt">Volumen corriente (mL)</label>
-      <input type="number" id="vt" step="1" placeholder="Ej: 420" />
-    </div>
-
-    <button type="button" onclick="calcularDeltaP()">
-      Calcular
-    </button>
-
-    <div id="resultadoDeltaP" class="result" aria-live="polite"></div>
-    <div id="interpretacionDeltaP" class="note" aria-live="polite"></div>
-
-    <p class="score-ref">
-      Estudio de relevancia clínica: Amato MBP, Meade MO, Slutsky AS, et al. Driving pressure and survival in the acute respiratory distress syndrome. <em>N Engl J Med</em>. 2015;372(8):747–755.
-      <a href="https://pubmed.ncbi.nlm.nih.gov/25693014/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 25693014)</a>.
-    </p>
-  </section>
-
-  <!-- =========================
-       COMPONENTE RESISTIVO
-  ========================== -->
-  <section id="componente-resistivo" class="panel">
-    <h2><span aria-hidden="true">🫁</span> Componente resistivo</h2>
-
-    <p class="note">
-      <strong>Componente resistivo = Presión pico − Presión plateau</strong><br>
-      Si se ingresa el flujo inspiratorio, también se calcula la
-      <strong>resistencia de la vía aérea (Raw)</strong>.
-    </p>
-    <p class="clinical-scope">
-      <strong>Función clínica y aplicación:</strong> Diferencia el aumento de presión pico debido a resistencia al flujo en la vía aérea o el circuito respecto a cambios en la presión plateau. Se aplica ante presiones pico elevadas para evaluar secreciones, broncoespasmo, obstrucción/acodamiento del tubo endotraqueal o flujo inspiratorio alto.
-    </p>
-
-    <div class="form-group">
-      <label for="ppico">Presión pico (cmH₂O)</label>
-      <input type="number" id="ppico" step="0.1" placeholder="Ej: 28" />
-
-      <label for="pplat_res">Presión plateau (cmH₂O)</label>
-      <input type="number" id="pplat_res" step="0.1" placeholder="Ej: 20" />
-
-      <label for="flujo_insp">
-        Flujo inspiratorio (L/min) <span class="note">(opcional)</span>
-      </label>
-      <input type="number" id="flujo_insp" step="0.1" placeholder="Ej: 60" />
-    </div>
-
-    <button type="button" onclick="calcularComponenteResistivo()">
-      Calcular componente resistivo
-    </button>
-
-    <div id="resultadoResistivo" class="result" aria-live="polite"></div>
-    <div id="interpretacionResistivo" class="note" aria-live="polite"></div>
-
-    <p class="score-ref">
-      Referencia de mecánica respiratoria: Lucangelo U, Bernabè F, Blanch L. Lung mechanics at the bedside: make it simple. <em>Curr Opin Crit Care</em>. 2007;13(1):64–72.
-      <a href="https://pubmed.ncbi.nlm.nih.gov/17198051/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 17198051)</a>.
-    </p>
-  </section>
-
-  <!-- =========================
-       PRESIÓN TRANSPULMONAR
-  ========================== -->
-  <section id="presion-transpulmonar" class="panel transpulmonary-calculator">
-    <h2><span aria-hidden="true">🫁</span> Presión transpulmonar y mecánica respiratoria</h2>
-
-    <p class="note">
-      <strong>Mediciones dinámicas:</strong> Evalúa la presión transpulmonar y sus componentes dinámicos a lo largo del ciclo respiratorio mediante presión esofágica (P<sub>es</sub>).
-    </p>
-    <p class="clinical-scope">
-      <strong>Función clínica y aplicación:</strong> Se aplica como medición dinámica en pacientes seleccionados con mecánica respiratoria compleja (por ejemplo, obesidad severa, hipertensión intraabdominal, alteraciones de la pared torácica o SDRA moderado-severo) para distinguir el aporte pulmonar del de la caja torácica y orientar la titulación de PEEP o prevención de sobredistensión.
-    </p>
-
-    <div class="grid-2">
-      <div>
-        <label for="ptp-pplat">Pplat / Presión plateau (cmH₂O)</label>
-        <input type="number" id="ptp-pplat" step="0.1" min="0" placeholder="Ej: 22" />
-      </div>
-
-      <div>
-        <label for="ptp-peep">PEEP total (cmH₂O)</label>
-        <input type="number" id="ptp-peep" step="0.1" min="0" placeholder="Ej: 12" />
-      </div>
-
-      <div>
-        <label for="ptp-pes-insp">Pes inspiratoria (cmH₂O)</label>
-        <input type="number" id="ptp-pes-insp" step="0.1" min="0" placeholder="Ej: 15" />
-      </div>
-
-      <div>
-        <label for="ptp-pes-exp">Pes espiratoria (cmH₂O)</label>
-        <input type="number" id="ptp-pes-exp" step="0.1" min="0" placeholder="Ej: 10" />
-      </div>
-
-      <div>
-        <label for="ptp-vt">Volumen tidal VT (mL)</label>
-        <input type="number" id="ptp-vt" step="1" min="0" placeholder="Ej: 333" />
-      </div>
-    </div>
-
-    <button type="button" id="ptp-btn">Calcular</button>
-
-    <div class="results" aria-live="polite">
-      <p><strong>Presión transpulmonar inspiratoria:</strong> <span id="ptp-pl-insp">--</span> cmH₂O</p>
-      <p><strong>Presión transpulmonar espiratoria:</strong> <span id="ptp-pl-exp">--</span> cmH₂O</p>
-      <p><strong>Driving pressure transpulmonar:</strong> <span id="ptp-dp-lung">--</span> cmH₂O</p>
-
-      <hr />
-
-      <p><strong>Compliance del sistema respiratorio:</strong> <span id="ptp-crs">--</span> mL/cmH₂O</p>
-      <p><strong>Compliance pulmonar:</strong> <span id="ptp-clung">--</span> mL/cmH₂O</p>
-      <p><strong>Compliance de caja torácica:</strong> <span id="ptp-cchest">--</span> mL/cmH₂O</p>
-
-      <hr />
-
-      <p><strong>Componente pulmonar de la presión:</strong> <span id="ptp-lung-component">--</span>%</p>
-      <p><strong>Componente de caja torácica:</strong> <span id="ptp-chest-component">--</span>%</p>
-
-      <p class="note">
-        *La presencia de presiones transpulmonares negativas al final de la espiración es indicativa de tendencia al colapso. Por lo tanto algunos autores sugieren titular la PEEP hasta hacerla ligeramente positiva. Valores a tener en cuenta: Ptranspulmonar inspiratoria &lt; 20 cmH₂O para prevenir sobredistensión; Ptranspulmonar espiratoria 0–10 cmH₂O para prevenir colapso.
-      </p>
-    </div>
-
-    <p class="score-ref">
-      Ensayo / referencia clínica: Talmor D, Sarge T, Malhotra A, et al. Mechanical ventilation guided by esophageal pressure in acute lung injury. <em>N Engl J Med</em>. 2008;359(20):2095–2104.
-      <a href="https://pubmed.ncbi.nlm.nih.gov/19001507/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 19001507)</a>.
-    </p>
-  </section>
-
-  <!-- =========================
-       DRIVE RESPIRATORIO (P0.1 Y POCC)
-  ========================== -->
-  <section id="tablas-drive-respiratorio" class="panel">
-    <div id="contenidoTablasDriveRespiratorio">
-      <h2><span aria-hidden="true">🫁</span> P0.1 y POCC en ventilación mecánica</h2>
-
-      <p class="clinical-scope">
-        <strong>Función clínica y aplicación:</strong> Se aplican durante la ventilación mecánica asistida en pacientes críticos para estimar el drive respiratorio central (P0.1) y el esfuerzo inspiratorio / presión muscular (POCC), apoyando la detección de sobreasistencia, subasistencia, asincronías o riesgo de lesión pulmonar autoinfligida por el paciente (P-SILI).
-      </p>
-
-      <h3>P0.1</h3>
-      <p>
-        La P0.1 corresponde a la caída de presión en la vía aérea durante los primeros 100 ms
-        de una oclusión inspiratoria al inicio de la inspiración. Refleja principalmente el impulso
-        respiratorio central y es independiente de la mecánica pulmonar (compliance o resistencia) en
-        condiciones habituales.
-      </p>
-
-      <table class="acid-base-table">
-        <caption>Valores de referencia e interpretación para P0.1</caption>
-        <thead>
-          <tr>
-            <th scope="col">P0.1</th>
-            <th scope="col">Interpretación</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>&lt; 1 cmH₂O</td>
-            <td>Drive bajo / posible sobreasistencia.</td>
-          </tr>
-          <tr>
-            <td>1–3.5 cmH₂O</td>
-            <td>Rango generalmente adecuado.</td>
-          </tr>
-          <tr>
-            <td>&gt; 3.5–4 cmH₂O</td>
-            <td>Drive respiratorio alto.</td>
-          </tr>
-          <tr>
-            <td>&gt; 6 cmH₂O</td>
-            <td>Drive muy alto / riesgo de esfuerzo lesivo.</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3>POCC</h3>
-      <p>
-        La POCC es la presión generada durante una oclusión espiratoria prolongada. Se usa
-        como estimador indirecto del esfuerzo inspiratorio y de la presión muscular respiratoria
-        (P<sub>mus</sub>) durante la ventilación asistida.
-      </p>
-
-      <table class="acid-base-table">
-        <caption>Valores de referencia e interpretación para POCC</caption>
-        <thead>
-          <tr>
-            <th scope="col">POCC</th>
-            <th scope="col">Interpretación</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>0 a −5 cmH₂O</td>
-            <td>Esfuerzo bajo.</td>
-          </tr>
-          <tr>
-            <td>−5 a −10 cmH₂O</td>
-            <td>Esfuerzo moderado.</td>
-          </tr>
-          <tr>
-            <td>&lt; −10 a −15 cmH₂O</td>
-            <td>Esfuerzo alto.</td>
-          </tr>
-          <tr>
-            <td>&lt; −15 cmH₂O</td>
-            <td>Esfuerzo excesivo / riesgo de P-SILI.</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <p class="score-ref">
-        Referencias de referencia clínica: Whitelaw WA, Derenne JP, Milic-Emili J. Occlusion pressure as a measure of respiratory center output in conscious man. <em>Respir Physiol</em>. 1975 (<a href="https://pubmed.ncbi.nlm.nih.gov/1138276/" target="_blank" rel="noopener noreferrer">PubMed 1138276</a>); Bertoni M, Telias I, Urrea M, et al. A novel non-invasive method to detect excessively high respiratory effort and dynamic transpulmonary driving pressure during mechanical ventilation. <em>Crit Care</em>. 2019 (<a href="https://pubmed.ncbi.nlm.nih.gov/31661029/" target="_blank" rel="noopener noreferrer">PubMed 31661029</a>).
-      </p>
-    </div>
-  </section>
-
-  <!-- =========================
-       SEO Y PREGUNTAS FRECUENTES
-  ========================== -->
-  <section class="panel seo-panel">
-    <h2>Fundamento clínico de la ventilación mecánica en UCI</h2>
-
-    <p>
-      La ventilación mecánica invasiva permite sostener la oxigenación y la ventilación
-      alveolar en pacientes con insuficiencia respiratoria aguda, shock, alteración del
-      estado de conciencia, posoperatorio complejo o falla multiorgánica. Su objetivo no es
-      solo corregir gases arteriales, sino hacerlo reduciendo el riesgo de lesión pulmonar
-      inducida por ventilación.
-    </p>
-
-    <h3>Peso corporal predicho (PBW)</h3>
-    <p>
-      El peso corporal predicho se calcula a partir de la talla y el sexo, y se utiliza para
-      estimar el volumen tidal en ventilación protectora. A diferencia del peso real, refleja
-      mejor el tamaño pulmonar esperado.
-    </p>
-
-    <h3>Driving Pressure y compliance estática del sistema respiratorio</h3>
-    <p>
-      La Driving Pressure corresponde a la diferencia entre presión plateau y PEEP en mediciones
-      estáticas, mientras que la compliance del sistema respiratorio incluye tanto el pulmón
-      como la caja torácica. Interpretar ambos parámetros junto con la PEEP ayuda a valorar el
-      estrés mecánico y distinguir causas pulmonares de extrapulmonares.
-    </p>
-
-    <h3>Componente resistivo</h3>
-    <p>
-      La diferencia entre presión pico y presión plateau permite estimar el componente resistivo.
-      Un valor elevado puede relacionarse con broncoespasmo, secreciones, tubo endotraqueal
-      estrecho, acodamiento del circuito o aumento del flujo inspiratorio.
-    </p>
-
-    <h3>Presión transpulmonar (mediciones dinámicas)</h3>
-    <p>
-      La presión transpulmonar y sus evaluaciones dinámicas buscan diferenciar la presión
-      aplicada al pulmón de la presión absorbida por la pared torácica. Pueden ser útiles en
-      escenarios seleccionados, especialmente cuando la mecánica del sistema respiratorio está
-      influida por obesidad, hipertensión abdominal, edema o alteraciones marcadas de la caja torácica.
-    </p>
-
-    <h3>P0.1 y POCC</h3>
-    <p>
-      La P0.1 y la POCC ayudan a estimar el drive respiratorio y el esfuerzo inspiratorio.
-      Son útiles para identificar sobreasistencia, subasistencia o riesgo de esfuerzo excesivo
-      durante ventilación asistida.
-    </p>
-
-    <h2>Preguntas frecuentes</h2>
-    <dl class="faq-list">
-      <dt><h3>¿Qué volumen tidal utilizar en ventilación protectora?</h3></dt>
-      <dd>
-        <p>
-          En pacientes con SDRA se suele utilizar un volumen tidal aproximado de 6 mL/kg de peso
-          corporal predicho, ajustando según presión plateau, Driving Pressure, oxigenación,
-          ventilación y tolerancia clínica.
-        </p>
-      </dd>
-
-      <dt><h3>¿Qué Driving Pressure se considera elevada?</h3></dt>
-      <dd>
-        <p>
-          No existe un único punto de corte universal para todos los pacientes, pero valores elevados
-          deben motivar revisión del volumen tidal, PEEP, compliance y estrategia ventilatoria global.
-        </p>
-      </dd>
-
-      <dt><h3>¿Qué significa una compliance estática baja del sistema respiratorio?</h3></dt>
-      <dd>
-        <p>
-          La compliance del sistema respiratorio es una medición estática que incluye tanto el pulmón
-          como la caja torácica. Una compliance baja indica que se genera más presión por cada unidad
-          de volumen administrado y puede observarse en SDRA, edema pulmonar, atelectasias, obesidad,
-          hipertensión abdominal o alteraciones de la pared torácica.
-        </p>
-      </dd>
-
-      <dt><h3>¿La presión pico alta siempre indica lesión pulmonar?</h3></dt>
-      <dd>
-        <p>
-          No. La presión pico puede aumentar por resistencia de la vía aérea, secreciones o flujo
-          inspiratorio elevado. Para valorar estrés alveolar suele ser más útil analizar presión plateau
-          y Driving Pressure.
-        </p>
-      </dd>
-
-      <dt><h3>¿Cuándo interpretar presión transpulmonar como medición dinámica?</h3></dt>
-      <dd>
-        <p>
-          Puede ser útil en pacientes seleccionados con mecánica compleja (mediciones dinámicas),
-          especialmente cuando la presión pleural o la caja torácica influyen de forma importante en
-          las presiones medidas en la vía aérea.
-        </p>
-      </dd>
-
-      <dt><h3>¿Qué indica una P0.1 elevada?</h3></dt>
-      <dd>
-        <p>
-          Sugiere aumento del drive respiratorio. Puede asociarse a dolor, ansiedad, hipoxemia,
-          acidosis, fiebre, subasistencia ventilatoria o aumento de demanda metabólica.
-        </p>
-      </dd>
-
-      <dt><h3>¿Qué indica una POCC muy negativa?</h3></dt>
-      <dd>
-        <p>
-          Puede sugerir esfuerzo inspiratorio excesivo y riesgo de lesión pulmonar autoinfligida por el
-          paciente, especialmente durante ventilación asistida.
-        </p>
-      </dd>
-
-      <dt><h3>¿Estas calculadoras reemplazan al ventilador o a las guías?</h3></dt>
-      <dd>
-        <p>
-          No. Son herramientas educativas y de apoyo. La decisión clínica debe basarse en el estado del
-          paciente, curvas ventilatorias, gasometría, mecánica pulmonar, objetivos terapéuticos y guías
-          institucionales.
-        </p>
-      </dd>
-    </dl>
-
-    <h2>Evidencia científica y referencias</h2>
-    <ul>
-      <li>The Acute Respiratory Distress Syndrome Network. Ventilation with lower tidal volumes as compared with traditional tidal volumes for acute lung injury and the acute respiratory distress syndrome. N Engl J Med. 2000.</li>
-      <li>Amato MBP, Meade MO, Slutsky AS, et al. Driving pressure and survival in the acute respiratory distress syndrome. N Engl J Med. 2015.</li>
-      <li>Talmor D, Sarge T, Malhotra A, et al. Mechanical ventilation guided by esophageal pressure in acute lung injury. N Engl J Med. 2008.</li>
-    </ul>
-  </section>
-
-  <aside class="panel seo-panel" aria-label="Información del responsable editorial">
-    <h2>Responsable editorial</h2>
-    <p>
-      Contenido elaborado y revisado por un médico con formación en Medicina Crítica y
-      Cuidados Intensivos. Critical Care Tools desarrolla recursos educativos basados en
-      evidencia para apoyar la evaluación del paciente crítico.
-    </p>
-    <p>
-      <time datetime="2026-11">Última actualización: noviembre de 2026</time>.
-    </p>
-  </aside>
-
-</main>
-
-<footer class="site-footer">
-  <nav class="footer-nav" aria-label="Enlaces del pie de página">
-    <a href="/referencias-bibliograficas/bibliografia.html">Bibliografía</a>
-    <span aria-hidden="true">·</span>
-    <a href="/legal/aviso-legal.html">Aviso legal</a>
-    <span aria-hidden="true">·</span>
-    <a href="/privacidad-cookies/privacidad.html">Política de privacidad</a>
-    <span aria-hidden="true">·</span>
-    <a href="/">Inicio</a>
-  </nav>
-
-  <p>
-    © 2026 Critical Care Tools · Uso educativo y de apoyo clínico.
-    No reemplaza el juicio médico ni las guías institucionales.
-  </p>
-</footer>
-
-<script src="/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.js?v=5" defer></script>
-<script src="/calculadoras/variables-clinicas/ventilacion-mecanica/driving-pressure.js?v=5" defer></script>
-<script src="/assets/js/analytics-clinical.js" defer></script>
-
-<script>
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function () {
-      navigator.serviceWorker.register("/service-worker.js").catch(function () {});
-    });
-  }
-</script>
-
-</body>
-</html>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <url>
+    <loc>https://criticalcaretools.com/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/indexen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/en/indexen.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/indexen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/calculadoras/variables-clinicas/variables.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/calculadoras/variables-clinicas/variables.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/calculadorasen/variablesen/variablesen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/calculadoras/variables-clinicas/variables.html"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/en/calculadorasen/variablesen/variablesen.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/calculadoras/variables-clinicas/variables.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/calculadorasen/variablesen/variablesen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/calculadoras/variables-clinicas/variables.html"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/calculadoras/variables-clinicas/neurologia-critica/neuro.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/calculadoras/variables-clinicas/neurologia-critica/neuro.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/calculadorasen/variablesen/neurologia-criticaen/neurologiaen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/calculadoras/variables-clinicas/neurologia-critica/neuro.html"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/en/calculadorasen/variablesen/neurologia-criticaen/neurologiaen.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/calculadoras/variables-clinicas/neurologia-critica/neuro.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/calculadorasen/variablesen/neurologia-criticaen/neurologiaen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/calculadoras/variables-clinicas/neurologia-critica/neuro.html"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.html"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.html"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/calculadoras/variables-clinicas/monitoreo-hemodinamico/monitoreo.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/calculadoras/variables-clinicas/monitoreo-hemodinamico/monitoreo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/calculadoras/variables-clinicas/monitoreo-hemodinamico/monitoreo.html"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/calculadoras/variables-clinicas/monitoreo-hemodinamico/monitoreo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/calculadoras/variables-clinicas/monitoreo-hemodinamico/monitoreo.html"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/calculadoras/variables-clinicas/estado-acido-base/acido-base.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/calculadoras/variables-clinicas/estado-acido-base/acido-base.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/calculadorasen/estado-acido-baseen/acido-baseen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/calculadoras/variables-clinicas/estado-acido-base/acido-base.html"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/en/calculadorasen/estado-acido-baseen/acido-baseen.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/calculadoras/variables-clinicas/estado-acido-base/acido-base.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/calculadorasen/estado-acido-baseen/acido-baseen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/calculadoras/variables-clinicas/estado-acido-base/acido-base.html"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacos.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacosen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacos.html"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacosen.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacosen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacos.html"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacoteca.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacoteca.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacotecaen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacoteca.html"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacotecaen.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacoteca.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacotecaen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacoteca.html"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/calculadoras/Soporte-nutricional-del-paciente-critico/soporte.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/calculadoras/Soporte-nutricional-del-paciente-critico/soporte.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/calculadorasen/Soporte-nutricional-del-paciente-criticoen/soporteen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/calculadoras/Soporte-nutricional-del-paciente-critico/soporte.html"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/en/calculadorasen/Soporte-nutricional-del-paciente-criticoen/soporteen.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/calculadoras/Soporte-nutricional-del-paciente-critico/soporte.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/calculadorasen/Soporte-nutricional-del-paciente-criticoen/soporteen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/calculadoras/Soporte-nutricional-del-paciente-critico/soporte.html"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/referencias-bibliograficas/bibliografia.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/referencias-bibliograficas/bibliografia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/referencias-bibliograficasen/referenciasen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/referencias-bibliograficas/bibliografia.html"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/en/referencias-bibliograficasen/referenciasen.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/referencias-bibliograficas/bibliografia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/referencias-bibliograficasen/referenciasen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/referencias-bibliograficas/bibliografia.html"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/privacidad-cookies/privacidad.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/privacidad-cookies/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/privacidad-cookiesen/privacidaden.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/privacidad-cookies/privacidad.html"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/en/privacidad-cookiesen/privacidaden.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/privacidad-cookies/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/privacidad-cookiesen/privacidaden.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/privacidad-cookies/privacidad.html"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/legal/aviso-legal.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/legal/aviso-legal.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/legalen/legalen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/legal/aviso-legal.html"/>
+  </url>
+
+  <url>
+    <loc>https://criticalcaretools.com/en/legalen/legalen.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://criticalcaretools.com/legal/aviso-legal.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/legalen/legalen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/legal/aviso-legal.html"/>
+  </url>
+
+</urlset>
