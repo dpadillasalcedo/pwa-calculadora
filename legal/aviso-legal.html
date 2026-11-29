@@ -1,54 +1,17 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-
-  <!-- =========================
-       Cookiebot (SIEMPRE PRIMERO)
-  ========================== -->
-  <script
-    id="Cookiebot"
-    src="https://consent.cookiebot.com/uc.js"
-    data-cbid="501a395d-6225-4f22-a958-ac2d84bdbd7a"
-    data-blockingmode="auto"
-    type="text/javascript">
-  </script>
-
-  <!-- =========================
-       Google Consent Mode v2
-       (ANTES de gtag.js)
-  ========================== -->
-  <script data-cookieconsent="ignore">
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-
-    gtag("consent", "default", {
-      ad_personalization: "denied",
-      ad_storage: "denied",
-      ad_user_data: "denied",
-      analytics_storage: "denied",
-      functionality_storage: "denied",
-      personalization_storage: "denied",
-      security_storage: "granted",
-      wait_for_update: 500
-    });
-
-    gtag("set", "ads_data_redaction", true);
-    gtag("set", "url_passthrough", false);
-  </script>
-
   <!-- =========================
        META BÁSICOS
   ========================== -->
   <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="google-adsense-account" content="ca-pub-2985318585101906" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Aviso legal | Critical Care Tools</title>
+  <title>Aviso legal y condiciones de uso | Critical Care Tools</title>
 
   <meta
     name="description"
-    content="Aviso legal y condiciones de uso de Critical Care Tools. Información sobre uso educativo, limitación de responsabilidad, exactitud del contenido y propiedad intelectual."
+    content="Aviso legal, condiciones de uso, exención de responsabilidad médica y contacto oficial (@criticalcaretools) de Critical Care Tools."
   />
 
   <meta
@@ -56,19 +19,16 @@
     content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
   />
   <meta name="author" content="Critical Care Tools" />
-  <meta name="theme-color" content="#020617" />
+  <meta name="theme-color" content="#102b40" />
 
   <!-- =========================
-       CANONICAL
+       CANONICAL Y HREFLANG
   ========================== -->
   <link
     rel="canonical"
     href="https://criticalcaretools.com/legal/aviso-legal.html"
   />
 
-  <!-- =========================
-       HREFLANG
-  ========================== -->
   <link
     rel="alternate"
     hreflang="es"
@@ -86,83 +46,27 @@
   />
 
   <!-- =========================
-       OPEN GRAPH
+       PERFORMANCE & PWA
   ========================== -->
-  <meta property="og:type" content="article" />
-  <meta property="og:locale" content="es_ES" />
-  <meta property="og:locale:alternate" content="en_US" />
-  <meta property="og:site_name" content="Critical Care Tools" />
-  <meta property="og:title" content="Aviso legal | Critical Care Tools" />
-  <meta
-    property="og:description"
-    content="Aviso legal y condiciones de uso de Critical Care Tools. Información sobre uso educativo, limitación de responsabilidad, exactitud del contenido y propiedad intelectual."
-  />
-  <meta
-    property="og:url"
-    content="https://criticalcaretools.com/legal/aviso-legal.html"
-  />
-
-  <!-- Opcional: activar solo si la imagen existe realmente -->
-  <!--
-  <meta property="og:image" content="https://criticalcaretools.com/assets/img/og/aviso-legal-es.jpg" />
-  <meta property="og:image:alt" content="Aviso legal de Critical Care Tools" />
-  -->
-
-  <!-- =========================
-       TWITTER CARDS
-  ========================== -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Aviso legal | Critical Care Tools" />
-  <meta
-    name="twitter:description"
-    content="Aviso legal y condiciones de uso de Critical Care Tools. Información sobre uso educativo, limitación de responsabilidad, exactitud del contenido y propiedad intelectual."
-  />
-
-  <!-- Opcional: activar solo si la imagen existe realmente -->
-  <!--
-  <meta name="twitter:image" content="https://criticalcaretools.com/assets/img/og/aviso-legal-es.jpg" />
-  -->
-
-  <!-- =========================
-       PERFORMANCE
-  ========================== -->
-  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-  <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
-  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
-  <link rel="preconnect" href="https://consent.cookiebot.com" />
-  <link rel="dns-prefetch" href="https://consent.cookiebot.com" />
-
-  <!-- =========================
-       PWA
-  ========================== -->
   <link rel="manifest" href="/manifest.json" />
+  <link rel="preload" href="/legal/aviso-legal.css?v=2" as="style" />
 
   <!-- =========================
        CSS
   ========================== -->
-  <link rel="stylesheet" href="/legal/aviso-legal.css" />
+  <link rel="stylesheet" href="/legal/aviso-legal.css?v=2" />
 
   <!-- =========================
        GOOGLE ANALYTICS GA4
   ========================== -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQREHQ56Q4"></script>
-  <script data-cookieconsent="ignore">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
-    gtag('config', 'G-WQREHQ56Q4', {
-      anonymize_ip: true,
-      send_page_view: true
-    });
-  </script>
-
-  <!-- =========================
-       GOOGLE ADS
-  ========================== -->
-  <script
-    async
-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2985318585101906"
-    crossorigin="anonymous">
+    gtag('config', 'G-WQREHQ56Q4', { send_page_view: true, transport_type: 'beacon' });
   </script>
 
   <!-- =========================
@@ -199,7 +103,7 @@
     "name": "Aviso legal | Critical Care Tools",
     "url": "https://criticalcaretools.com/legal/aviso-legal.html",
     "inLanguage": "es",
-    "description": "Aviso legal y condiciones de uso de Critical Care Tools. Información sobre uso educativo, limitación de responsabilidad, exactitud del contenido y propiedad intelectual.",
+    "description": "Aviso legal, condiciones de uso y exención de responsabilidad médica de Critical Care Tools.",
     "isPartOf": {
       "@type": "WebSite",
       "name": "Critical Care Tools",
@@ -216,95 +120,158 @@
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Critical Care Tools",
-    "url": "https://criticalcaretools.com/"
+    "url": "https://criticalcaretools.com/",
+    "sameAs": [
+      "https://t.me/criticalcaretools"
+    ]
   }
   </script>
-
 </head>
 
 <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-<main class="app container">
-
-  <!-- LANGUAGE SWITCHER -->
-  <div class="language-switcher">
-    <a href="/en/legalen/legalen.html">EN</a> |
-    <a href="/legal/aviso-legal.html">ES</a>
-  </div>
-
-  <!-- BREADCRUMB -->
-  <nav class="breadcrumb" aria-label="Navegación">
-    <a href="/">Inicio</a>
-    <span aria-hidden="true">›</span>
-    <span aria-current="page">Aviso legal</span>
-  </nav>
-
-  <!-- HEADER -->
-  <header class="app-header">
-    <h1>Aviso legal</h1>
-    <p class="subtitle">
-      Información legal, condiciones de uso y limitaciones de responsabilidad.
-    </p>
+  <header class="site-top">
+    <div class="topbar">
+      <a class="brand" href="/" aria-label="Critical Care Tools, inicio">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Critical Care <strong>Tools</strong></span>
+      </a>
+      <nav class="top-nav" aria-label="Navegación principal">
+        <a href="/">Inicio</a>
+        <a href="/privacidad-cookies/privacidad.html">Privacidad</a>
+        <a href="/referencias-bibliograficas/bibliografia.html">Bibliografía</a>
+        <span class="language-switcher" aria-label="Idioma">
+          <a href="/legal/aviso-legal.html" lang="es" hreflang="es" aria-current="page">ES</a>
+          <span aria-hidden="true">/</span>
+          <a href="/en/legalen/legalen.html" lang="en" hreflang="en">EN</a>
+        </span>
+      </nav>
+    </div>
   </header>
 
-  <!-- CONTENIDO -->
-  <section class="panel">
+  <main id="contenido" class="container">
 
-    <h2>Uso de la plataforma</h2>
-    <p>
-      Critical Care Tools es una plataforma de <strong>uso educativo y de apoyo clínico</strong>.
-      Las calculadoras y contenidos no sustituyen el juicio médico ni las guías clínicas vigentes.
-    </p>
-
-    <h2>Limitación de responsabilidad</h2>
-    <p>
-      El uso de la información es responsabilidad exclusiva del profesional.
-      No se asume responsabilidad por decisiones clínicas derivadas del uso de esta plataforma.
-    </p>
-
-    <h2>Exactitud de la información</h2>
-    <p>
-      Los contenidos se basan en bibliografía médica reconocida,
-      pero pueden no reflejar actualizaciones recientes o particularidades locales.
-    </p>
-
-    <h2>Propiedad intelectual</h2>
-    <p>
-      El diseño, código y estructura son propiedad de Critical Care Tools.
-      No está permitida su reproducción sin autorización expresa.
-    </p>
-
-    <h2>Modificaciones</h2>
-    <p>
-      Se reserva el derecho de modificar o actualizar contenidos sin previo aviso.
-    </p>
-
-    <h2>Contacto</h2>
-    <p>
-      Para consultas legales podés contactarnos a través del sitio web.
-    </p>
-
-  </section>
-
-</main>
-
-<!-- FOOTER -->
-<footer class="site-footer">
-  <div class="footer-inner">
-    <nav class="footer-nav" aria-label="Footer">
-      <a href="/referencias-bibliograficas/bibliografia.html">Bibliografía</a>
-      <span aria-hidden="true">·</span>
-      <a href="/privacidad-cookies/privacidad.html">Privacidad y Cookies</a>
+    <!-- =========================
+         BREADCRUMB
+    ========================== -->
+    <nav class="breadcrumb-nav" aria-label="Navegación de migas de pan">
+      <a class="breadcrumb-link" href="/">Inicio</a>
+      <span class="breadcrumb-sep" aria-hidden="true">›</span>
+      <span class="breadcrumb-current" aria-current="page">
+        Aviso legal
+      </span>
     </nav>
 
-    <p class="footer-copy">
-      © 2026 Critical Care Tools · Uso educativo y de apoyo clínico.
-      No reemplaza el juicio médico ni las guías institucionales.
-    </p>
-  </div>
-</footer>
+    <!-- =========================
+         HERO / ENCABEZADO
+    ========================== -->
+    <section class="hero">
+      <span class="page-eyebrow">INFORMACIÓN LEGAL / CONDICIONES DE USO</span>
+      <h1>Aviso legal</h1>
 
-<script src="/legal/aviso-legal.js" defer></script>
+      <p class="subtitle">
+        Información legal, condiciones de uso, exactitud del contenido y limitaciones de responsabilidad de
+        <strong>Critical Care Tools</strong>.
+      </p>
+
+      <div class="meta">
+        <span class="badge">Última actualización:</span>
+        <time datetime="2026-11">noviembre de 2026</time>
+      </div>
+
+      <div class="clinical-disclaimer">
+        <strong>Aviso clínico importante:</strong> Critical Care Tools es una plataforma de <strong>uso educativo y de apoyo clínico</strong>. Las calculadoras, escalas, tablas farmacológicas y contenidos publicados no constituyen consejo médico ni sustituyen el juicio profesional ni las guías institucionales vigentes.
+      </div>
+    </section>
+
+    <!-- =========================
+         CONTENIDO LEGAL
+    ========================== -->
+    <section class="panel" id="condiciones">
+      <h2>1. Uso de la plataforma</h2>
+      <p>
+        <strong>Critical Care Tools</strong> (<code>https://criticalcaretools.com</code>) es una plataforma de <strong>uso educativo y de apoyo clínico</strong> orientada a profesionales de la salud en Medicina Crítica, Cuidados Intensivos y Emergencias. Las calculadoras y contenidos no sustituyen el juicio médico, la valoración clínica directa ni las guías o protocolos institucionales vigentes.
+      </p>
+
+      <h2>2. Limitación de responsabilidad</h2>
+      <ul>
+        <li>
+          <strong>Responsabilidad profesional:</strong> El uso e interpretación de la información y de los resultados obtenidos es responsabilidad exclusiva del profesional sanitario. No se establece relación médico-paciente ni se asume responsabilidad por decisiones clínicas o terapéuticas derivadas del uso de esta plataforma.
+        </li>
+        <li>
+          <strong>Verificación local:</strong> Antes de aplicar cualquier cálculo, dilución o esquema terapéutico, deben confirmarse dosis, concentraciones, compatibilidades y protocolos locales vigentes.
+        </li>
+      </ul>
+
+      <h2>3. Exactitud de la información</h2>
+      <p>
+        Los contenidos se desarrollan a partir de literatura biomédica revisada por pares y guías clínicas internacionales reconocidas; sin embargo, la medicina crítica evoluciona de forma continua y los contenidos pueden no reflejar actualizaciones muy recientes o particularidades locales de cada centro.
+      </p>
+
+      <h2>4. Propiedad intelectual</h2>
+      <p>
+        El diseño, código fuente, textos explicativos y estructura de <strong>Critical Care Tools</strong> son propiedad de Critical Care Tools. Las escalas y fórmulas fisiológicas pertenecen a sus respectivos autores e instituciones científicas citadas en cada herramienta y en la <a href="/referencias-bibliograficas/bibliografia.html">Bibliografía científica</a>. No está permitida la reproducción total o parcial con fines comerciales sin autorización expresa.
+      </p>
+
+      <h2>5. Modificaciones</h2>
+      <p>
+        Se reserva el derecho de modificar, actualizar o discontinuar contenidos, calculadoras y condiciones de uso sin previo aviso.
+      </p>
+
+      <h2 id="contacto">6. Contacto</h2>
+      <p>
+        Para consultas legales, sugerencias editoriales o reportes técnicos, puedes contactarnos directamente a través de nuestro usuario oficial de Telegram:
+        <a href="https://t.me/criticalcaretools" target="_blank" rel="noopener noreferrer">@criticalcaretools</a>.
+      </p>
+      <p>
+        <em>Por confidencialidad médica y protección de datos, no envíes información clínica identificable de pacientes reales por mensajería.</em>
+      </p>
+    </section>
+
+    <aside class="panel" aria-label="Información del responsable editorial">
+      <h2>Responsable editorial</h2>
+      <p>
+        Contenido elaborado y revisado por un médico con formación en Medicina Crítica y
+        Cuidados Intensivos. Critical Care Tools desarrolla recursos educativos basados en
+        evidencia para apoyar la evaluación del paciente crítico.
+      </p>
+      <p>
+        <time datetime="2026-11">Última actualización: noviembre de 2026</time>.
+      </p>
+    </aside>
+
+  </main>
+
+  <!-- =========================
+       FOOTER
+  ========================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav class="footer-nav" aria-label="Enlaces del pie de página">
+        <a href="/referencias-bibliograficas/bibliografia.html">Bibliografía</a>
+        <span aria-hidden="true">·</span>
+        <a href="/privacidad-cookies/privacidad.html">Privacidad y Cookies</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://t.me/criticalcaretools" target="_blank" rel="noopener noreferrer">Telegram (@criticalcaretools)</a>
+      </nav>
+
+      <p class="footer-copy">
+        © <span id="year">2026</span> Critical Care Tools · Uso educativo y de apoyo clínico.
+        No reemplaza el juicio médico ni las guías institucionales.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/legal/aviso-legal.js?v=2" defer></script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+      });
+    }
+  </script>
 
 </body>
 </html>
