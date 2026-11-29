@@ -54,7 +54,7 @@
   ========================== -->
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
   <link
@@ -129,6 +129,22 @@
       "name": "Critical Care Tools",
       "url": "https://criticalcaretools.com/"
     }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Calculadoras y algoritmos ácido-base y electrolíticos en UCI",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Anion Gap corregido por albúmina", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/estado-acido-base/acido-base.html#anion-gap" },
+      { "@type": "ListItem", "position": 2, "name": "Relación Delta-Delta (Δ/Δ)", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/estado-acido-base/acido-base.html#delta-delta" },
+      { "@type": "ListItem", "position": 3, "name": "Sodio y calcio corregidos", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/estado-acido-base/acido-base.html#electrolitos" },
+      { "@type": "ListItem", "position": 4, "name": "Compensaciones ácido-base esperadas", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/estado-acido-base/acido-base.html#compensaciones" },
+      { "@type": "ListItem", "position": 5, "name": "Algoritmo de alcalosis metabólica", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/estado-acido-base/acido-base.html#algoritmo-alcalosis" },
+      { "@type": "ListItem", "position": 6, "name": "Algoritmo de hiponatremia hipotónica", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/estado-acido-base/acido-base.html#algoritmo-hiponatremia-hipotonica" }
+    ]
   }
   </script>
 
@@ -619,6 +635,10 @@
   ========================== -->
   <footer class="site-footer">
     <nav class="footer-nav" aria-label="Enlaces del pie de página">
+      <a href="/referencias-bibliograficas/bibliografia.html">Bibliografía</a>
+      <span aria-hidden="true">·</span>
+      <a href="/legal/aviso-legal.html">Aviso legal</a>
+      <span aria-hidden="true">·</span>
       <a href="/privacidad-cookies/privacidad.html">Política de privacidad</a>
     </nav>
     <p>
@@ -628,7 +648,15 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="./acido-base.js"></script>
-  <script src="/assets/js/analytics-clinical.js"></script>
+  <script src="./acido-base.js" defer></script>
+  <script src="/assets/js/analytics-clinical.js" defer></script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
