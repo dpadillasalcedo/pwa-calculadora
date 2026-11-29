@@ -6,13 +6,12 @@
   ========================== -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google-adsense-account" content="ca-pub-2985318585101906" />
 
   <title>Calculadoras Hemodinámicas UCI | Gasto Cardíaco, RVS e Índice Cardíaco</title>
 
   <meta
     name="description"
-    content="Calculadoras de monitoreo hemodinámico en UCI: gasto cardíaco, índice cardíaco, resistencia vascular sistémica, VO₂ y extracción tisular. Herramientas clínicas gratuitas para cuidados intensivos."
+    content="Calculadoras de monitoreo hemodinámico basadas en evidencia en UCI: gasto cardíaco por VTI, TAPSE y MAPSE, DO₂/VO₂/ERO₂, RVS, Eadyn, acoplamiento ventrículo-arterial (VAC) y Swan-Ganz."
   />
 
   <meta
@@ -25,8 +24,6 @@
   <!-- Preconnect & Preload para optimización de carga -->
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
-  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
   <link rel="preload" href="/calculadoras/variables-clinicas/monitoreo-hemodinamico/monitoreo.css?v=2" as="style" />
 
   <!-- =========================
@@ -53,36 +50,6 @@
   />
 
   <!-- =========================
-       OPEN GRAPH & TWITTER
-  ========================== -->
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="es_ES" />
-  <meta property="og:locale:alternate" content="en_US" />
-  <meta property="og:site_name" content="Critical Care Tools" />
-  <meta
-    property="og:title"
-    content="Calculadoras Hemodinámicas UCI | Gasto Cardíaco, RVS e Índice Cardíaco"
-  />
-  <meta
-    property="og:description"
-    content="Evalúa gasto cardíaco, índice cardíaco, resistencia vascular sistémica, VO₂ y extracción tisular en UCI."
-  />
-  <meta
-    property="og:url"
-    content="https://criticalcaretools.com/calculadoras/variables-clinicas/monitoreo-hemodinamico/monitoreo.html"
-  />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta
-    name="twitter:title"
-    content="Calculadoras Hemodinámicas UCI | Gasto Cardíaco, RVS e Índice Cardíaco"
-  />
-  <meta
-    name="twitter:description"
-    content="Herramientas clínicas para monitoreo hemodinámico en UCI: gasto cardíaco, índice cardíaco, RVS, VO₂ y extracción tisular."
-  />
-
-  <!-- =========================
        PWA Y CSS
   ========================== -->
   <link rel="manifest" href="/manifest.json" />
@@ -91,31 +58,15 @@
     href="/calculadoras/variables-clinicas/monitoreo-hemodinamico/monitoreo.css?v=2"
   />
 
-<script id="cookieyes" type="text/javascript" src="https://cdn-cookieyes.com/client_data/d895ae9ef0cf6d2de45bbe28/script.js"></script>
-  
   <!-- =========================
-       GOOGLE ANALYTICS GA4 (Corregido: 'granted')
+       GOOGLE ANALYTICS GA4
   ========================== -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQREHQ56Q4"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', {
-      'analytics_storage': 'granted',
-      'ad_storage': 'denied',
-      'ad_user_data': 'denied',
-      'ad_personalization': 'denied'
-    });
     gtag('js', new Date());
     gtag('config', 'G-WQREHQ56Q4', { send_page_view: true, transport_type: 'beacon' });
-  </script>
-
-  <!-- =========================
-       ADSENSE
-  ========================== -->
-  <script async
-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2985318585101906"
-    crossorigin="anonymous">
   </script>
 
   <!-- =========================
@@ -155,7 +106,7 @@
     "name": "Calculadoras de Monitoreo Hemodinámico UCI",
     "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/monitoreo-hemodinamico/monitoreo.html",
     "inLanguage": "es",
-    "description": "Herramientas para cálculo de gasto cardíaco, índice cardíaco, resistencia vascular sistémica y otras variables hemodinámicas en pacientes críticos.",
+    "description": "Herramientas basadas en evidencia para cálculo de gasto cardíaco por VTI, TAPSE y MAPSE, DO2/VO2/ERO2, RVS, Eadyn, acoplamiento ventrículo-arterial y parámetros de Swan-Ganz en pacientes críticos.",
     "about": {
       "@type": "MedicalProcedure",
       "name": "Monitoreo hemodinámico en cuidados intensivos"
@@ -254,20 +205,17 @@
          BREADCRUMB
     ========================== -->
     <nav class="breadcrumb" aria-label="Navegación de migas de pan">
-      <ol itemscope itemtype="https://schema.org/BreadcrumbList" style="list-style: none; padding: 0; margin: 0; display: flex; gap: 0.5rem;">
-        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-          <a href="https://criticalcaretools.com/" itemprop="item"><span itemprop="name">Inicio</span></a>
-          <meta itemprop="position" content="1" />
+      <ol style="list-style: none; padding: 0; margin: 0; display: flex; gap: 0.5rem;">
+        <li>
+          <a href="https://criticalcaretools.com/">Inicio</a>
+          <span aria-hidden="true">›</span>
         </li>
-        <span aria-hidden="true">›</span>
-        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-          <a href="https://criticalcaretools.com/calculadoras/variables-clinicas/variables.html" itemprop="item"><span itemprop="name">Variables clínicas</span></a>
-          <meta itemprop="position" content="2" />
+        <li>
+          <a href="https://criticalcaretools.com/calculadoras/variables-clinicas/variables.html">Variables clínicas</a>
+          <span aria-hidden="true">›</span>
         </li>
-        <span aria-hidden="true">›</span>
-        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-          <span itemprop="name" aria-current="page">Monitoreo hemodinámico</span>
-          <meta itemprop="position" content="3" />
+        <li>
+          <span aria-current="page">Monitoreo hemodinámico</span>
         </li>
       </ol>
     </nav>
@@ -276,12 +224,10 @@
          HEADER
     ========================== -->
     <header class="app-header">
-      <span class="page-eyebrow">HERRAMIENTAS CLÍNICAS / HEMODINAMIA</span>
+      <span class="page-eyebrow">HERRAMIENTAS CLÍNICAS BASADAS EN EVIDENCIA / HEMODINAMIA</span>
       <h1>Calculadoras de monitoreo hemodinámico para pacientes en UCI</h1>
       <p class="subtitle">
-        Herramientas para evaluar gasto cardíaco, perfusión tisular, transporte de oxígeno,
-        resistencia vascular sistémica, variables ecocardiográficas y parámetros derivados
-        de Swan-Ganz en pacientes críticos adultos.
+        Herramientas clínicas para evaluar gasto cardíaco por VTI, función longitudinal por TAPSE y MAPSE, transporte y extracción de oxígeno, resistencia vascular sistémica, Eadyn, acoplamiento ventrículo-arterial (VAC) y parámetros de Swan-Ganz en pacientes críticos adultos.
       </p>
     </header>
 
@@ -299,13 +245,6 @@
         Los resultados deben interpretarse junto con el examen físico, lactato, diuresis, ecocardiografía,
         gases arteriales y venosos, uso de vasopresores, ventilación mecánica y evolución clínica.
       </p>
-
-      <h2>¿Qué incluye esta página?</h2>
-      <p>
-        Incluye cálculo de gasto cardíaco por VTI, fracción de acortamiento, variables de oxigenación,
-        consumo y extracción de oxígeno, resistencia vascular sistémica, Eadyn, parámetros de Swan-Ganz
-        y fórmulas hemodinámicas útiles en medicina crítica.
-      </p>
     </section>
 
     <section class="tool-index" aria-labelledby="tool-index-title">
@@ -316,7 +255,7 @@
       </div>
 
       <nav class="tool-index__grid" aria-label="Índice de calculadoras hemodinámicas">
-        <a href="#eco">Ecocardiografía <span>GC por VTI · FA</span></a>
+        <a href="#eco">Ecocardiografía <span>GC por VTI · Respondedor +15%</span></a>
         <a href="#tapse-mapse-tool">TAPSE &amp; MAPSE <span>Función longitudinal VD/VI</span></a>
         <a href="#oxi">Oxigenación <span>DO₂ · VO₂ · ERO₂</span></a>
         <a href="#rvs">RVS <span>Resistencia vascular sistémica</span></a>
@@ -327,10 +266,14 @@
     </section>
 
     <!-- =========================
-         ECOCARDIOGRAFÍA
+         ECOCARDIOGRAFÍA (GC POR VTI)
     ========================== -->
     <section id="eco" class="panel">
-      <h2><span aria-hidden="true">🫀</span> Ecocardiografía</h2>
+      <h2><span aria-hidden="true">🫀</span> Ecocardiografía · Gasto cardíaco por VTI</h2>
+
+      <p class="clinical-scope">
+        <strong>Función clínica y aplicación:</strong> Estima el volumen sistólico y el gasto cardíaco mediante el diámetro del tracto de salida del ventrículo izquierdo (TSVI), la integral velocidad-tiempo (VTI) y la frecuencia cardíaca en pacientes críticos, permitiendo evaluar bajo gasto, estados hiperdinámicos o cambios dinámicos (por ejemplo, umbral de incremento ≥15% tras maniobra o carga de fluidos).
+      </p>
 
       <fieldset>
         <legend><h3>Gasto cardíaco por VTI</h3></legend>
@@ -354,23 +297,10 @@
         <div id="interpretacionGCEco" class="note" aria-live="polite"></div>
       </fieldset>
 
-      <fieldset>
-        <legend><h3>Fracción de acortamiento del ventrículo izquierdo</h3></legend>
-        <div class="grid-2">
-          <div>
-            <label for="fa_ddvi">DDVI (cm)</label>
-            <input type="number" id="fa_ddvi" step="0.1" placeholder="Ej. 4.5">
-          </div>
-          <div>
-            <label for="fa_dsvi">DSVI (cm)</label>
-            <input type="number" id="fa_dsvi" step="0.1" placeholder="Ej. 2.8">
-          </div>
-        </div>
-
-        <button type="button" onclick="calcularFA()">Calcular FA</button>
-        <div id="resultadoFA" class="result" aria-live="polite"></div>
-        <div id="interpretacionFA" class="note" aria-live="polite"></div>
-      </fieldset>
+      <p class="score-ref">
+        Estudio / referencia clínica: Porter TR, Shillcutt SK, Adams MS, et al. Guidelines for the use of echocardiography as a monitor for therapeutic intervention in patients with shock. <em>J Am Soc Echocardiogr</em>. 2015;28(1):40–56.
+        <a href="https://pubmed.ncbi.nlm.nih.gov/25559474/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 25559474)</a>.
+      </p>
     </section>
 
     <!-- =========================
@@ -385,6 +315,10 @@
           del ventrículo derecho e izquierdo.
         </p>
       </div>
+
+      <p class="clinical-scope">
+        <strong>Función clínica y aplicación:</strong> Se aplica en ecocardiografía crítica en pacientes con shock, insuficiencia respiratoria aguda, tromboembolismo pulmonar, hipertensión pulmonar o disfunción miocárdica para valorar el desplazamiento longitudinal sistólico del anillo tricuspídeo (TAPSE, ventrículo derecho) y mitral (MAPSE, ventrículo izquierdo).
+      </p>
 
       <div class="cct-grid">
         <section class="echo-calculator" id="tapse-mapse-calculator">
@@ -502,6 +436,10 @@
           </div>
         </section>
       </div>
+
+      <p class="score-ref">
+        Estudio / referencia clínica: Lang RM, Badano LP, Mor-Avi V, et al. Recommendations for cardiac chamber quantification by echocardiography in adults. <em>J Am Soc Echocardiogr</em>. 2015 (<a href="https://pubmed.ncbi.nlm.nih.gov/25440110/" target="_blank" rel="noopener noreferrer">PubMed 25440110</a>); Matos JD, et al. MAPSE and TAPSE in critical care echocardiography.
+      </p>
     </section>
 
     <!-- =========================
@@ -509,6 +447,10 @@
     ========================== -->
     <section id="oxi" class="panel">
       <h2><span aria-hidden="true">🩸</span> Oxigenación y consumo de oxígeno</h2>
+
+      <p class="clinical-scope">
+        <strong>Función clínica y aplicación:</strong> Evalúa el transporte arterial de oxígeno (DO₂), el consumo tisular de oxígeno (VO₂) y la tasa de extracción de oxígeno (ERO₂) a partir de gasto cardíaco, hemoglobina y gases arteriales y venosos (centrales o mixtos) para valorar el equilibrio aporte-demanda en estados de shock o hipoxia tisular.
+      </p>
 
       <fieldset>
         <legend><h3>Parámetros hemodinámicos y sanguíneos</h3></legend>
@@ -554,6 +496,11 @@
 
       <button type="button" onclick="calcularOxigenacion()">Calcular oxigenación</button>
       <div id="resultadoOxigenacionDetalle" class="note" aria-live="polite"></div>
+
+      <p class="score-ref">
+        Fundamento fisiológico y clínico: Vincent JL, De Backer D. Circulatory shock. <em>N Engl J Med</em>. 2013;369(18):1726–1734.
+        <a href="https://pubmed.ncbi.nlm.nih.gov/24171518/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 24171518)</a>.
+      </p>
     </section>
 
     <hr />
@@ -563,6 +510,10 @@
     ========================== -->
     <section id="rvs" class="panel">
       <h2><span aria-hidden="true">🫀</span> Presiones y resistencia vascular sistémica</h2>
+
+      <p class="clinical-scope">
+        <strong>Función clínica y aplicación:</strong> Calcula la resistencia vascular sistémica (RVS) a partir de la presión arterial media (TAM), presión venosa central (PVC) y gasto cardíaco (GC). Ayuda a caracterizar el tono vascular y orientar la fisiopatología del shock (vasodilatador/distributivo vs. vasoconstrictor/hipovolémico o cardiogénico).
+      </p>
 
       <div class="form-group">
         <label for="rvs_tam">TAM (mmHg)</label>
@@ -578,6 +529,11 @@
       <button type="button" onclick="calcularRVS()">Calcular RVS</button>
       <div id="resultadoRVS" class="result" aria-live="polite"></div>
       <div id="interpretacionRVS" class="note" aria-live="polite"></div>
+
+      <p class="score-ref">
+        Referencia de consenso clínico: Cecconi M, De Backer D, Antonelli M, et al. Consensus on circulatory shock and hemodynamic monitoring. Task force of the European Society of Intensive Care Medicine. <em>Intensive Care Med</em>. 2014;40(12):1795–1815.
+        <a href="https://pubmed.ncbi.nlm.nih.gov/25392034/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 25392034)</a>.
+      </p>
     </section>
 
     <!-- =========================
@@ -585,6 +541,10 @@
     ========================== -->
     <section id="eadyn" class="panel">
       <h2><span aria-hidden="true">📈</span> Eadyn, fluidos y destete de vasopresores</h2>
+
+      <p class="clinical-scope">
+        <strong>Función clínica y aplicación:</strong> Calcula la elastancia arterial dinámica (Eadyn = PPV / SVV) en pacientes críticos bajo ventilación mecánica controlada y ritmo sinusal para evaluar el acoplamiento dinámico presión-volumen y apoyar la interpretación de la respuesta de la presión arterial a cambios de volumen o el contexto de ajuste de vasopresores.
+      </p>
 
       <div class="grid-2">
         <div>
@@ -607,6 +567,11 @@
 
       <button type="button" onclick="calcularEadyn()">Calcular Eadyn</button>
       <div id="resultado" class="result" aria-live="polite"></div>
+
+      <p class="score-ref">
+        Estudio / referencia clínica: Monge García MI, Gil Cano A, Gracia Romero M. Dynamic arterial elastance to predict arterial pressure response to volume loading in preload-dependent patients. <em>Crit Care</em>. 2011;15(1):R15.
+        <a href="https://pubmed.ncbi.nlm.nih.gov/21226909/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 21226909)</a>.
+      </p>
     </section>
 
     <!-- =========================================
@@ -618,6 +583,10 @@
       <p class="vac-intro">
         Estimación simplificada del acoplamiento ventrículo–arterial izquierdo
         mediante presión arterial y volúmenes ventriculares ecocardiográficos.
+      </p>
+
+      <p class="clinical-scope">
+        <strong>Función clínica y aplicación:</strong> Evalúa la interacción entre la elastancia arterial efectiva (Ea, carga arterial) y la elastancia telesistólica ventricular (Ees, contractilidad/elastancia ventricular) mediante la relación Ea/Ees en pacientes críticos para analizar la eficiencia mecánica cardiovascular y el posible desacoplamiento ventrículo-arterial.
       </p>
 
       <div class="vac-formula-box">
@@ -762,6 +731,10 @@
           <strong>Limitación:</strong> esta calculadora utiliza una aproximación simplificada de la elastancia telesistólica ventricular (Ees), considerando V<sub>0</sub> ≈ 0. El punto de corte Ea/Ees &gt; 1,36 ha sido estudiado principalmente utilizando métodos de estimación single-beat de Ees y no debe considerarse un umbral diagnóstico universal para todos los métodos de cálculo.
         </p>
       </div>
+
+      <p class="score-ref">
+        Estudio / referencia clínica: Guarracino F, Ferro B, Morelli A, et al. Ventriculoarterial decoupling in human septic shock. <em>Crit Care</em>. 2014;18(2):R80 (<a href="https://pubmed.ncbi.nlm.nih.gov/24755020/" target="_blank" rel="noopener noreferrer">PubMed 24755020</a>); Chantler PD, Lakatta EG, Najjar SS. Arterial-ventricular coupling: mechanistic insights into cardiovascular performance at rest and during exercise. <em>J Appl Physiol</em>. 2008.
+      </p>
     </section>
 
     <!-- =========================
@@ -769,6 +742,10 @@
     ========================== -->
     <section id="swan-ganz" class="panel swan-panel">
       <h2>Calculadora hemodinámica Swan-Ganz</h2>
+
+      <p class="clinical-scope">
+        <strong>Función clínica y aplicación:</strong> Se aplica en pacientes críticos seleccionados con cateterismo de arteria pulmonar (Swan-Ganz) —como shock complejo o refractario, hipertensión pulmonar, disfunción ventricular derecha o duda diagnóstica— para calcular presiones medias, gasto e índice cardíaco, trabajo sistólico ventricular, resistencias vasculares sistémica y pulmonar, gradientes transpulmonar/diastólico y transporte/extracción de oxígeno.
+      </p>
 
       <div class="form-group">
         <table class="inputs acid-base-table">
@@ -935,6 +912,10 @@
       </table>
 
       <div id="interpretacionSwan" class="note interpretation" aria-live="polite"></div>
+
+      <p class="score-ref">
+        Estudio / referencia clínica: Swan HJC, Ganz W, Forrester J, et al. Catheterization of the heart in man with use of a flow-directed balloon-tipped catheter. <em>N Engl J Med</em>. 1970 (<a href="https://pubmed.ncbi.nlm.nih.gov/4918447/" target="_blank" rel="noopener noreferrer">PubMed 4918447</a>); Humbert M, Kovacs G, Hoeper MM, et al. 2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension. <em>Eur Heart J</em>. 2022.
+      </p>
     </section>
 
     <!-- =========================
@@ -957,19 +938,13 @@
         a intervenciones terapéuticas.
       </p>
 
-      <h3>Gasto cardíaco por VTI</h3>
+      <h3>Gasto cardíaco por VTI y función ventricular</h3>
       <p>
         El cálculo del gasto cardíaco mediante el VTI del tracto de salida del ventrículo izquierdo
-        permite estimar el volumen sistólico de forma dinámica. Es especialmente útil cuando se
-        integra con ecocardiografía, variación respiratoria, respuesta a fluidos y contexto clínico.
-      </p>
-
-      <h3>Función ventricular</h3>
-      <p>
-        La fracción de acortamiento y otras variables ecocardiográficas pueden orientar la evaluación
-        de la función sistólica. Sin embargo, deben interpretarse con cautela, ya que la carga,
-        la frecuencia cardíaca, la ventilación mecánica y el uso de vasopresores pueden modificar
-        la apariencia funcional del ventrículo.
+        permite estimar el volumen sistólico de forma dinámica, mientras que parámetros longitudinales
+        como TAPSE y MAPSE aportan información complementaria sobre la función del ventrículo
+        derecho e izquierdo. Deben interpretarse junto con las condiciones de carga, ritmo,
+        ventilación mecánica y contexto clínico.
       </p>
 
       <h3>Transporte y extracción de oxígeno</h3>
@@ -979,10 +954,11 @@
         consumo metabólico o hipoperfusión.
       </p>
 
-      <h3>Resistencia vascular sistémica</h3>
+      <h3>Resistencia vascular sistémica y acoplamiento</h3>
       <p>
-        La resistencia vascular sistémica ayuda a interpretar el tono vascular y puede orientar la
-        diferenciación entre shock distributivo, cardiogénico e hipovolémico.
+        La resistencia vascular sistémica y el análisis de Eadyn o acoplamiento ventrículo-arterial
+        (VAC) ayudan a interpretar el tono vascular y la interacción cardiopulmonar/vascular,
+        orientando la diferenciación entre distintos perfiles de shock y respuesta terapéutica.
       </p>
 
       <h2>Preguntas frecuentes</h2>
@@ -1002,7 +978,6 @@
             La PVC aislada no predice de forma confiable la respuesta a fluidos. Debe interpretarse junto
             con ecocardiografía, variación dinámica, perfusión, congestión venosa y contexto clínico.
           </p>
-
         </dd>
 
         <dt><h3>¿Qué significa una RVS baja?</h3></dt>
@@ -1029,13 +1004,6 @@
           </p>
         </dd>
       </dl>
-
-      <h2>Evidencia científica y referencias</h2>
-      <ul>
-        <li>Vincent JL, De Backer D. Circulatory shock. N Engl J Med.</li>
-        <li>Cecconi M, De Backer D, Antonelli M, et al. Consensus on circulatory shock and hemodynamic monitoring. Intensive Care Med.</li>
-        <li>Surviving Sepsis Campaign Guidelines for Management of Sepsis and Septic Shock.</li>
-      </ul>
     </section>
 
     <aside class="panel seo-panel" aria-label="Información del responsable editorial">
@@ -1046,7 +1014,7 @@
         evidencia para apoyar la evaluación del paciente crítico.
       </p>
       <p>
-        <time datetime="2026-07">Última actualización: julio de 2026</time>.
+        <time datetime="2026-11">Última actualización: noviembre de 2026</time>.
       </p>
     </aside>
 
