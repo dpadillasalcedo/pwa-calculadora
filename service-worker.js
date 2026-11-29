@@ -1,4 +1,10 @@
-const CACHE_NAME = 'critical-care-tools-v6';
+const CACHE_NAME = 'critical-care-tools-v7';
+
+const PRECACHE_ASSETS = [
+  '/style.css',
+  '/manifest.json',
+  '/icons/icon-192.png'
+];
 
 const STATIC_EXTENSIONS = [
   '.css',
@@ -8,14 +14,23 @@ const STATIC_EXTENSIONS = [
   '.jpeg',
   '.svg',
   '.webp',
-  '.ico'
+  '.ico',
+  '.woff',
+  '.woff2',
+  '.ttf'
 ];
 
 // =========================
 // INSTALL
 // =========================
 self.addEventListener('install', event => {
-  self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => Promise.allSettled(
+        PRECACHE_ASSETS.map(asset => cache.add(asset))
+      ))
+      .then(() => self.skipWaiting())
+  );
 });
 
 // =========================
@@ -56,7 +71,7 @@ self.addEventListener('fetch', event => {
   }
 
   const isLocalStaticAsset =
-    url.origin === location.origin &&
+    url.origin === self.location.origin &&
     STATIC_EXTENSIONS.some(ext => url.pathname.toLowerCase().endsWith(ext));
 
   if (!isLocalStaticAsset) return;
@@ -67,12 +82,15 @@ self.addEventListener('fetch', event => {
       cache.match(event.request).then(cachedResponse => {
         const networkFetch = fetch(event.request)
           .then(networkResponse => {
-            if (networkResponse && networkResponse.ok) {
+            if (networkResponse && networkResponse.ok && networkResponse.status !== 206) {
               cache.put(event.request, networkResponse.clone());
             }
             return networkResponse;
           })
-          .catch(() => cachedResponse);
+          .catch(() => cachedResponse || new Response('', {
+            status: 504,
+            statusText: 'Offline / Cache Miss'
+          }));
 
         return cachedResponse || networkFetch;
       })
