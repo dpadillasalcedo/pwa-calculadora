@@ -40,6 +40,9 @@
        PWA Y CSS
   ========================== -->
   <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="stylesheet" href="/calculadoras/variables-clinicas/neurologia-critica/neuro.css?v=9" />
 
   <!-- =========================
@@ -109,6 +112,23 @@
       "name": "Critical Care Tools",
       "url": "https://criticalcaretools.com/"
     }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Escalas de neurología crítica en UCI",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Glasgow Coma Scale (GCS)", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/neurologia-critica/neuro.html#glasgow" },
+      { "@type": "ListItem", "position": 2, "name": "CAM-ICU Delirium", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/neurologia-critica/neuro.html#camicu" },
+      { "@type": "ListItem", "position": 3, "name": "NIHSS Stroke Scale", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/neurologia-critica/neuro.html#nihss" },
+      { "@type": "ListItem", "position": 4, "name": "Escala de Fisher (HSA)", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/neurologia-critica/neuro.html#fisher" },
+      { "@type": "ListItem", "position": 5, "name": "Hunt & Hess (HSA)", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/neurologia-critica/neuro.html#hunt-hess" },
+      { "@type": "ListItem", "position": 6, "name": "Marshall Score (TCE)", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/neurologia-critica/neuro.html#marshall" },
+      { "@type": "ListItem", "position": 7, "name": "ICH Score", "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/neurologia-critica/neuro.html#ich-score" }
+    ]
   }
   </script>
 
@@ -969,8 +989,6 @@
         </p>
       </dd>
     </dl>
-
-
   </section>
 
   <aside class="panel seo-panel" aria-label="Información del responsable editorial">
@@ -990,7 +1008,11 @@
 <footer class="site-footer">
   <div class="footer-inner">
     <nav class="footer-nav" aria-label="Enlaces del pie de página">
+      <a href="/referencias-bibliograficas/bibliografia.html">Bibliografía</a>
+      <span aria-hidden="true">·</span>
       <a href="/privacidad-cookies/privacidad.html">Política de privacidad</a>
+      <span aria-hidden="true">·</span>
+      <a href="/legal/aviso-legal.html">Aviso legal</a>
     </nav>
 
     <p class="footer-copy">
@@ -1002,6 +1024,14 @@
 
 <script src="./neuro.js?v=7" defer></script>
 <script src="/assets/js/analytics-clinical.js" defer></script>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+    });
+  }
+</script>
 
 </body>
 </html>
