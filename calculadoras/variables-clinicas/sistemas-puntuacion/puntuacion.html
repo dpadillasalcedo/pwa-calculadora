@@ -1,909 +1,1309 @@
-/* =========================================================
-   UTILIDADES COMUNES
-========================================================= */
-function sumBySelector(selector) {
-  let total = 0;
-  document.querySelectorAll(selector).forEach((el) => {
-    if (el.value !== "") {
-      total += Number(el.value);
-    }
-  });
-  return total;
-}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- =========================
+       META BÁSICOS Y RENDIMIENTO
+  ========================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-function resetBySelector(selector) {
-  document.querySelectorAll(selector).forEach((el) => {
-    el.selectedIndex = 0;
-  });
-}
+  <title>Calculadoras SOFA-1, SOFA-2, APACHE II y SAPS II | UCI</title>
 
-/* =========================================================
-   SOFA-2 (JAMA 2025)
-========================================================= */
-function calcSOFA() {
-  const selects = document.querySelectorAll(".sofa");
-  let total = 0;
-  const breakdown = [];
+  <meta
+    name="description"
+    content="Calculadoras clínicas basadas en evidencia de SOFA-1, SOFA-2, APACHE II, SAPS II, CLIF-SOFA, PESI, TEP AHA/ACC y PLASMIC para medicina crítica y cuidados intensivos."
+  />
 
-  selects.forEach((select) => {
-    const value = Number(select.value);
-    if (Number.isNaN(value) || value === 0) return;
+  <meta
+    name="robots"
+    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  />
+  <meta name="author" content="Critical Care Tools" />
+  <meta name="theme-color" content="#102b40" />
 
-    const labelEl = select.closest("label");
-    const label = labelEl && labelEl.childNodes[0]
-      ? labelEl.childNodes[0].textContent.trim()
-      : "Sistema";
+  <!-- Preconnect & Preload para optimización de carga -->
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+  <link rel="preload" href="/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.css" as="style" />
 
-    total += value;
-    breakdown.push({ system: label, points: value });
-  });
+  <!-- =========================
+       CANONICAL Y HREFLANG
+  ========================== -->
+  <link rel="manifest" href="/manifest.json" />
 
-  const result = document.getElementById("sofa_result");
-  const mortality = document.getElementById("sofa_mortality");
-  const detail = document.getElementById("sofa_breakdown");
+  <link
+    rel="canonical"
+    href="https://criticalcaretools.com/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.html"
+  />
 
-  if (result) {
-    result.innerHTML = `<b>SOFA-2 total:</b> ${total} puntos`;
-  }
+  <link
+    rel="alternate"
+    hreflang="es"
+    href="https://criticalcaretools.com/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.html"
+  />
+  <link
+    rel="alternate"
+    hreflang="en"
+    href="https://criticalcaretools.com/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.html"
+  />
+  <link
+    rel="alternate"
+    hreflang="x-default"
+    href="https://criticalcaretools.com/"
+  />
 
-  let mortText = "";
-  if (total === 0) mortText = "Sin disfunción orgánica.";
-  else if (total <= 6) mortText = "Riesgo de mortalidad bajo–moderado.";
-  else if (total <= 9) mortText = "Riesgo de mortalidad intermedio.";
-  else if (total <= 12) mortText = "Riesgo de mortalidad alto.";
-  else mortText = "Riesgo de mortalidad muy alto.";
+  <!-- =========================
+       CSS
+  ========================== -->
+  <link rel="stylesheet" href="/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.css" />
 
-  if (mortality) mortality.textContent = mortText;
+  <!-- =========================
+       GOOGLE ANALYTICS GA4
+  ========================== -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQREHQ56Q4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WQREHQ56Q4', { send_page_view: true, transport_type: 'beacon' });
+  </script>
 
-  if (detail) {
-    if (breakdown.length > 0) {
-      let html = "<b>Desglose por sistemas comprometidos:</b><ul>";
-      breakdown.forEach((item) => {
-        html += `<li>${item.system}: ${item.points} punto${item.points > 1 ? "s" : ""}</li>`;
-      });
-      html += "</ul>";
-      detail.innerHTML = html;
-      detail.style.display = "block";
-    } else {
-      detail.style.display = "none";
-    }
-  }
-}
-
-function resetSOFA() {
-  document.querySelectorAll(".sofa").forEach((select) => {
-    select.value = "";
-  });
-
-  const result = document.getElementById("sofa_result");
-  const mortality = document.getElementById("sofa_mortality");
-  const detail = document.getElementById("sofa_breakdown");
-
-  if (result) result.textContent = "";
-  if (mortality) mortality.textContent = "";
-  if (detail) detail.style.display = "none";
-}
-
-/* =========================================================
-   APACHE II
-========================================================= */
-function calcAPACHE() {
-  const aps = sumBySelector(".apache");
-
-  const ageEl = document.getElementById("apache_age");
-  const age = ageEl ? Number(ageEl.value || 0) : 0;
-
-  const chronicEl = document.getElementById("apache_chronic");
-  const chronic = chronicEl ? Number(chronicEl.value || 0) : 0;
-
-  const total = aps + age + chronic;
-
-  const resultEl = document.getElementById("apache_result");
-  const mortalityEl = document.getElementById("apache_mortality");
-
-  if (resultEl) {
-    resultEl.textContent = `APACHE II total: ${total} (APS: ${aps})`;
-  }
-
-  if (mortalityEl) {
-    mortalityEl.textContent =
-      total < 10 ? "Mortalidad estimada <10%" :
-      total < 20 ? "Mortalidad estimada 15–25%" :
-      total < 30 ? "Mortalidad estimada 40–55%" :
-                   "Mortalidad estimada >75%";
-  }
-}
-
-function resetAPACHE() {
-  resetBySelector(".apache");
-  const ageEl = document.getElementById("apache_age");
-  const chronicEl = document.getElementById("apache_chronic");
-  const resultEl = document.getElementById("apache_result");
-  const mortalityEl = document.getElementById("apache_mortality");
-
-  if (ageEl) ageEl.selectedIndex = 0;
-  if (chronicEl) chronicEl.selectedIndex = 0;
-  if (resultEl) resultEl.textContent = "";
-  if (mortalityEl) mortalityEl.textContent = "";
-}
-
-/* =========================================================
-   SAPS II
-========================================================= */
-function calcSAPS() {
-  const score = sumBySelector(".saps");
-
-  const resultEl = document.getElementById("saps_result");
-  const mortalityEl = document.getElementById("saps_mortality");
-
-  if (resultEl) {
-    resultEl.textContent = `SAPS II total: ${score}`;
-  }
-
-  const logit = (score - 32.6659) / 7.3068;
-  const mortality = 100 / (1 + Math.exp(-logit));
-
-  if (mortalityEl) {
-    mortalityEl.textContent = `Mortalidad hospitalaria estimada: ${mortality.toFixed(1)}%`;
-  }
-}
-
-function resetSAPS() {
-  resetBySelector(".saps");
-  const resultEl = document.getElementById("saps_result");
-  const mortalityEl = document.getElementById("saps_mortality");
-  if (resultEl) resultEl.textContent = "";
-  if (mortalityEl) mortalityEl.textContent = "";
-}
-
-/* =========================================================
-   SOFA-1 (CLÁSICO · PMID 8844239)
-========================================================= */
-function calcSOFA1() {
-  const selects = document.querySelectorAll(".sofa1");
-  let total = 0;
-  const breakdown = [];
-
-  selects.forEach((select) => {
-    const value = Number(select.value);
-    if (Number.isNaN(value) || value === 0) return;
-
-    const labelEl = select.closest("label");
-    const label = labelEl && labelEl.childNodes[0]
-      ? labelEl.childNodes[0].textContent.trim()
-      : "Sistema";
-
-    total += value;
-    breakdown.push({ system: label, points: value });
-  });
-
-  const result = document.getElementById("sofa1_result");
-  const mortality = document.getElementById("sofa1_mortality");
-  const detail = document.getElementById("sofa1_breakdown");
-
-  if (result) {
-    result.innerHTML = `<b>SOFA-1 total:</b> ${total} puntos`;
-  }
-
-  if (mortality) {
-    mortality.textContent =
-      total <= 1  ? "Mortalidad estimada <10%" :
-      total <= 5  ? "Mortalidad estimada 10–20%" :
-      total <= 9  ? "Mortalidad estimada 20–40%" :
-      total <= 12 ? "Mortalidad estimada 40–50%" :
-                    "Mortalidad estimada >50–90%";
-  }
-
-  if (detail) {
-    if (breakdown.length > 0) {
-      let html = "<b>Desglose por sistemas comprometidos:</b><ul>";
-      breakdown.forEach((item) => {
-        html += `<li>${item.system}: ${item.points} punto${item.points > 1 ? "s" : ""}</li>`;
-      });
-      html += "</ul>";
-      detail.innerHTML = html;
-      detail.style.display = "block";
-    } else {
-      detail.style.display = "none";
-    }
-  }
-}
-
-function resetSOFA1() {
-  resetBySelector(".sofa1");
-
-  const result = document.getElementById("sofa1_result");
-  const mortality = document.getElementById("sofa1_mortality");
-  const detail = document.getElementById("sofa1_breakdown");
-
-  if (result) result.textContent = "";
-  if (mortality) mortality.textContent = "";
-  if (detail) detail.style.display = "none";
-}
-
-/* =========================================================
-   PESI Y CLASIFICACIÓN GLOBAL TEP
-========================================================= */
-let pesiTotal = 0;
-let pesiClase = "";
-
-document.addEventListener("DOMContentLoaded", () => {
-  const pesiCalcBtn = document.getElementById("pesi_calc");
-  if (pesiCalcBtn) {
-    pesiCalcBtn.addEventListener("click", () => {
-      const age = parseInt(document.getElementById("pesi_age")?.value, 10) || 0;
-
-      const fields = [
-        "pesi_male", "pesi_cancer", "pesi_chf", "pesi_copd",
-        "pesi_hr", "pesi_sbp", "pesi_rr", "pesi_temp",
-        "pesi_mental", "pesi_sat"
-      ];
-
-      let sum = age;
-      fields.forEach((id) => {
-        const val = parseInt(document.getElementById(id)?.value, 10);
-        sum += Number.isNaN(val) ? 0 : val;
-      });
-
-      pesiTotal = sum;
-
-      let clase = "";
-      let riesgo = "";
-
-      if (sum <= 65) {
-        clase = "I";
-        riesgo = "Muy bajo riesgo (0–1.6%)";
-      } else if (sum <= 85) {
-        clase = "II";
-        riesgo = "Bajo riesgo (1.7–3.5%)";
-      } else if (sum <= 105) {
-        clase = "III";
-        riesgo = "Riesgo intermedio (3.2–7.1%)";
-      } else if (sum <= 125) {
-        clase = "IV";
-        riesgo = "Riesgo alto (4–11.4%)";
-      } else {
-        clase = "V";
-        riesgo = "Riesgo muy alto (10–24.5%)";
+  <!-- =========================
+       DATOS ESTRUCTURADOS (JSON-LD)
+  ========================== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": "https://criticalcaretools.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Variables clínicas",
+        "item": "https://criticalcaretools.com/calculadoras/variables-clinicas/variables.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Sistemas de puntuación",
+        "item": "https://criticalcaretools.com/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.html"
       }
+    ]
+  }
+  </script>
 
-      pesiClase = clase;
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    "name": "Sistemas de puntuación en cuidados intensivos: SOFA-1, SOFA-2, APACHE II, SAPS II y escalas clínicas",
+    "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.html",
+    "inLanguage": "es",
+    "description": "Calculadoras clínicas basadas en evidencia para evaluar disfunción orgánica, gravedad y riesgo en cuidados intensivos y urgencias.",
+    "about": {
+      "@type": "MedicalCondition",
+      "name": "Critical illness"
+    },
+    "audience": {
+      "@type": "MedicalAudience",
+      "audienceType": "HealthcareProfessional"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Critical Care Tools",
+      "url": "https://criticalcaretools.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Critical Care Tools",
+      "url": "https://criticalcaretools.com/"
+    }
+  }
+  </script>
 
-      const resEl = document.getElementById("resultadoPESI");
-      const interpEl = document.getElementById("interpretacionPESI");
-      if (resEl) resEl.textContent = `PESI: ${sum} puntos (Clase ${clase})`;
-      if (interpEl) interpEl.textContent = riesgo;
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Cuál es la diferencia clínica entre SOFA-1 y SOFA-2?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SOFA-1 corresponde al modelo original de evaluación seriada de disfunción orgánica en UCI, mientras que SOFA-2 incorpora criterios y umbrales actualizados para el soporte orgánico moderno."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué sistema predice mejor la mortalidad o disfunción en UCI?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SOFA-1 y SOFA-2 se emplean para cuantificar disfunción orgánica y seguimiento evolutivo; APACHE II y SAPS II se utilizan para estimación pronóstica inicial; CLIF-SOFA/ACLF aplica a enfermedad hepática crónica agudizada; y PESI/AHA-ACC/PLASMIC orientan estratificación en condiciones específicas como TEP o sospecha de PTT."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Estos puntajes reemplazan el juicio clínico?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Son herramientas educativas y de apoyo clínico que deben interpretarse siempre junto con la valoración presencial, la evolución del paciente y las guías o protocolos institucionales."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<header class="site-top">
+  <div class="topbar container">
+    <a class="brand" href="/" aria-label="Critical Care Tools, inicio">
+      <span class="brand-mark" aria-hidden="true">+</span>
+      <span>Critical Care <strong>Tools</strong></span>
+    </a>
+    <nav class="top-nav" aria-label="Navegación principal">
+      <a href="/">Inicio</a>
+      <a href="/calculadoras/variables-clinicas/variables.html">Variables clínicas</a>
+      <span class="language-switcher" aria-label="Idioma">
+        <a href="/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.html" lang="es" hreflang="es" aria-current="page">ES</a>
+        <span aria-hidden="true">/</span>
+        <a href="/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.html" lang="en" hreflang="en">EN</a>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido" class="container">
+
+  <!-- =========================
+       BREADCRUMB
+  ========================== -->
+  <nav class="breadcrumb-nav" aria-label="Ruta de navegación">
+    <ol style="list-style: none; padding: 0; margin: 0; display: flex; gap: 0.5rem;">
+      <li>
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">›</span>
+      </li>
+      <li>
+        <a href="/calculadoras/variables-clinicas/variables.html">Variables clínicas</a>
+        <span aria-hidden="true">›</span>
+      </li>
+      <li>
+        <span aria-current="page">Sistemas de puntuación</span>
+      </li>
+    </ol>
+  </nav>
+
+  <!-- =========================
+       HEADER
+  ========================== -->
+  <header class="app-header">
+    <span class="page-eyebrow">HERRAMIENTAS CLÍNICAS BASADAS EN EVIDENCIA / ESCALAS</span>
+    <h1>Calculadoras de gravedad, disfunción orgánica y riesgo en UCI</h1>
+    <p class="subtitle">Calculadoras clínicas de SOFA-1, SOFA-2, APACHE II, SAPS II, CLIF-SOFA / ACLF, PESI, estratificación TEP AHA/ACC 2026 y PLASMIC score para medicina crítica y urgencias.</p>
+  </header>
+
+  <section class="intro">
+    <h2 class="centered">Sistemas de puntuación en medicina crítica</h2>
+    <p>Esta sección reúne escalas validadas en la literatura científica para cuantificar disfunción orgánica, estimar riesgo pronóstico y orientar la estratificación clínica en el paciente adulto crítico. Cada herramienta incluye su función clínica, condiciones habituales de aplicación y referencia de respaldo.</p>
+  </section>
+
+  <nav class="calculator-nav" aria-label="Ir a una escala">
+    <a href="#sofa-clasico">SOFA-1</a>
+    <a href="#sofa-actualizado">SOFA-2</a>
+    <a href="#clif-sofa-aclf">CLIF-SOFA / ACLF</a>
+    <a href="#apache-ii">APACHE II</a>
+    <a href="#saps-ii">SAPS II</a>
+    <a href="#tep-risk">TEP y PESI</a>
+    <a href="#tep-risk-aha-acc-2026">TEP AHA/ACC 2026</a>
+    <a href="#plasmic">PLASMIC</a>
+  </nav>
+
+  <!-- ======================= SOFA-1 ======================= -->
+  <section id="sofa-clasico" class="panel">
+    <h2>SOFA-1</h2>
+    <p class="note">
+      Modelo clásico de evaluación seriada de disfunción orgánica en seis sistemas fisiológicos.
+    </p>
+    <p class="clinical-scope">
+      <strong>Función clínica y aplicación:</strong> Cuantifica la disfunción orgánica aguda o evolutiva en pacientes críticos (incluyendo sepsis e insuficiencia multiorgánica) mediante mediciones seriadas en UCI para monitorear respuesta terapéutica o progresión del fallo orgánico.
+    </p>
+
+    <div class="grid">
+      <label for="sofa1_resp">Respiratorio (PaO₂/FiO₂)
+        <select id="sofa1_resp" class="sofa1">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">≥400</option>
+          <option value="1">&lt;400</option>
+          <option value="2">&lt;300</option>
+          <option value="3">&lt;200 + ventilación</option>
+          <option value="4">&lt;100 + ventilación</option>
+        </select>
+      </label>
+
+      <label for="sofa1_coag">Coagulación (Plaquetas x10³)
+        <select id="sofa1_coag" class="sofa1">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">≥150</option>
+          <option value="1">&lt;150</option>
+          <option value="2">&lt;100</option>
+          <option value="3">&lt;50</option>
+          <option value="4">&lt;20</option>
+        </select>
+      </label>
+
+      <label for="sofa1_hep">Hepático (Bilirrubina mg/dL)
+        <select id="sofa1_hep" class="sofa1">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">&lt;1.2</option>
+          <option value="1">1.2–1.9</option>
+          <option value="2">2.0–5.9</option>
+          <option value="3">6.0–11.9</option>
+          <option value="4">≥12</option>
+        </select>
+      </label>
+
+      <label for="sofa1_cv">Cardiovascular
+        <select id="sofa1_cv" class="sofa1">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">PAM ≥70</option>
+          <option value="1">PAM &lt;70</option>
+          <option value="2">Dopamina ≤5 o dobutamina</option>
+          <option value="3">Dopamina 5–15 o NE ≤0.1</option>
+          <option value="4">Dopamina &gt;15 o NE &gt;0.1</option>
+        </select>
+      </label>
+
+      <label for="sofa1_neuro">Neurológico (GCS)
+        <select id="sofa1_neuro" class="sofa1">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">15</option>
+          <option value="1">13–14</option>
+          <option value="2">10–12</option>
+          <option value="3">6–9</option>
+          <option value="4">&lt;6</option>
+        </select>
+      </label>
+
+      <label for="sofa1_renal">Renal
+        <select id="sofa1_renal" class="sofa1">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">&lt;1.2</option>
+          <option value="1">1.2–1.9</option>
+          <option value="2">2.0–3.4</option>
+          <option value="3">3.5–4.9 o &lt;500 ml/d</option>
+          <option value="4">≥5.0 o &lt;200 ml/d</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="primary" onclick="calcSOFA1()">Calcular SOFA-1</button>
+      <button type="button" class="secondary" onclick="resetSOFA1()">Reiniciar</button>
+    </div>
+
+    <div id="sofa1_result" class="result" aria-live="polite"></div>
+    <div id="sofa1_mortality" class="note" aria-live="polite"></div>
+    <div id="sofa1_breakdown" class="note" style="display:none;" aria-live="polite"></div>
+
+    <p class="score-ref">
+      Referencia bibliográfica: Vincent JL, et al. The SOFA (Sepsis-related Organ Failure Assessment) score to describe organ dysfunction/failure. <em>Intensive Care Med</em>. 1996.
+      <a href="https://pubmed.ncbi.nlm.nih.gov/8844239/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 8844239)</a>.
+    </p>
+  </section>
+
+  <!-- ======================= SOFA-2 ======================= -->
+  <section id="sofa-actualizado" class="panel">
+    <h2>SOFA-2</h2>
+    <p class="note">Sequential Organ Failure Assessment actualizado</p>
+    <p class="clinical-scope">
+      <strong>Función clínica y aplicación:</strong> Evalúa la disfunción orgánica aguda en pacientes adultos de UCI adaptando los criterios y modalidades de soporte orgánico a la práctica clínica contemporánea. Se aplica en el ingreso y seguimiento evolutivo del paciente crítico.
+    </p>
+
+    <div class="grid">
+      <label for="sofa2_neuro">Neurológico (GCS)
+        <select id="sofa2_neuro" class="sofa">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">GCS 15</option>
+          <option value="1">GCS 13–14 / delirium tratado</option>
+          <option value="2">GCS 9–12</option>
+          <option value="3">GCS 6–8</option>
+          <option value="4">GCS 3–5</option>
+        </select>
+      </label>
+
+      <label for="sofa2_resp">Respiratorio
+        <select id="sofa2_resp" class="sofa">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">PaO₂/FiO₂ &gt;300</option>
+          <option value="1">≤300</option>
+          <option value="2">≤225</option>
+          <option value="3">≤150 + soporte ventilatorio</option>
+          <option value="4">≤75 + soporte ventilatorio / ECMO</option>
+        </select>
+      </label>
+
+      <label for="sofa2_cv">Cardiovascular
+        <select id="sofa2_cv" class="sofa">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">PAM ≥70, sin vasopresores</option>
+          <option value="1">PAM &lt;70</option>
+          <option value="2">Vasopresor bajo (≤0.2 µg/kg/min)</option>
+          <option value="3">Vasopresor medio (0.2–0.4)</option>
+          <option value="4">Vasopresor alto (&gt;0.4) / soporte mecánico</option>
+        </select>
+      </label>
+
+      <label for="sofa2_hep">Hepático (Bilirrubina)
+        <select id="sofa2_hep" class="sofa">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">≤1.2 mg/dL</option>
+          <option value="1">≤3.0</option>
+          <option value="2">≤6.0</option>
+          <option value="3">≤12.0</option>
+          <option value="4">&gt;12</option>
+        </select>
+      </label>
+
+      <label for="sofa2_renal">Renal
+        <select id="sofa2_renal" class="sofa">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">Creat ≤1.2</option>
+          <option value="1">≤2.0 o diuresis &lt;0.5 ml/kg/h (6–12h)</option>
+          <option value="2">≤3.5 o diuresis &lt;0.5 ml/kg/h ≥12h</option>
+          <option value="3">&gt;3.5 o diuresis &lt;0.3 ml/kg/h ≥24h</option>
+          <option value="4">RRT</option>
+        </select>
+      </label>
+
+      <label for="sofa2_hemo">Hemostasia (Plaquetas)
+        <select id="sofa2_hemo" class="sofa">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">&gt;150.000</option>
+          <option value="1">≤150.000</option>
+          <option value="2">≤100.000</option>
+          <option value="3">≤80.000</option>
+          <option value="4">≤50.000</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="primary" onclick="calcSOFA()">Calcular SOFA-2</button>
+      <button type="button" class="secondary" onclick="resetSOFA()">Reiniciar</button>
+    </div>
+
+    <div id="sofa_result" class="result" aria-live="polite"></div>
+    <div id="sofa_mortality" class="note" aria-live="polite"></div>
+    <div id="sofa_breakdown" class="note" style="display:none;" aria-live="polite"></div>
+
+    <p class="score-ref">
+      Referencia bibliográfica: Actualización SOFA-2 en <em>JAMA</em>.
+      <a href="https://jamanetwork.com/journals/jama/fullarticle/2840822" target="_blank" rel="noopener noreferrer">JAMA Full Article (2840822)</a>.
+    </p>
+  </section>
+
+  <!-- ======================= CLIF-SOFA ======================= -->
+  <section id="clif-sofa-aclf" class="panel">
+    <h2>CLIF-SOFA y clasificación ACLF</h2>
+    <p class="note">
+      Evalúa la disfunción multiorgánica y el grado de <em>Acute-on-Chronic Liver Failure</em> (ACLF).
+    </p>
+    <p class="clinical-scope">
+      <strong>Función clínica y aplicación:</strong> Diseñado específicamente para pacientes con hepatopatía crónica descompensada aguda (ACLF) en urgencias o UCI, identificando fallas orgánicas hepática, renal, cerebral, de coagulación, circulatoria y respiratoria para estratificar gravedad y pronóstico a corto plazo.
+    </p>
+
+    <div class="form-group">
+      <label for="clif_bili">Bilirrubina total (mg/dL)</label>
+      <input id="clif_bili" type="number" step="0.1" placeholder="Ej: 12">
+
+      <label for="clif_creat">Creatinina (mg/dL)</label>
+      <input id="clif_creat" type="number" step="0.1" placeholder="Ej: 2.1">
+
+      <label for="clif_rrt">¿Terapia de reemplazo renal?</label>
+      <select id="clif_rrt">
+        <option value="no">No</option>
+        <option value="si">Sí</option>
+      </select>
+
+      <label for="clif_he">Encefalopatía hepática</label>
+      <select id="clif_he">
+        <option value="0">Grado 0</option>
+        <option value="1">Grado I</option>
+        <option value="2">Grado II</option>
+        <option value="3">Grado III</option>
+        <option value="4">Grado IV</option>
+      </select>
+
+      <label for="clif_inr">INR</label>
+      <input id="clif_inr" type="number" step="0.1" placeholder="Ej: 2.5">
+
+      <label for="clif_map">Presión arterial media - PAM (mmHg)</label>
+      <input id="clif_map" type="number" step="1" placeholder="Ej: 68">
+
+      <label for="clif_vaso">Vasopresores</label>
+      <select id="clif_vaso">
+        <option value="no">No</option>
+        <option value="si">Sí</option>
+      </select>
+
+      <label for="clif_pafi">PaO₂/FiO₂</label>
+      <input id="clif_pafi" type="number" step="1" placeholder="Ej: 220">
+
+      <label for="clif_spofi">SpO₂/FiO₂ si no hay PaO₂/FiO₂</label>
+      <input id="clif_spofi" type="number" step="1" placeholder="Ej: 280">
+    </div>
+
+    <div class="actions">
+      <button type="button" class="primary" onclick="calcularClifSofaAclf()">
+        Calcular CLIF-SOFA / ACLF
+      </button>
+      <button type="button" class="secondary" onclick="resetClifSofaAclf()">
+        Reiniciar
+      </button>
+    </div>
+
+    <div id="resultadoClifSofa" class="result" aria-live="polite"></div>
+    <div id="interpretacionClifSofa" class="note" aria-live="polite"></div>
+  </section>
+
+  <!-- ===================== APACHE II ===================== -->
+  <section id="apache-ii" class="panel">
+    <h2>APACHE II</h2>
+    <p class="note">
+      Sistema pronóstico que integra variables fisiológicas agudas, edad y enfermedad crónica durante las primeras 24 horas en UCI.
+    </p>
+    <p class="clinical-scope">
+      <strong>Función clínica y aplicación:</strong> Se aplica al ingreso o dentro de las primeras 24 horas en UCI en pacientes adultos para estimar gravedad basal y mortalidad hospitalaria a nivel de cohorte o auditoría clínica. No se usa para seguimiento diario ni reemplaza la evaluación individual.
+    </p>
+
+    <div class="grid">
+      <label for="apache_temp">Temperatura (°C)
+        <select id="apache_temp" class="apache">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">36–38.4</option>
+          <option value="1">34–35.9 / 38.5–38.9</option>
+          <option value="2">32–33.9 / 39–40.9</option>
+          <option value="3">30–31.9</option>
+          <option value="4">&lt;30 / ≥41</option>
+        </select>
+      </label>
+
+      <label for="apache_map">PAM (mmHg)
+        <select id="apache_map" class="apache">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">70–109</option>
+          <option value="2">50–69 / 110–129</option>
+          <option value="3">130–159</option>
+          <option value="4">&lt;50 / ≥160</option>
+        </select>
+      </label>
+
+      <label for="apache_hr">Frecuencia cardíaca
+        <select id="apache_hr" class="apache">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">70–109</option>
+          <option value="2">55–69 / 110–139</option>
+          <option value="3">40–54 / 140–179</option>
+          <option value="4">&lt;40 / ≥180</option>
+        </select>
+      </label>
+
+      <label for="apache_rr">Frecuencia respiratoria
+        <select id="apache_rr" class="apache">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">12–24</option>
+          <option value="1">10–11 / 25–34</option>
+          <option value="2">6–9</option>
+          <option value="3">35–49</option>
+          <option value="4">&lt;6 / ≥50</option>
+        </select>
+      </label>
+
+      <label for="oxygenation">
+        Oxigenación (PaO₂ / Gradiente A–a)
+        <select id="oxygenation" class="apache">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">Normal — PaO₂ ≥ 70 mmHg (FiO₂ &lt; 0.5)</option>
+          <option value="1">Leve — PaO₂ 61–70 mmHg (FiO₂ &lt; 0.5)</option>
+          <option value="3">Moderada — PaO₂ 55–60 mmHg (FiO₂ &lt; 0.5)</option>
+          <option value="4">Severa — PaO₂ &lt; 55 mmHg (FiO₂ &lt; 0.5)</option>
+          <option value="0">Normal — Gradiente A–a &lt; 200 mmHg (FiO₂ ≥ 0.5)</option>
+          <option value="2">Moderada — Gradiente A–a 200–349 mmHg (FiO₂ ≥ 0.5)</option>
+          <option value="3">Severa — Gradiente A–a 350–499 mmHg (FiO₂ ≥ 0.5)</option>
+          <option value="4">Muy severa — Gradiente A–a ≥ 500 mmHg (FiO₂ ≥ 0.5)</option>
+        </select>
+      </label>
+
+      <label for="apache_ph">pH arterial
+        <select id="apache_ph" class="apache">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">7.33–7.49</option>
+          <option value="2">7.25–7.32 / 7.50–7.59</option>
+          <option value="3">7.15–7.24 / 7.60–7.69</option>
+          <option value="4">&lt;7.15 / ≥7.70</option>
+        </select>
+      </label>
+
+      <label for="apache_na">Sodio (mmol/L)
+        <select id="apache_na" class="apache">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">130–149</option>
+          <option value="1">150–154</option>
+          <option value="2">120–129 / 155–159</option>
+          <option value="3">160–179</option>
+          <option value="4">&lt;120 / ≥180</option>
+        </select>
+      </label>
+
+      <label for="apache_k">Potasio (mmol/L)
+        <select id="apache_k" class="apache">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">3.5–5.4</option>
+          <option value="1">3.0–3.4 / 5.5–5.9</option>
+          <option value="2">2.5–2.9 / 6.0–6.9</option>
+          <option value="4">&lt;2.5 / ≥7.0</option>
+        </select>
+      </label>
+
+      <label for="apache_creat">Creatinina (mg/dL)
+        <select id="apache_creat" class="apache">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">&lt;1.5</option>
+          <option value="2">1.5–1.9</option>
+          <option value="3">2.0–3.4</option>
+          <option value="4">≥3.5</option>
+        </select>
+      </label>
+
+      <label for="apache_hto">Hematocrito (%)
+        <select id="apache_hto" class="apache">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">30–45</option>
+          <option value="2">20–29.9 / 46–49.9</option>
+          <option value="3">50–59.9</option>
+          <option value="4">&lt;20 / ≥60</option>
+        </select>
+      </label>
+
+      <label for="apache_leu">Leucocitos (x10³)
+        <select id="apache_leu" class="apache">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">3–14.9</option>
+          <option value="1">15–19.9</option>
+          <option value="2">1–2.9 / ≥20</option>
+          <option value="4">&lt;1</option>
+        </select>
+      </label>
+
+      <label for="apache_gcs">Glasgow
+        <select id="apache_gcs" class="apache">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">15</option>
+          <option value="1">13–14</option>
+          <option value="2">10–12</option>
+          <option value="3">6–9</option>
+          <option value="4">&lt;6</option>
+        </select>
+      </label>
+    </div>
+
+    <hr style="margin:1.5rem 0;border-color:var(--border)">
+
+    <div class="grid">
+      <label for="apache_age">Edad
+        <select id="apache_age">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">&lt;44</option>
+          <option value="2">45–54</option>
+          <option value="3">55–64</option>
+          <option value="5">65–74</option>
+          <option value="6">≥75</option>
+        </select>
+      </label>
+
+      <label for="apache_chronic">Enfermedad crónica
+        <select id="apache_chronic">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">No</option>
+          <option value="2">Quirúrgico</option>
+          <option value="5">No quirúrgico</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button class="primary" type="button" onclick="calcAPACHE()">Calcular APACHE II</button>
+      <button class="secondary" type="button" onclick="resetAPACHE()">Reiniciar</button>
+    </div>
+
+    <div id="apache_result" class="result" aria-live="polite"></div>
+    <div id="apache_mortality" class="note" aria-live="polite"></div>
+  </section>
+
+  <!-- ====================== SAPS II ====================== -->
+  <section id="saps-ii" class="panel">
+    <h2>SAPS II</h2>
+    <p class="note">
+      Modelo pronóstico basado en 17 variables clínicas y de laboratorio para estimar mortalidad hospitalaria en adultos críticos.
+    </p>
+    <p class="clinical-scope">
+      <strong>Función clínica y aplicación:</strong> Se utiliza en pacientes críticos adultos (excluyendo habitualmente subpoblaciones específicas como coronarios agudos, quemados graves o cirugía cardíaca fuera de validación) para estimar probabilidad de mortalidad hospitalaria a partir de los peores valores de las primeras 24 horas en UCI.
+    </p>
+
+    <div class="grid">
+      <label for="saps_age">Edad
+        <select id="saps_age" class="saps">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">&lt;40</option>
+          <option value="7">40–59</option>
+          <option value="12">60–69</option>
+          <option value="15">70–74</option>
+          <option value="16">75–79</option>
+          <option value="18">≥80</option>
+        </select>
+      </label>
+
+      <label for="saps_hr">Frecuencia cardíaca
+        <select id="saps_hr" class="saps">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">70–119</option>
+          <option value="2">55–69 / 120–159</option>
+          <option value="4">&lt;55 / ≥160</option>
+        </select>
+      </label>
+
+      <label for="saps_sbp">Presión sistólica
+        <select id="saps_sbp" class="saps">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">100–199</option>
+          <option value="5">70–99</option>
+          <option value="13">&lt;70 / ≥200</option>
+        </select>
+      </label>
+
+      <label for="saps_temp">Temperatura
+        <select id="saps_temp" class="saps">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">≥39</option>
+          <option value="3">38–38.9</option>
+          <option value="6">&lt;38</option>
+        </select>
+      </label>
+
+      <label for="saps_gcs">Glasgow
+        <select id="saps_gcs" class="saps">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">15</option>
+          <option value="5">13–14</option>
+          <option value="10">10–12</option>
+          <option value="15">&lt;10</option>
+        </select>
+      </label>
+
+      <label for="saps_pafi">Oxigenación (PaO₂/FiO₂)
+        <select id="saps_pafi" class="saps">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">≥200</option>
+          <option value="9">&lt;200</option>
+        </select>
+      </label>
+
+      <label for="saps_urea">Urea (mg/dL)
+        <select id="saps_urea" class="saps">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">&lt;10</option>
+          <option value="6">10–29</option>
+          <option value="10">30–59</option>
+          <option value="15">≥60</option>
+        </select>
+      </label>
+
+      <label for="saps_na">Sodio
+        <select id="saps_na" class="saps">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">125–144</option>
+          <option value="5">&lt;125 / ≥145</option>
+        </select>
+      </label>
+
+      <label for="saps_k">Potasio
+        <select id="saps_k" class="saps">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">3–4.9</option>
+          <option value="3">&lt;3 / ≥5</option>
+        </select>
+      </label>
+
+      <label for="saps_hco3">Bicarbonato
+        <select id="saps_hco3" class="saps">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">≥20</option>
+          <option value="6">&lt;20</option>
+        </select>
+      </label>
+
+      <label for="saps_bili">Bilirrubina
+        <select id="saps_bili" class="saps">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">&lt;4</option>
+          <option value="4">4–5.9</option>
+          <option value="9">≥6</option>
+        </select>
+      </label>
+
+      <label for="saps_leu">Leucocitos
+        <select id="saps_leu" class="saps">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">3–20</option>
+          <option value="3">&lt;3 / ≥20</option>
+        </select>
+      </label>
+
+      <label for="saps_urine">Diuresis 24h
+        <select id="saps_urine" class="saps">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">≥1 L</option>
+          <option value="11">&lt;1 L</option>
+        </select>
+      </label>
+
+      <label for="saps_adm">Tipo de admisión
+        <select id="saps_adm" class="saps">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">Programada</option>
+          <option value="6">Urgente</option>
+        </select>
+      </label>
+
+      <label for="saps_surg">Cirugía
+        <select id="saps_surg" class="saps">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">No</option>
+          <option value="8">Sí</option>
+        </select>
+      </label>
+
+      <label for="saps_aids">SIDA
+        <select id="saps_aids" class="saps">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">No</option>
+          <option value="17">Sí</option>
+        </select>
+      </label>
+
+      <label for="saps_hem">Neoplasia hematológica
+        <select id="saps_hem" class="saps">
+          <option value="" selected>Seleccionar…</option>
+          <option value="0">No</option>
+          <option value="10">Sí</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="primary" onclick="calcSAPS()">Calcular SAPS II</button>
+      <button type="button" class="secondary" onclick="resetSAPS()">Reiniciar</button>
+    </div>
+
+    <div id="saps_result" class="result" aria-live="polite"></div>
+    <div id="saps_mortality" class="note" aria-live="polite"></div>
+  </section>
+
+  <hr />
+
+  <!-- =========================
+       ESTRATIFICACIÓN TEP Y PESI
+  ========================= -->
+  <section id="tep-risk" class="panel">
+    <div class="panel-head">
+      <h2><span aria-hidden="true">🫁</span> Estratificación de riesgo en TEP (PESI y riesgo global)</h2>
+      <p class="note">
+        Incluye cálculo del índice PESI y clasificación de riesgo en tromboembolismo pulmonar agudo.
+      </p>
+      <p class="clinical-scope">
+        <strong>Función clínica y aplicación:</strong> Se aplica en pacientes con tromboembolismo pulmonar (TEP) agudo confirmado en urgencias, hospitalización o UCI para estimar riesgo pronóstico a corto plazo y combinar variables hemodinámicas, disfunción del ventrículo derecho y biomarcadores cardíacos.
+      </p>
+    </div>
+
+    <hr />
+
+    <!-- PESI SCORE -->
+    <div class="card">
+      <h3><span aria-hidden="true">📊</span> Índice PESI (Pulmonary Embolism Severity Index)</h3>
+
+      <div class="grid-2">
+        <label class="field" for="pesi_age">
+          <span>Edad (años)</span>
+          <input type="number" id="pesi_age" min="0" placeholder="Ej: 65" />
+        </label>
+
+        <label class="field" for="pesi_male">
+          <span>Sexo masculino</span>
+          <select id="pesi_male">
+            <option value="0">No</option>
+            <option value="10">Sí (+10)</option>
+          </select>
+        </label>
+
+        <label class="field" for="pesi_cancer">
+          <span>Cáncer</span>
+          <select id="pesi_cancer">
+            <option value="0">No</option>
+            <option value="30">Sí (+30)</option>
+          </select>
+        </label>
+
+        <label class="field" for="pesi_chf">
+          <span>Insuficiencia cardíaca crónica</span>
+          <select id="pesi_chf">
+            <option value="0">No</option>
+            <option value="10">Sí (+10)</option>
+          </select>
+        </label>
+
+        <label class="field" for="pesi_copd">
+          <span>Enfermedad pulmonar crónica</span>
+          <select id="pesi_copd">
+            <option value="0">No</option>
+            <option value="10">Sí (+10)</option>
+          </select>
+        </label>
+
+        <label class="field" for="pesi_hr">
+          <span>Frecuencia cardíaca ≥110</span>
+          <select id="pesi_hr">
+            <option value="0">No</option>
+            <option value="20">Sí (+20)</option>
+          </select>
+        </label>
+
+        <label class="field" for="pesi_sbp">
+          <span>PA sistólica &lt;100 mmHg</span>
+          <select id="pesi_sbp">
+            <option value="0">No</option>
+            <option value="30">Sí (+30)</option>
+          </select>
+        </label>
+
+        <label class="field" for="pesi_rr">
+          <span>Frecuencia respiratoria ≥30</span>
+          <select id="pesi_rr">
+            <option value="0">No</option>
+            <option value="20">Sí (+20)</option>
+          </select>
+        </label>
+
+        <label class="field" for="pesi_temp">
+          <span>Temperatura &lt;36°C</span>
+          <select id="pesi_temp">
+            <option value="0">No</option>
+            <option value="20">Sí (+20)</option>
+          </select>
+        </label>
+
+        <label class="field" for="pesi_mental">
+          <span>Estado mental alterado</span>
+          <select id="pesi_mental">
+            <option value="0">No</option>
+            <option value="60">Sí (+60)</option>
+          </select>
+        </label>
+
+        <label class="field" for="pesi_sat">
+          <span>SatO₂ &lt;90%</span>
+          <select id="pesi_sat">
+            <option value="0">No</option>
+            <option value="20">Sí (+20)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions" style="margin-top:1rem;">
+        <button type="button" class="btn" id="pesi_calc">Calcular PESI</button>
+        <button type="button" class="btn-secondary" id="pesi_reset">Reiniciar</button>
+      </div>
+
+      <div id="resultadoPESI" class="resultado" aria-live="polite"></div>
+      <div id="interpretacionPESI" class="note" aria-live="polite"></div>
+    </div>
+
+    <!-- ESTRATIFICACIÓN GLOBAL TEP -->
+    <div class="card" style="margin-top:1.5rem;">
+      <h3><span aria-hidden="true">📌</span> Clasificación global de riesgo TEP</h3>
+
+      <div class="grid-2">
+        <label class="field" for="tep_hemo">
+          <span>Inestabilidad hemodinámica</span>
+          <select id="tep_hemo">
+            <option value="0">No</option>
+            <option value="1">Sí</option>
+          </select>
+        </label>
+
+        <label class="field" for="tep_vd">
+          <span>Disfunción VD</span>
+          <select id="tep_vd">
+            <option value="0">No</option>
+            <option value="1">Sí</option>
+          </select>
+        </label>
+
+        <label class="field" for="tep_trop">
+          <span>Troponinas elevadas</span>
+          <select id="tep_trop">
+            <option value="0">No</option>
+            <option value="1">Sí</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions" style="margin-top:1rem;">
+        <button type="button" class="btn" id="tep_calc">Clasificar riesgo</button>
+      </div>
+
+      <div id="resultadoTEP" class="resultado" aria-live="polite"></div>
+      <div id="interpretacionTEP" class="note" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- =========================
+       TEP AHA/ACC 2026
+  ========================= -->
+  <section id="tep-risk-aha-acc-2026" class="panel">
+    <div class="panel-head">
+      <h2><span aria-hidden="true">🫁</span> Estratificación de riesgo en TEP · AHA/ACC 2026</h2>
+      <p class="note">
+        Clasificación clínica del tromboembolismo pulmonar basada en presentación, severidad clínica, biomarcadores, función del ventrículo derecho y compromiso hemodinámico.
+      </p>
+      <p class="clinical-scope">
+        <strong>Función clínica y aplicación:</strong> Orienta la categorización inicial del TEP agudo (categorías A a E) en urgencias, áreas de reanimación y UCI, integrando estado hemodinámico, perfusión/lactato, compromiso respiratorio y valoración multidisciplinaria (PERT) para apoyar decisiones de nivel de cuidado y reperfusión.
+      </p>
+    </div>
+
+    <hr />
+
+    <div class="card">
+      <h3><span aria-hidden="true">📊</span> Clasificación clínica inicial</h3>
+
+      <div class="grid-2">
+        <label class="field" for="pe_presentation">
+          <span>Presentación clínica</span>
+          <select id="pe_presentation">
+            <option value="">Seleccione</option>
+            <option value="subclinical">Subclínico / incidental</option>
+            <option value="symptomatic">Sintomático</option>
+          </select>
+        </label>
+
+        <label class="field" for="pe_severity">
+          <span>Severidad clínica (PESI / sPESI)</span>
+          <select id="pe_severity">
+            <option value="">Seleccione</option>
+            <option value="low">Bajo riesgo (PESI ≤85 o sPESI = 0)</option>
+            <option value="high">Alto riesgo (PESI ≥85 o sPESI ≥1)</option>
+          </select>
+        </label>
+
+        <label class="field" for="pe_b_type">
+          <span>Tipo de TEP (si bajo riesgo)</span>
+          <select id="pe_b_type">
+            <option value="">Seleccione</option>
+            <option value="B1">Subsegmentario</option>
+            <option value="B2">Segmentario / no subsegmentario</option>
+          </select>
+        </label>
+
+        <label class="field" for="pe_biomarker">
+          <span>Biomarcadores cardíacos</span>
+          <select id="pe_biomarker">
+            <option value="">Seleccione</option>
+            <option value="0">Normales</option>
+            <option value="1">Elevados</option>
+          </select>
+        </label>
+
+        <label class="field" for="pe_rv">
+          <span>Disfunción del ventrículo derecho</span>
+          <select id="pe_rv">
+            <option value="">Seleccione</option>
+            <option value="0">Normal</option>
+            <option value="1">Alterado</option>
+          </select>
+        </label>
+
+        <label class="field" for="pe_resp">
+          <span>Modificador respiratorio</span>
+          <select id="pe_resp">
+            <option value="">Seleccione</option>
+            <option value="0">No</option>
+            <option value="1">Sí (SatO₂ &lt;90%, FR ≥30 o requiere O₂)</option>
+          </select>
+        </label>
+
+        <label class="field" for="pe_high_o2">
+          <span>Oxígeno &gt;6 L/min o VNI</span>
+          <select id="pe_high_o2">
+            <option value="">Seleccione</option>
+            <option value="0">No</option>
+            <option value="1">Sí</option>
+          </select>
+        </label>
+
+        <label class="field" for="pe_transient_hypotension">
+          <span>Hipotensión transitoria</span>
+          <select id="pe_transient_hypotension">
+            <option value="">Seleccione</option>
+            <option value="0">No</option>
+            <option value="1">Sí</option>
+          </select>
+        </label>
+
+        <label class="field" for="pe_normo_shock">
+          <span>Shock normotensivo (lactato &gt;2 mmol/L)</span>
+          <select id="pe_normo_shock">
+            <option value="">Seleccione</option>
+            <option value="0">No</option>
+            <option value="1">Sí</option>
+          </select>
+        </label>
+
+        <label class="field" for="pe_cardiogenic_shock">
+          <span>Shock cardiogénico persistente</span>
+          <select id="pe_cardiogenic_shock">
+            <option value="">Seleccione</option>
+            <option value="0">No</option>
+            <option value="1">Sí</option>
+          </select>
+        </label>
+
+        <label class="field" for="pe_refractory">
+          <span>Shock refractario o paro cardíaco</span>
+          <select id="pe_refractory">
+            <option value="">Seleccione</option>
+            <option value="0">No</option>
+            <option value="1">Sí</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions" style="margin-top:1rem;">
+        <button type="button" class="btn" id="pe2026_calc">Clasificar TEP</button>
+        <button type="button" class="btn-secondary" id="pe2026_reset">Reiniciar</button>
+      </div>
+
+      <div id="pe2026_result" class="resultado" aria-live="polite"></div>
+      <div id="pe2026_summary" class="note" aria-live="polite"></div>
+      <div id="pe2026_logic" class="note" style="display:none;" aria-live="polite"></div>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem;">
+      <h3><span aria-hidden="true">🩺</span> Manejo inicial sugerido</h3>
+      <div id="pe2026_management" class="note" aria-live="polite"></div>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem;">
+      <h3><span aria-hidden="true">📚</span> Clase de recomendación (COR)</h3>
+      <div class="note">
+        <p><strong>COR 1:</strong> recomendado / estándar de manejo.</p>
+        <p><strong>COR 2a:</strong> razonable considerar.</p>
+        <p><strong>COR 2b:</strong> puede considerarse en casos seleccionados.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem;">
+      <h3><span aria-hidden="true">⚠️</span> Interpretación clínica</h3>
+      <div class="note">
+        Esta herramienta resume la clasificación AHA/ACC 2026 para TEP agudo.
+        No reemplaza la valoración clínica integral ni las decisiones individualizadas.
+        Considerar riesgo de sangrado, disponibilidad de terapias de reperfusión y contexto clínico.
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       PLASMIC SCORE
+  ========================= -->
+  <section id="plasmic" class="plasmic-card">
+    <h2>PLASMIC Score</h2>
+    <p class="subtitle">A seven component prediction score</p>
+    <p class="clinical-scope">
+      <strong>Función clínica y aplicación:</strong> Se aplica en adultos con sospecha clínica de microangiopatía trombótica (MAT) para estimar la probabilidad pretest de deficiencia grave de ADAMTS13 (púrpura trombocitopénica trombótica, PTT) antes de contar con el resultado confirmatorio de laboratorio, apoyando la urgencia de recambio plasmático o terapias dirigidas.
+    </p>
+
+    <div class="plasmic-table">
+      <div class="header">
+        <span>Variable</span>
+        <span>Points</span>
+      </div>
+
+      <label for="plasmic_1">
+        <span>Platelet count &lt;30 × 10<sup>9</sup> per L</span>
+        <input type="checkbox" id="plasmic_1" value="1">
+      </label>
+
+      <label for="plasmic_2">
+        <span>
+          Evidence of hemolysis<br>
+          <small>
+            Reticulocyte count &gt;2.5%, or haptoglobin undetectable,
+            or indirect bilirubin &gt;2.0 mg/dL
+          </small>
+        </span>
+        <input type="checkbox" id="plasmic_2" value="1">
+      </label>
+
+      <label for="plasmic_3">
+        <span>No active cancer</span>
+        <input type="checkbox" id="plasmic_3" value="1">
+      </label>
+
+      <label for="plasmic_4">
+        <span>No history of solid-organ or stem-cell transplant</span>
+        <input type="checkbox" id="plasmic_4" value="1">
+      </label>
+
+      <label for="plasmic_5">
+        <span>MCV &lt;90 fL</span>
+        <input type="checkbox" id="plasmic_5" value="1">
+      </label>
+
+      <label for="plasmic_6">
+        <span>INR &lt;1.5</span>
+        <input type="checkbox" id="plasmic_6" value="1">
+      </label>
+
+      <label for="plasmic_7">
+        <span>Creatinine &lt;2 mg/dL</span>
+        <input type="checkbox" id="plasmic_7" value="1">
+      </label>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <strong>Total score: <span id="plasmicScore">0</span></strong>
+      <p id="plasmicRisk">Score 0–4 – low risk of severe ADAMTS13 deficiency</p>
+    </div>
+
+    <div class="interpretation">
+      <p><strong>Score 0–4</strong> – low risk of severe ADAMTS13 deficiency</p>
+      <p><strong>Score 5</strong> – intermediate risk of severe ADAMTS13 deficiency</p>
+      <p><strong>Score 6 or 7</strong> – high risk of severe ADAMTS13 deficiency</p>
+    </div>
+
+    <p class="reference">
+      Bendapudi PK, Hurwitz S, Fry A, et al. Derivation and external validation
+      of the PLASMIC score for rapid assessment of adults with thrombotic
+      microangiopathies: a cohort study. Lancet Haematol. 2017;4(4):e157–e164.
+    </p>
+  </section>
+
+  <!-- =========================
+       SEO Y EVIDENCIA CIENTÍFICA
+  ========================= -->
+  <section class="panel seo-panel">
+    <h2>Sistemas de puntuación en UCI: criterio clínico y evidencia</h2>
+    <p>
+      Las escalas pronósticas y de disfunción orgánica en cuidados intensivos estandarizan la
+      descripción de la gravedad clínica, facilitan la comunicación interprofesional y apoyan
+      la estratificación de riesgo. Su validez depende de aplicar cada herramienta en su población
+      y ventana temporal de validación.
+    </p>
+
+    <h3>SOFA-1 y SOFA-2</h3>
+    <p>
+      <strong>SOFA-1</strong> evalúa seis sistemas orgánicos con los criterios clásicos descritos en la
+      literatura (<a href="https://pubmed.ncbi.nlm.nih.gov/8844239/" target="_blank" rel="noopener noreferrer">PubMed 8844239</a>).
+      <strong>SOFA-2</strong> (<a href="https://jamanetwork.com/journals/jama/fullarticle/2840822" target="_blank" rel="noopener noreferrer">JAMA</a>)
+      actualiza los parámetros de disfunción y soporte orgánico. Ambos permiten seguir cambios
+      evolutivos a lo largo de la internación.
+    </p>
+
+    <h3>APACHE II y SAPS II</h3>
+    <p>
+      <strong>APACHE II</strong> y <strong>SAPS II</strong> estiman gravedad y mortalidad hospitalaria
+      a partir de variables fisiológicas y clínicas recogidas en las primeras 24 horas en UCI.
+      Se utilizan principalmente para estratificación inicial y análisis de cohortes, no para
+      guiar ajustes terapéuticos minuto a minuto.
+    </p>
+
+    <h3>Escalas específicas por condición: CLIF-SOFA/ACLF, PESI, TEP AHA/ACC 2026 y PLASMIC</h3>
+    <p>
+      Cada condición clínica requiere herramientas adaptadas: <strong>CLIF-SOFA / ACLF</strong>
+      valora fallo multiorgánico en hepatopatía crónica agudizada; <strong>PESI</strong> y la
+      clasificación <strong>AHA/ACC 2026</strong> estratifican el riesgo en TEP agudo; y
+      <strong>PLASMIC</strong> estima el riesgo de deficiencia grave de ADAMTS13 en adultos con
+      sospecha de microangiopatía trombótica.
+    </p>
+
+    <h2>Preguntas frecuentes</h2>
+    <dl class="faq-list">
+      <dt><h3>¿Cuál es la diferencia clínica entre SOFA-1 y SOFA-2?</h3></dt>
+      <dd>
+        <p>SOFA-1 corresponde al modelo original de evaluación seriada de disfunción orgánica en UCI, mientras que SOFA-2 incorpora criterios y umbrales actualizados para el soporte orgánico moderno.</p>
+      </dd>
+
+      <dt><h3>¿Qué sistema predice mejor la mortalidad o disfunción en UCI?</h3></dt>
+      <dd>
+        <p>SOFA-1 y SOFA-2 se emplean para cuantificar disfunción orgánica y seguimiento evolutivo; APACHE II y SAPS II se utilizan para estimación pronóstica inicial; CLIF-SOFA/ACLF aplica a enfermedad hepática crónica agudizada; y PESI/AHA-ACC/PLASMIC orientan estratificación en condiciones específicas como TEP o sospecha de PTT.</p>
+      </dd>
+
+      <dt><h3>¿Estos puntajes reemplazan el juicio clínico?</h3></dt>
+      <dd>
+        <p>No. Son herramientas educativas y de apoyo clínico que deben interpretarse siempre junto con la valoración presencial, la evolución del paciente y las guías o protocolos institucionales.</p>
+      </dd>
+    </dl>
+  </section>
+
+  <aside class="panel seo-panel" aria-label="Información del responsable editorial">
+    <h2>Sobre estas calculadoras</h2>
+    <p>
+      Estas herramientas fueron desarrolladas para facilitar la aplicación práctica de escalas
+      basadas en evidencia en medicina intensiva. Los cálculos reproducen criterios publicados
+      en la literatura científica y deben interpretarse junto con la valoración clínica integral.
+    </p>
+    <p>
+      Contenido elaborado y revisado por un médico con formación en Medicina Crítica y
+      Cuidados Intensivos.
+    </p>
+    <p>
+      <time datetime="2026-07">Última actualización: julio de 2026</time>.
+    </p>
+  </aside>
+
+</main>
+
+<hr class="divider">
+
+<footer class="site-footer">
+  <nav class="footer-nav" aria-label="Enlaces del pie de página">
+    <a href="/privacidad-cookies/privacidad.html">Política de privacidad</a>
+  </nav>
+
+  <p>
+    © 2026 Critical Care Tools · Uso educativo y de apoyo clínico.
+    No reemplaza el juicio médico ni las guías institucionales.
+  </p>
+</footer>
+
+<script src="puntuacion.js" defer></script>
+<script src="/assets/js/analytics-clinical.js" defer></script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js');
     });
   }
+</script>
 
-  const pesiResetBtn = document.getElementById("pesi_reset");
-  if (pesiResetBtn) {
-    pesiResetBtn.addEventListener("click", () => {
-      pesiTotal = 0;
-      pesiClase = "";
-      document.querySelectorAll("#tep-risk select, #tep-risk input").forEach((el) => {
-        el.value = el.tagName === "INPUT" ? "" : "0";
-      });
-      ["resultadoPESI", "interpretacionPESI", "resultadoTEP", "interpretacionTEP"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = "";
-      });
-    });
-  }
-
-  const tepCalcBtn = document.getElementById("tep_calc");
-  if (tepCalcBtn) {
-    tepCalcBtn.addEventListener("click", () => {
-      const hemo = document.getElementById("tep_hemo")?.value;
-      const vd = document.getElementById("tep_vd")?.value;
-      const trop = document.getElementById("tep_trop")?.value;
-
-      let riesgo = "";
-      let interpretacion = "";
-
-      if (hemo === "1") {
-        riesgo = "Riesgo ALTO";
-        interpretacion = "Indicación de reperfusión urgente.";
-      } else if (
-        (pesiClase === "III" || pesiClase === "IV" || pesiClase === "V") &&
-        vd === "1" &&
-        trop === "1"
-      ) {
-        riesgo = "Riesgo INTERMEDIO ALTO";
-        interpretacion = "Vigilancia estrecha. Riesgo de deterioro.";
-      } else if (
-        (pesiClase === "III" || pesiClase === "IV" || pesiClase === "V") &&
-        (vd === "1" || trop === "1")
-      ) {
-        riesgo = "Riesgo INTERMEDIO BAJO";
-        interpretacion = "Un solo marcador positivo.";
-      } else {
-        riesgo = "Riesgo BAJO";
-        interpretacion = "Mortalidad precoz baja.";
-      }
-
-      const resTep = document.getElementById("resultadoTEP");
-      const interpTep = document.getElementById("interpretacionTEP");
-      if (resTep) resTep.textContent = riesgo;
-      if (interpTep) interpTep.textContent = interpretacion;
-    });
-  }
-
-  const calcBtn = document.getElementById("pe2026_calc");
-  const resetBtn = document.getElementById("pe2026_reset");
-  if (calcBtn) calcBtn.addEventListener("click", classifyPE2026);
-  if (resetBtn) resetBtn.addEventListener("click", resetPE2026);
-});
-
-/* =========================================================
-   TEP AHA/ACC 2026
-========================================================= */
-function getPe2026Value(id) {
-  const el = document.getElementById(id);
-  return el ? el.value : "";
-}
-
-function yesNoToBool(value) {
-  return value === "1";
-}
-
-const pe2026Categories = {
-  A: {
-    title: "Categoría A",
-    subtitle: "Subclínico",
-    summary: "TEP incidental o subclínico, sin síntomas.",
-    management: [
-      { cor: "COR 1", text: "Iniciar anticoagulación con DOAC si no hay contraindicaciones." },
-      { cor: "COR 1", text: "Usar HESTIA, PESI y/o sPESI para evaluar riesgo a corto plazo." },
-      { cor: "COR 2a", text: "Usar herramienta de decisión para identificar elegibilidad para manejo ambulatorio." }
-    ]
-  },
-  B1: {
-    title: "Categoría B1",
-    subtitle: "Sintomático de bajo riesgo · Subsegmentario",
-    summary: "TEP sintomático de bajo riesgo con compromiso subsegmentario.",
-    management: [
-      { cor: "COR 1", text: "Iniciar anticoagulación con DOAC si no hay contraindicaciones." },
-      { cor: "COR 1", text: "Usar HESTIA, PESI y/o sPESI para evaluar riesgo a corto plazo." },
-      { cor: "COR 2a", text: "Usar herramienta de decisión para identificar elegibilidad para manejo ambulatorio." }
-    ]
-  },
-  B2: {
-    title: "Categoría B2",
-    subtitle: "Sintomático de bajo riesgo · Segmentario / no subsegmentario",
-    summary: "TEP sintomático de bajo riesgo con localización segmentaria o no subsegmentaria.",
-    management: [
-      { cor: "COR 1", text: "Iniciar anticoagulación con DOAC si no hay contraindicaciones." },
-      { cor: "COR 1", text: "Usar HESTIA, PESI y/o sPESI para evaluar riesgo a corto plazo." },
-      { cor: "COR 2a", text: "Usar herramienta de decisión para identificar elegibilidad para manejo ambulatorio." }
-    ]
-  },
-  C1: {
-    title: "Categoría C1",
-    subtitle: "Sintomático · Alto riesgo por score · VD normal + biomarcadores normales",
-    summary: "TEP sintomático con PESI/sPESI de alto riesgo, sin disfunción del VD ni biomarcadores elevados.",
-    management: [
-      { cor: "COR 1", text: "Iniciar LMWH." },
-      { cor: "COR 1", text: "Medir al menos un biomarcador cardíaco." },
-      { cor: "COR 1", text: "Medir lactato." },
-      { cor: "COR 1", text: "Evaluar tamaño y función del ventrículo derecho mediante TC y/o ecocardiograma." },
-      { cor: "COR 2a", text: "Usar un score validado para identificar pacientes de mayor riesgo." },
-      { cor: "COR 1", text: "Realizar valoración multidisciplinaria tipo PERT para guiar el manejo clínico." }
-    ]
-  },
-  C2: {
-    title: "Categoría C2",
-    subtitle: "Sintomático · Alto riesgo por score · VD alterado o biomarcadores elevados",
-    summary: "TEP sintomático con PESI/sPESI de alto riesgo, con disfunción del VD o elevación de biomarcadores.",
-    management: [
-      { cor: "COR 1", text: "Iniciar LMWH." },
-      { cor: "COR 1", text: "Medir al menos un biomarcador cardíaco." },
-      { cor: "COR 1", text: "Medir lactato." },
-      { cor: "COR 1", text: "Evaluar tamaño y función del ventrículo derecho mediante TC y/o ecocardiograma." },
-      { cor: "COR 2a", text: "Usar un score validado para identificar pacientes de mayor riesgo." },
-      { cor: "COR 1", text: "Realizar valoración multidisciplinaria tipo PERT para guiar el manejo clínico." }
-    ]
-  },
-  C3: {
-    title: "Categoría C3",
-    subtitle: "Sintomático · Alto riesgo por score · VD alterado + biomarcadores + modificador respiratorio",
-    summary: "TEP sintomático con PESI/sPESI de alto riesgo, con disfunción del VD, biomarcadores elevados y compromiso respiratorio.",
-    management: [
-      { cor: "COR 1", text: "Iniciar LMWH." },
-      { cor: "COR 1", text: "Medir al menos un biomarcador cardíaco." },
-      { cor: "COR 1", text: "Medir lactato." },
-      { cor: "COR 1", text: "Evaluar tamaño y función del ventrículo derecho mediante TC y/o ecocardiograma." },
-      { cor: "COR 2a", text: "Usar un score validado para identificar pacientes de mayor riesgo." },
-      { cor: "COR 1", text: "Realizar valoración multidisciplinaria tipo PERT para guiar el manejo clínico." }
-    ]
-  },
-  D1: {
-    title: "Categoría D1",
-    subtitle: "Falla cardiopulmonar incipiente · Hipotensión transitoria",
-    summary: "TEP con falla cardiopulmonar incipiente e hipotensión transitoria.",
-    management: [
-      { cor: "COR 1", text: "Iniciar LMWH." },
-      { cor: "COR 1", text: "Medir lactato." },
-      { cor: "COR 1", text: "Evaluar tamaño y función del ventrículo derecho mediante TC y/o ecocardiograma." },
-      { cor: "COR 1", text: "Realizar valoración multidisciplinaria tipo PERT para guiar el manejo clínico." },
-      { cor: "COR 1", text: "Administrar soporte ventilatorio no invasivo o suplementación alta de oxígeno si está indicado clínicamente." },
-      { cor: "COR 2b", text: "Considerar trombólisis sistémica si el riesgo de sangrado es aceptable, o trombólisis dirigida por catéter / trombectomía mecánica en casos apropiados." }
-    ]
-  },
-  D2: {
-    title: "Categoría D2",
-    subtitle: "Falla cardiopulmonar incipiente · Shock normotensivo",
-    summary: "TEP con signos de hipoperfusión y shock normotensivo, usualmente con lactato >2 mmol/L.",
-    management: [
-      { cor: "COR 1", text: "Iniciar LMWH." },
-      { cor: "COR 1", text: "Medir lactato." },
-      { cor: "COR 1", text: "Evaluar tamaño y función del ventrículo derecho mediante TC y/o ecocardiograma." },
-      { cor: "COR 2a", text: "Evaluar y reconocer shock normotensivo." },
-      { cor: "COR 1", text: "Realizar valoración multidisciplinaria tipo PERT para guiar el manejo clínico." },
-      { cor: "COR 1", text: "Iniciar vasopresores y/o inotrópicos si están indicados." },
-      { cor: "COR 1", text: "Administrar soporte ventilatorio no invasivo o suplementación alta de oxígeno si está indicado clínicamente." },
-      { cor: "COR 2b", text: "Considerar trombólisis sistémica si el riesgo de sangrado es aceptable, o trombólisis dirigida por catéter / trombectomía mecánica en casos apropiados." }
-    ]
-  },
-  E1: {
-    title: "Categoría E1",
-    subtitle: "Falla cardiopulmonar · Hipotensión persistente / shock cardiogénico",
-    summary: "TEP con falla cardiopulmonar establecida, hipotensión persistente o shock cardiogénico.",
-    management: [
-      { cor: "COR 1", text: "Iniciar LMWH." },
-      { cor: "COR 1", text: "Medir lactato." },
-      { cor: "COR 1", text: "Evaluar tamaño y función del ventrículo derecho mediante TC y/o ecocardiograma cuando sea factible." },
-      { cor: "COR 1", text: "Realizar valoración multidisciplinaria tipo PERT para guiar el manejo clínico." },
-      { cor: "COR 1", text: "Iniciar vasopresores y/o inotrópicos si están indicados." },
-      { cor: "COR 2a", text: "Considerar trombólisis sistémica si el riesgo de sangrado es aceptable, trombólisis dirigida por catéter, trombectomía mecánica o embolectomía quirúrgica." }
-    ]
-  },
-  E2: {
-    title: "Categoría E2",
-    subtitle: "Falla cardiopulmonar · Shock cardiogénico refractario o paro cardíaco",
-    summary: "TEP de muy alto riesgo con shock refractario o paro cardíaco; puede coexistir falla respiratoria hipoxémica o ventilatoria.",
-    management: [
-      { cor: "COR 1", text: "Iniciar LMWH o UFH según contexto clínico y necesidad potencial de procedimientos." },
-      { cor: "COR 1", text: "Medir lactato." },
-      { cor: "COR 1", text: "Realizar valoración multidisciplinaria tipo PERT para guiar el manejo clínico." },
-      { cor: "COR 1", text: "Iniciar vasopresores y/o inotrópicos si están indicados." },
-      { cor: "COR 2a", text: "Considerar VA-ECMO como soporte en escenarios apropiados." },
-      { cor: "COR 2a", text: "Considerar trombólisis sistémica si el riesgo de sangrado es aceptable." }
-    ]
-  }
-};
-
-function renderPE2026(category, logicSteps) {
-  const result = document.getElementById("pe2026_result");
-  const summary = document.getElementById("pe2026_summary");
-  const logic = document.getElementById("pe2026_logic");
-  const management = document.getElementById("pe2026_management");
-
-  const cat = pe2026Categories[category];
-
-  if (!cat) {
-    if (result) result.innerHTML = "<b>No fue posible clasificar.</b>";
-    if (summary) summary.textContent = "Revise los datos ingresados.";
-    if (logic) {
-      logic.innerHTML = "";
-      logic.style.display = "none";
-    }
-    if (management) management.innerHTML = "";
-    return;
-  }
-
-  if (result) result.innerHTML = `<b>${cat.title}</b> · ${cat.subtitle}`;
-  if (summary) summary.textContent = cat.summary;
-
-  if (logic) {
-    logic.innerHTML = `
-      <b>Lógica aplicada:</b>
-      <ul>
-        ${logicSteps.map((step) => `<li>${step}</li>`).join("")}
-      </ul>
-    `;
-    logic.style.display = "block";
-  }
-
-  if (management) {
-    management.innerHTML = `
-      <ul>
-        ${cat.management.map((item) => `
-          <li>
-            <span class="cor-badge ${item.cor.toLowerCase().replace(" ", "-")}">${item.cor}</span>
-            ${item.text}
-          </li>
-        `).join("")}
-      </ul>
-    `;
-  }
-}
-
-function classifyPE2026() {
-  const presentation = getPe2026Value("pe_presentation");
-  const severity = getPe2026Value("pe_severity");
-  const bType = getPe2026Value("pe_b_type");
-
-  const biomarker = yesNoToBool(getPe2026Value("pe_biomarker"));
-  const rv = yesNoToBool(getPe2026Value("pe_rv"));
-  const resp = yesNoToBool(getPe2026Value("pe_resp"));
-  const highO2 = yesNoToBool(getPe2026Value("pe_high_o2"));
-
-  const transientHypo = yesNoToBool(getPe2026Value("pe_transient_hypotension"));
-  const normoShock = yesNoToBool(getPe2026Value("pe_normo_shock"));
-
-  const cardioShock = yesNoToBool(getPe2026Value("pe_cardiogenic_shock"));
-  const refractory = yesNoToBool(getPe2026Value("pe_refractory"));
-
-  const result = document.getElementById("pe2026_result");
-  const summary = document.getElementById("pe2026_summary");
-  const logic = document.getElementById("pe2026_logic");
-  const management = document.getElementById("pe2026_management");
-
-  if (!presentation) {
-    if (result) result.innerHTML = "<b>Debe seleccionar la presentación clínica.</b>";
-    if (summary) summary.textContent = "";
-    if (logic) {
-      logic.innerHTML = "";
-      logic.style.display = "none";
-    }
-    if (management) management.innerHTML = "";
-    return;
-  }
-
-  let category = "";
-  const logicSteps = [];
-
-  if (refractory) {
-    category = "E2";
-    logicSteps.push("Shock cardiogénico refractario o paro cardíaco → E2.");
-    if (resp || highO2) {
-      logicSteps.push("Puede coexistir insuficiencia respiratoria hipoxémica o falla ventilatoria.");
-    }
-  } else if (cardioShock) {
-    category = "E1";
-    logicSteps.push("Hipotensión persistente o shock cardiogénico → E1.");
-    if (resp || highO2) {
-      logicSteps.push("Puede coexistir insuficiencia respiratoria hipoxémica o falla ventilatoria.");
-    }
-  } else if (normoShock) {
-    category = "D2";
-    logicSteps.push("Shock normotensivo con signos de hipoperfusión, típicamente lactato >2 mmol/L → D2.");
-    if (highO2) {
-      logicSteps.push("Requerimiento de oxígeno >6 L/min o soporte ventilatorio no invasivo presente.");
-    }
-  } else if (transientHypo) {
-    category = "D1";
-    logicSteps.push("Hipotensión transitoria → D1.");
-    if (highO2) {
-      logicSteps.push("Requerimiento de oxígeno >6 L/min o soporte ventilatorio no invasivo presente.");
-    }
-  } else if (presentation === "subclinical") {
-    category = "A";
-    logicSteps.push("TEP subclínico / incidental → Categoría A.");
-  } else if (presentation === "symptomatic" && severity === "low") {
-    if (bType === "B1") {
-      category = "B1";
-      logicSteps.push("TEP sintomático de bajo riesgo por PESI/sPESI.");
-      logicSteps.push("Localización subsegmentaria → B1.");
-    } else {
-      category = "B2";
-      logicSteps.push("TEP sintomático de bajo riesgo por PESI/sPESI.");
-      logicSteps.push("Localización segmentaria o no subsegmentaria → B2.");
-    }
-  } else if (presentation === "symptomatic" && severity === "high") {
-    if (!rv && !biomarker) {
-      category = "C1";
-      logicSteps.push("TEP sintomático con alto riesgo por PESI/sPESI.");
-      logicSteps.push("Ventrículo derecho normal y biomarcadores normales → C1.");
-    } else if (rv && biomarker && resp) {
-      category = "C3";
-      logicSteps.push("TEP sintomático con alto riesgo por PESI/sPESI.");
-      logicSteps.push("Disfunción del VD + biomarcadores elevados + modificador respiratorio → C3.");
-    } else if (rv || biomarker) {
-      category = "C2";
-      logicSteps.push("TEP sintomático con alto riesgo por PESI/sPESI.");
-      logicSteps.push("Disfunción del VD o elevación de biomarcadores → C2.");
-      if (resp) {
-        logicSteps.push("Hay modificador respiratorio, pero sin cumplir simultáneamente criterios completos de C3.");
-      }
-    }
-  }
-
-  if (!category) {
-    if (result) result.innerHTML = "<b>No fue posible clasificar el TEP.</b>";
-    if (summary) summary.textContent = "Revise la combinación de variables ingresadas.";
-    if (logic) {
-      logic.innerHTML = "";
-      logic.style.display = "none";
-    }
-    if (management) management.innerHTML = "";
-    return;
-  }
-
-  renderPE2026(category, logicSteps);
-}
-
-function resetPE2026() {
-  const ids = [
-    "pe_presentation",
-    "pe_severity",
-    "pe_b_type",
-    "pe_biomarker",
-    "pe_rv",
-    "pe_resp",
-    "pe_high_o2",
-    "pe_transient_hypotension",
-    "pe_normo_shock",
-    "pe_cardiogenic_shock",
-    "pe_refractory"
-  ];
-
-  ids.forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.selectedIndex = 0;
-  });
-
-  const result = document.getElementById("pe2026_result");
-  const summary = document.getElementById("pe2026_summary");
-  const management = document.getElementById("pe2026_management");
-  const logic = document.getElementById("pe2026_logic");
-
-  if (result) result.textContent = "";
-  if (summary) summary.textContent = "";
-  if (management) management.innerHTML = "";
-  if (logic) {
-    logic.innerHTML = "";
-    logic.style.display = "none";
-  }
-}
-
-/* =========================================================
-   CLIF-SOFA / CLIF-C ACLF
-========================================================= */
-function getClifNum(id) {
-  const el = document.getElementById(id);
-  if (!el || el.value === "") return null;
-  const num = Number(el.value);
-  return Number.isFinite(num) ? num : null;
-}
-
-function setClifHTML(id, html) {
-  const el = document.getElementById(id);
-  if (el) el.innerHTML = html;
-}
-
-function calcularClifSofaAclf() {
-  const bili = getClifNum("clif_bili");
-  const creat = getClifNum("clif_creat");
-  const inr = getClifNum("clif_inr");
-  const map = getClifNum("clif_map");
-  const pafi = getClifNum("clif_pafi");
-  const spofi = getClifNum("clif_spofi");
-
-  const he = Number(document.getElementById("clif_he")?.value);
-  const rrt = document.getElementById("clif_rrt")?.value;
-  const vaso = document.getElementById("clif_vaso")?.value;
-
-  if (
-    bili === null ||
-    creat === null ||
-    inr === null ||
-    map === null ||
-    !Number.isFinite(he)
-  ) {
-    setClifHTML(
-      "resultadoClifSofa",
-      "Complete bilirrubina, creatinina, encefalopatía, INR y PAM."
-    );
-    setClifHTML("interpretacionClifSofa", "");
-    return;
-  }
-
-  let score = 0;
-  const fallas = [];
-  const disfunciones = [];
-
-  /* HÍGADO */
-  let liverScore = 0;
-  if (bili < 1.2) liverScore = 0;
-  else if (bili < 2) liverScore = 1;
-  else if (bili < 6) liverScore = 2;
-  else if (bili < 12) liverScore = 3;
-  else liverScore = 4;
-
-  score += liverScore;
-  if (bili >= 12) fallas.push("Hepática");
-  else if (bili >= 6) disfunciones.push("Disfunción hepática");
-
-  /* RIÑÓN */
-  let kidneyScore = 0;
-  if (rrt === "si" || creat >= 3.5) kidneyScore = 4;
-  else if (creat >= 2) kidneyScore = 3;
-  else if (creat >= 1.5) kidneyScore = 2;
-  else if (creat >= 1.2) kidneyScore = 1;
-  else kidneyScore = 0;
-
-  score += kidneyScore;
-  if (rrt === "si" || creat >= 2) fallas.push("Renal");
-  else if (creat >= 1.5) disfunciones.push("Disfunción renal");
-
-  /* CEREBRO */
-  const brainScore = he;
-  score += brainScore;
-  if (he >= 3) fallas.push("Cerebral");
-  else if (he >= 1) disfunciones.push("Encefalopatía grado I-II");
-
-  /* COAGULACIÓN */
-  let coagScore = 0;
-  if (inr < 1.1) coagScore = 0;
-  else if (inr < 1.25) coagScore = 1;
-  else if (inr < 1.5) coagScore = 2;
-  else if (inr < 2.5) coagScore = 3;
-  else coagScore = 4;
-
-  score += coagScore;
-  if (inr >= 2.5) fallas.push("Coagulación");
-  else if (inr >= 1.5) disfunciones.push("Disfunción de coagulación");
-
-  /* CIRCULACIÓN */
-  let circScore = 0;
-  if (vaso === "si") circScore = 4;
-  else if (map < 70) circScore = 1;
-  else circScore = 0;
-
-  score += circScore;
-  if (vaso === "si") fallas.push("Circulatoria");
-  else if (map < 70) disfunciones.push("Disfunción circulatoria");
-
-  /* RESPIRACIÓN */
-  let respScore = 0;
-  let respValue = null;
-  let respType = "";
-
-  if (pafi !== null) {
-    respValue = pafi;
-    respType = "PaO₂/FiO₂";
-
-    if (pafi > 300) respScore = 0;
-    else if (pafi > 200) respScore = 1;
-    else if (pafi > 100) respScore = 2;
-    else if (pafi > 50) respScore = 3;
-    else respScore = 4;
-
-    if (pafi <= 200) fallas.push("Respiratoria");
-    else if (pafi <= 300) disfunciones.push("Disfunción respiratoria");
-  } else if (spofi !== null) {
-    respValue = spofi;
-    respType = "SpO₂/FiO₂";
-
-    if (spofi > 357) respScore = 0;
-    else if (spofi > 214) respScore = 1;
-    else if (spofi > 89) respScore = 2;
-    else if (spofi > 50) respScore = 3;
-    else respScore = 4;
-
-    if (spofi <= 214) fallas.push("Respiratoria");
-    else if (spofi <= 357) disfunciones.push("Disfunción respiratoria");
-  }
-
-  score += respScore;
-
-  /* CLASIFICACIÓN ACLF */
-  const numFallas = fallas.length;
-  let aclfGrade = "";
-  let aclfText = "";
-
-  if (numFallas === 0) {
-    aclfGrade = "Sin ACLF";
-    aclfText = "No se identifican fallas orgánicas mayores.";
-  } else if (numFallas === 1) {
-    if (
-      fallas.includes("Renal") ||
-      fallas.includes("Cerebral") ||
-      disfunciones.length > 0
-    ) {
-      aclfGrade = "ACLF grado 1 - Mortalidad 22%";
-      aclfText = "Una falla orgánica con criterios compatibles con ACLF grado 1.";
-    } else {
-      aclfGrade = "Sin ACLF / evaluar contexto";
-      aclfText = "Existe una falla aislada, pero debe interpretarse según contexto clínico.";
-    }
-  } else if (numFallas === 2) {
-    aclfGrade = "ACLF grado 2 - Mortalidad 32%";
-    aclfText = "Dos fallas orgánicas.";
-  } else {
-    aclfGrade = "ACLF grado 3 - Mortalidad 73%";
-    aclfText = "Tres o más fallas orgánicas.";
-  }
-
-  const fallasTexto = fallas.length
-    ? fallas.join(", ")
-    : "No se identifican fallas orgánicas mayores";
-
-  const disfuncionesTexto = disfunciones.length
-    ? disfunciones.join(", ")
-    : "Sin disfunciones adicionales registradas";
-
-  setClifHTML(
-    "resultadoClifSofa",
-    `
-      <b>CLIF-SOFA total:</b> ${score} puntos<br>
-      <b>Clasificación:</b> ${aclfGrade}
-    `
-  );
-
-  setClifHTML(
-    "interpretacionClifSofa",
-    `
-      <b>Interpretación:</b> ${aclfText}<br>
-      <b>Fallas orgánicas:</b> ${fallasTexto}<br>
-      <b>Disfunciones:</b> ${disfuncionesTexto}<br>
-      <b>Desglose:</b>
-      Hígado ${liverScore},
-      Riñón ${kidneyScore},
-      Cerebro ${brainScore},
-      Coagulación ${coagScore},
-      Circulación ${circScore},
-      Respiración ${respScore}${respType ? ` (${respType}: ${respValue})` : ""}.
-    `
-  );
-}
-
-function resetClifSofaAclf() {
-  const inputs = [
-    "clif_bili",
-    "clif_creat",
-    "clif_inr",
-    "clif_map",
-    "clif_pafi",
-    "clif_spofi"
-  ];
-
-  inputs.forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.value = "";
-  });
-
-  const selects = ["clif_rrt", "clif_he", "clif_vaso"];
-  selects.forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.selectedIndex = 0;
-  });
-
-  setClifHTML("resultadoClifSofa", "");
-  setClifHTML("interpretacionClifSofa", "");
-}
-
-/* =========================================================
-   PLASMIC SCORE
-========================================================= */
-const plasmicInputs = document.querySelectorAll(".plasmic-table input");
-const plasmicScore = document.getElementById("plasmicScore");
-const plasmicRisk = document.getElementById("plasmicRisk");
-
-plasmicInputs.forEach((input) => {
-  input.addEventListener("change", calculatePlasmicScore);
-});
-
-function calculatePlasmicScore() {
-  let score = 0;
-
-  plasmicInputs.forEach((input) => {
-    if (input.checked) {
-      score += Number(input.value);
-    }
-  });
-
-  if (plasmicScore) plasmicScore.textContent = score;
-
-  if (plasmicRisk) {
-    if (score <= 4) {
-      plasmicRisk.textContent = "Score 0–4 – low risk of severe ADAMTS13 deficiency";
-    } else if (score === 5) {
-      plasmicRisk.textContent = "Score 5 – intermediate risk of severe ADAMTS13 deficiency";
-    } else {
-      plasmicRisk.textContent = "Score 6 or 7 – high risk of severe ADAMTS13 deficiency";
-    }
-  }
-}
+</body>
+</html>
