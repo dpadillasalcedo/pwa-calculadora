@@ -6,13 +6,12 @@
   ========================== -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google-adsense-account" content="ca-pub-2985318585101906" />
 
   <title>Calculadora Anion Gap y Delta-Delta | Evaluación Ácido-Base UCI</title>
 
   <meta
     name="description"
-    content="Calculadora de anion gap, delta-delta e interpretación ácido-base en UCI. Evalúa acidosis metabólica y alterations electrolíticas en el paciente crítico con una herramienta clínica gratuita."
+    content="Calculadoras basadas en evidencia de anion gap corregido, delta-delta, sodio y calcio corregidos, compensaciones ácido-base y algoritmos de alcalosis metabólica e hiponatremia hipotónica en UCI."
   />
 
   <meta
@@ -25,8 +24,6 @@
   <!-- Preconnect & Preload para optimización de carga -->
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
-  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
   <link rel="preload" href="/calculadoras/variables-clinicas/estado-acido-base/acido-base.css?v=2" as="style" />
 
   <!-- =========================
@@ -53,36 +50,6 @@
   />
 
   <!-- =========================
-       OPEN GRAPH & TWITTER
-  ========================== -->
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="es_ES" />
-  <meta property="og:locale:alternate" content="en_US" />
-  <meta property="og:site_name" content="Critical Care Tools" />
-  <meta
-    property="og:title"
-    content="Calculadora Anion Gap y Delta-Delta | Evaluación Ácido-Base UCI"
-  />
-  <meta
-    property="og:description"
-    content="Calcula anion gap y delta-delta para evaluar acidosis metabólica y trastornos ácido-base en cuidados intensivos."
-  />
-  <meta
-    property="og:url"
-    content="https://criticalcaretools.com/calculadoras/variables-clinicas/estado-acido-base/acido-base.html"
-  />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta
-    name="twitter:title"
-    content="Calculadora Anion Gap y Delta-Delta | Evaluación Ácido-Base UCI"
-  />
-  <meta
-    name="twitter:description"
-    content="Herramienta clínica para calcular anion gap y delta-delta en la evaluación ácido-base del paciente crítico."
-  />
-
-  <!-- =========================
        PWA Y RECURSOS
   ========================== -->
   <link rel="manifest" href="/manifest.json" />
@@ -95,31 +62,15 @@
     href="/calculadoras/variables-clinicas/estado-acido-base/acido-base.css?v=2"
   />
 
-  <script id="cookieyes" type="text/javascript" src="https://cdn-cookieyes.com/client_data/d895ae9ef0cf6d2de45bbe28/script.js"></script>
-
   <!-- =========================
-       GOOGLE ANALYTICS GA4 (Corregido)
+       GOOGLE ANALYTICS GA4
   ========================== -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQREHQ56Q4"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', {
-      'analytics_storage': 'granted',
-      'ad_storage': 'denied',
-      'ad_user_data': 'denied',
-      'ad_personalization': 'denied'
-    });
     gtag('js', new Date());
     gtag('config', 'G-WQREHQ56Q4', { send_page_view: true, transport_type: 'beacon' });
-  </script>
-
-  <!-- =========================
-       ADSENSE
-  ========================== -->
-  <script async
-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2985318585101906"
-    crossorigin="anonymous">
   </script>
 
   <!-- =========================
@@ -159,7 +110,7 @@
     "name": "Calculadora de Anion Gap y Evaluación Ácido-Base",
     "url": "https://criticalcaretools.com/calculadoras/variables-clinicas/estado-acido-base/acido-base.html",
     "inLanguage": "es",
-    "description": "Herramienta clínica para cálculo de anion gap, delta-delta y análisis ácido-base en pacientes críticos.",
+    "description": "Herramientas basadas en evidencia para cálculo de anion gap corregido, delta-delta, corrección de electrolitos, compensaciones y algoritmos ácido-base e hidroelectrolíticos en UCI.",
     "about": {
       "@type": "MedicalCondition",
       "name": "Trastornos ácido-base y acidosis metabólica"
@@ -249,20 +200,17 @@
          BREADCRUMB
     ========================== -->
     <nav class="breadcrumb" aria-label="Navegación de migas de pan">
-      <ol itemscope itemtype="https://schema.org/BreadcrumbList" style="list-style: none; padding: 0; margin: 0; display: flex; gap: 0.5rem;">
-        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-          <a href="https://criticalcaretools.com/" itemprop="item"><span itemprop="name">Inicio</span></a>
-          <meta itemprop="position" content="1" />
+      <ol style="list-style: none; padding: 0; margin: 0; display: flex; gap: 0.5rem;">
+        <li>
+          <a href="https://criticalcaretools.com/">Inicio</a>
+          <span aria-hidden="true">›</span>
         </li>
-        <span aria-hidden="true">›</span>
-        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-          <a href="https://criticalcaretools.com/calculadoras/variables-clinicas/variables.html" itemprop="item"><span itemprop="name">Variables clínicas</span></a>
-          <meta itemprop="position" content="2" />
+        <li>
+          <a href="https://criticalcaretools.com/calculadoras/variables-clinicas/variables.html">Variables clínicas</a>
+          <span aria-hidden="true">›</span>
         </li>
-        <span aria-hidden="true">›</span>
-        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-          <span itemprop="name" aria-current="page">Ácido-base y medio interno</span>
-          <meta itemprop="position" content="3" />
+        <li>
+          <span aria-current="page">Ácido-base y medio interno</span>
         </li>
       </ol>
     </nav>
@@ -271,21 +219,22 @@
          HEADER
     ========================== -->
     <header class="app-header">
-      <span class="page-eyebrow">HERRAMIENTAS CLÍNICAS / MEDIO INTERNO</span>
+      <span class="page-eyebrow">HERRAMIENTAS CLÍNICAS BASADAS EN EVIDENCIA / MEDIO INTERNO</span>
       <h1>Calculadoras de equilibrio ácido-base y electrolitos en pacientes críticos</h1>
       <p class="subtitle">
-        Herramientas para calcular anion gap corregido, relación delta-delta,
-        corrección de sodio y calcio, además de algoritmos clínicos para la
-        evaluación de trastornos ácido-base y alteraciones electrolíticas en UCI.
+        Herramientas clínicas para calcular anion gap corregido por albúmina, relación delta-delta,
+        corrección de sodio y calcio, compensaciones ácido-base esperadas y algoritmos de
+        alcalosis metabólica e hiponatremia hipotónica en pacientes críticos adultos.
       </p>
     </header>
 
     <nav class="calculator-nav" aria-label="Ir a una herramienta">
-      <a href="#anion-gap">Anion gap</a>
-      <a href="#delta-delta">Delta-delta</a>
-      <a href="#electrolitos">Electrolitos</a>
-      <a href="#algoritmo-alcalosis">Alcalosis</a>
-      <a href="#algoritmo-hiponatremia-hipotonica">Hiponatremia</a>
+      <a href="#anion-gap">Anion gap corregido</a>
+      <a href="#delta-delta">Delta-delta (Δ/Δ)</a>
+      <a href="#electrolitos">Electrolitos corregidos</a>
+      <a href="#compensaciones">Compensaciones</a>
+      <a href="#algoritmo-alcalosis">Alcalosis metabólica</a>
+      <a href="#algoritmo-hiponatremia-hipotonica">Hiponatremia hipotónica</a>
     </nav>
 
     <!-- =========================
@@ -293,6 +242,10 @@
     ========================== -->
     <section id="anion-gap" class="panel">
       <h2><span aria-hidden="true">🧪</span> Anion Gap corregido</h2>
+
+      <p class="clinical-scope">
+        <strong>Función clínica y aplicación:</strong> Se aplica en pacientes con acidosis metabólica o sospecha de trastornos ácido-base en urgencias o UCI para calcular el anion gap sérico y corregirlo por albúmina (AG corregido = AG + 2.5 × [4 − albúmina]), evitando subestimar aniones no medidos (lactato, cetoácidos, toxinas, fallo renal) en presencia de hipoalbuminemia.
+      </p>
 
       <div class="form-group">
         <label for="ab_na">Na⁺ (mEq/L)</label>
@@ -313,6 +266,11 @@
 
       <button type="button" onclick="calcularAnionGapCorregido()">Calcular AG</button>
       <div id="resultadoAnionGap" class="result" aria-live="polite"></div>
+
+      <p class="score-ref">
+        Estudio / referencia clínica: Figge J, Jabor A, Kazda A, Fencl V. Anion gap and hypoalbuminemia. <em>Crit Care Med</em>. 1998;26(11):1807–1810.
+        <a href="https://pubmed.ncbi.nlm.nih.gov/9824066/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 9824066)</a>.
+      </p>
     </section>
 
     <hr />
@@ -323,13 +281,17 @@
     <section id="delta-delta" class="panel">
       <h2>Δ/Δ (Delta–Delta)</h2>
 
+      <p class="clinical-scope">
+        <strong>Función clínica y aplicación:</strong> Se aplica en pacientes con acidosis metabólica con anion gap elevado para comparar el incremento del anion gap frente al descenso del bicarbonato y detectar trastornos ácido-base mixtos (asociación con acidosis metabólica hiperclorémica o alcalosis metabólica).
+      </p>
+
       <div class="formula-box">
         <h3>Fórmula</h3>
         <p><strong>Δ/Δ = (AG − 16) ÷ (24 − HCO₃⁻)</strong></p>
         <p>Donde:</p>
         <ul>
           <li><strong>AG</strong> = Anion Gap medido</li>
-          <li><strong>16 mEq/L</strong> = Anion Gap normal de referencia</li>
+          <li><strong>16 mEq/L</strong> = Anion Gap normal de referencia en esta fórmula</li>
           <li><strong>24 mEq/L</strong> = HCO₃⁻ normal de referencia</li>
         </ul>
 
@@ -353,6 +315,11 @@
 
       <div id="resultadoDeltaGap" class="result" aria-live="polite"></div>
       <div id="interpretacionDeltaGap" class="note" aria-live="polite"></div>
+
+      <p class="score-ref">
+        Referencia fisiopatológica y clínica: Kraut JA, Madias NE. Serum anion gap: its uses and limitations in clinical medicine. <em>Clin J Am Soc Nephrol</em>. 2007;2(1):162–174.
+        <a href="https://pubmed.ncbi.nlm.nih.gov/17699395/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 17699395)</a>.
+      </p>
     </section>
 
     <hr />
@@ -362,6 +329,10 @@
     ========================== -->
     <section id="electrolitos" class="panel">
       <h2><span aria-hidden="true">🧂</span> Electrolitos corregidos</h2>
+
+      <p class="clinical-scope">
+        <strong>Función clínica y aplicación:</strong> Se aplican en pacientes críticos para estimar el sodio sérico en presencia de hiperglucemia (pseudohiponatremia dilucional por desplazamiento osmótico de agua) y el calcio sérico total ajustado por albúmina en estados de hipoalbuminemia. Siempre deben integrarse con el cuadro clínico y, cuando corresponda, calcio iónico o glucemia seriada.
+      </p>
 
       <fieldset>
         <legend><h3>Sodio corregido</h3></legend>
@@ -386,13 +357,21 @@
         <button type="button" onclick="calcularCalcioCorregido()">Calcular Ca corregido</button>
         <div id="resultadoCaCorregido" class="result" aria-live="polite"></div>
       </fieldset>
+
+      <p class="score-ref">
+        Referencias clínicas: Katz MA. Hyperglycemia-induced hyponatremia—calculation of expected serum sodium depression. <em>N Engl J Med</em>. 1973 (<a href="https://pubmed.ncbi.nlm.nih.gov/4700060/" target="_blank" rel="noopener noreferrer">PubMed 4700060</a>); Payne RB, Little AJ, Williams RB, Milner JR. Interpretation of serum calcium in patients with abnormal serum proteins. <em>Br Med J</em>. 1973 (<a href="https://pubmed.ncbi.nlm.nih.gov/4725841/" target="_blank" rel="noopener noreferrer">PubMed 4725841</a>).
+      </p>
     </section>
 
     <!-- =========================
          TABLA COMPENSACIONES
     ========================== -->
-    <section class="table-wrapper">
-      <h2>Tabla 2: Compensaciones adecuadas de los trastornos ácido-base</h2>
+    <section id="compensaciones" class="panel table-wrapper">
+      <h2>Compensaciones adecuadas de los trastornos ácido-base</h2>
+
+      <p class="clinical-scope">
+        <strong>Función clínica y aplicación:</strong> Se utiliza en la lectura sistemática de gases arteriales y electrolitos para determinar si la respuesta ventilatoria o metabólica compensadora es la esperada para el trastorno primario o si coexiste un trastorno ácido-base mixto.
+      </p>
 
       <table class="acid-base-table">
         <caption>Guía rápida de respuestas compensatorias esperadas en gasometría</caption>
@@ -421,23 +400,23 @@
           </tr>
         </tbody>
       </table>
+
+      <p class="score-ref">
+        Referencia de fisiología ácido-base: Berend K, de Vries AP, Gans RO. Physiological approach to assessment of acid-base disturbances. <em>N Engl J Med</em>. 2014;371(15):1434–1445.
+        <a href="https://pubmed.ncbi.nlm.nih.gov/25295562/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 25295562)</a>.
+      </p>
     </section>
 
     <!-- =========================
-         ALGORITMO ALCALOSIS METABÓLICA
+         ALGORITMO ALCALOSIS METABÓLICA (SIEMPRE VISIBLE)
     ========================== -->
     <section id="algoritmo-alcalosis" class="panel">
-      <button
-        type="button"
-        class="toggle-btn"
-        onclick="toggleAlgoritmoAlcalosis()"
-        aria-expanded="false"
-        aria-controls="contenidoAlgoritmoAlcalosis">
-        Mostrar algoritmo de alcalosis metabólica
-      </button>
+      <div id="contenidoAlgoritmoAlcalosis" class="algorithm-content">
+        <h2><span aria-hidden="true">🧪</span> Algoritmo de alcalosis metabólica</h2>
 
-      <div id="contenidoAlgoritmoAlcalosis" class="collapsible-box">
-        <h2>Algoritmo de alcalosis metabólica</h2>
+        <p class="clinical-scope">
+          <strong>Función clínica y aplicación:</strong> Orienta el enfoque diagnóstico y terapéutico de la alcalosis metabólica en pacientes críticos o de sala general, integrando compensación respiratoria, cloro urinario (sensible vs. resistente a cloro), estado de volumen, potasio y presión arterial.
+        </p>
 
         <h3>1. Confirmar alcalosis metabólica</h3>
         <p>Sospechar alcalosis metabólica cuando existe pH elevado (habitualmente mayor a 7.45) asociado a bicarbonato elevado.</p>
@@ -492,24 +471,23 @@
         </table>
 
         <p><strong>Sin hipertensión arterial:</strong> Pensar en diuréticos activos, Síndrome de Bartter o Síndrome de Gitelman.</p>
+
+        <p class="score-ref">
+          Referencia clínica: Khanna A, Kurtzman NA. Metabolic alkalosis. <em>J Nephrol</em>. 2006 (<a href="https://pubmed.ncbi.nlm.nih.gov/16736446/" target="_blank" rel="noopener noreferrer">PubMed 16736446</a>); Berend K, et al. <em>N Engl J Med</em>. 2014 (<a href="https://pubmed.ncbi.nlm.nih.gov/25295562/" target="_blank" rel="noopener noreferrer">PubMed 25295562</a>).
+        </p>
       </div>
     </section>
 
     <!-- =========================
-         ALGORITMO HIPONATREMIA
+         ALGORITMO HIPONATREMIA (SIEMPRE VISIBLE)
     ========================== -->
     <section id="algoritmo-hiponatremia-hipotonica" class="panel">
-      <button
-        type="button"
-        class="toggle-btn"
-        onclick="toggleAlgoritmoHiponatremiaHipotonica()"
-        aria-expanded="false"
-        aria-controls="contenidoAlgoritmoHiponatremiaHipotonica">
-        Mostrar algoritmo de hiponatremia hipotónica
-      </button>
+      <div id="contenidoAlgoritmoHiponatremiaHipotonica" class="algorithm-content">
+        <h2><span aria-hidden="true">💧</span> Algoritmo de hiponatremia hipotónica</h2>
 
-      <div id="contenidoAlgoritmoHiponatremiaHipotonica" class="collapsible-box">
-        <h2>Algoritmo de hiponatremia hipotónica</h2>
+        <p class="clinical-scope">
+          <strong>Función clínica y aplicación:</strong> Se aplica en pacientes con hiponatremia hipotónica confirmada en urgencias o UCI para priorizar el manejo de síntomas neurológicos graves, orientar el estudio etiológico (osmolaridad y sodio urinarios, volemia) y respetar los límites de corrección para prevenir el síndrome de desmielinización osmótica.
+        </p>
 
         <h3>1. Confirmar hiponatremia hipotónica</h3>
         <p>Sodio plasmático &lt;135 mEq/L y osmolaridad plasmática efectiva &lt;275 mOsm/kg.</p>
@@ -555,6 +533,11 @@
           <li><strong>Regla general:</strong> Máximo 8 mEq/L en 24 horas.</li>
           <li><strong>Alto riesgo (Alcoholismo, desnutrición, hepatopatía):</strong> Máximo 6 mEq/L en 24 horas para evitar desmielinización osmótica.</li>
         </ul>
+
+        <p class="score-ref">
+          Guía / referencia clínica: Spasovski G, Vanholder R, Allolio B, et al. Clinical practice guideline on diagnosis and treatment of hyponatraemia. <em>Intensive Care Med</em>. 2014;40(3):320–331.
+          <a href="https://pubmed.ncbi.nlm.nih.gov/24569931/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 24569931)</a>.
+        </p>
       </div>
     </section>
 
@@ -565,23 +548,21 @@
       <h2>Interpretación del equilibrio ácido-base en medicina crítica</h2>
 
       <p>
-        Los trastornos ácido-base son extremadamente frecuentes en pacientes
-        críticos y reflejan alteraciones respiratorias, metabólicas o mixtas.
-        La interpretación sistemática permite identificar mecanismos fisiopatológicos,
-        establecer diagnósticos diferenciales y orientar el tratamiento.
+        Los trastornos ácido-base son frecuentes en pacientes críticos y reflejan alteraciones
+        respiratorias, metabólicas o mixtas. La interpretación sistemática permite identificar
+        mecanismos fisiopatológicos, establecer diagnósticos diferenciales y orientar el tratamiento.
       </p>
 
       <h3>Anion Gap corregido</h3>
       <p>
-        El anion gap corregido por albúmina permite detectar aniones no medidos
-        incluso en pacientes con hipoalbuminemia, una situación muy frecuente
-        en la Unidad de Cuidados Intensivos.
+        El anion gap corregido por albúmina permite detectar aniones no medidos incluso en pacientes
+        con hipoalbuminemia, una situación habitual en la Unidad de Cuidados Intensivos.
       </p>
 
       <h3>Relación Delta-Delta</h3>
       <p>
-        La relación Δ/Δ compara el aumento del anion gap con la disminución del
-        bicarbonato y ayuda a identificar trastornos metabólicos mixtos.
+        La relación Δ/Δ compara el aumento del anion gap con la disminución del bicarbonato y ayuda
+        a identificar trastornos metabólicos mixtos.
       </p>
 
       <h2>Preguntas frecuentes</h2>
@@ -589,33 +570,32 @@
         <dt><h3>¿Debe corregirse siempre el anion gap por albúmina?</h3></dt>
         <dd>
           <p>
-            Sí. En pacientes críticos la hipoalbuminemia puede ocultar un anion gap
-            elevado si no se realiza la corrección correspondiente.
+            Sí. En pacientes críticos la hipoalbuminemia puede ocultar un anion gap elevado si no se
+            realiza la corrección correspondiente.
           </p>
         </dd>
 
         <dt><h3>¿Qué significa un Delta-Delta mayor de 2?</h3></dt>
         <dd>
           <p>
-            Sugiere la coexistencia de alcalosis metabólica o un bicarbonato basal
-            elevado previo al desarrollo de la acidosis metabólica.
+            Sugiere la coexistencia de alcalosis metabólica o un bicarbonato basal elevado previo al
+            desarrollo de la acidosis metabólica.
           </p>
         </dd>
 
         <dt><h3>¿Puede existir un anion gap normal con acidosis metabólica?</h3></dt>
         <dd>
           <p>
-            Sí. Las acidosis hiperclorémicas secundarias a diarrea, acidosis tubular
-            renal o administración de soluciones ricas en cloro suelen presentar
-            anion gap normal.
+            Sí. Las acidosis hiperclorémicas secundarias a diarrea, acidosis tubular renal o
+            administración de soluciones ricas en cloro suelen presentar anion gap normal.
           </p>
         </dd>
 
         <dt><h3>¿El sodio corregido reemplaza la medición directa?</h3></dt>
         <dd>
           <p>
-            No. Es una estimación útil cuando existe hiperglucemia importante,
-            pero siempre debe interpretarse dentro del contexto clínico.
+            No. Es una estimación útil cuando existe hiperglucemia importante, pero siempre debe
+            interpretarse dentro del contexto clínico.
           </p>
         </dd>
       </dl>
@@ -623,12 +603,12 @@
       <aside class="about-mini" aria-label="Información del responsable editorial">
         <h2>Responsable editorial</h2>
         <p>
-          Contenido elaborado y revisado por un médico con formación en Medicina
-          Crítica y Cuidados Intensivos. Critical Care Tools desarrolla recursos
-          educativos basados en evidencia para apoyar la atención del paciente crítico.
+          Contenido elaborado y revisado por un médico con formación en Medicina Crítica y
+          Cuidados Intensivos. Critical Care Tools desarrolla recursos educativos basados en
+          evidencia para apoyar la atención del paciente crítico.
         </p>
         <p>
-          <time datetime="2026-07">Última actualización: julio de 2026</time>.
+          <time datetime="2026-11">Última actualización: noviembre de 2026</time>.
         </p>
       </aside>
     </section>
