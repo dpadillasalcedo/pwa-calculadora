@@ -1,32 +1,36 @@
 function getNum(id) {
   const el = document.getElementById(id);
   if (!el || el.value === "") return null;
-  return Number(el.value);
+
+  const value = Number(el.value);
+  return Number.isFinite(value) ? value : null;
 }
 
 function setHTML(id, html) {
-  document.getElementById(id).innerHTML = html;
+  const el = document.getElementById(id);
+  if (el) el.innerHTML = html;
+}
+
+function claseValor(valor, bajo, alto) {
+  if (valor < bajo || valor > alto) return "result-warn";
+  return "result-normal";
 }
 
 /* =========================
-   GC ECO
+   GC ECO (VTI)
 ========================= */
 function calcularGCEco() {
-  const d = getNum("eco_dtsvi"),
-        vti = getNum("eco_vti"),
-        fc = getNum("eco_fc");
+  const d = getNum("eco_dtsvi");
+  const vti = getNum("eco_vti");
+  const fc = getNum("eco_fc");
 
   if ([d, vti, fc].includes(null)) return;
 
-  // Gasto cardíaco
   const gc = ((Math.PI * (d / 2) ** 2) * vti * fc) / 1000;
-
-  // Umbral de respuesta (+15%)
   const gc15 = gc * 1.15;
-
   const normal = "Normal: 4–6 L/min";
 
-  let interp =
+  const interp =
     gc < 4 ? "Bajo gasto cardíaco" :
     gc <= 6 ? "Gasto cardíaco normal" :
     "Estado hiperdinámico";
@@ -43,25 +47,24 @@ function calcularGCEco() {
     "interpretacionGCEco",
     `
     ${interp} (${normal}).<br>
-    Se considera <strong>respondedor</strong> si el GC alcanza o supera 
+    Se considera <strong>respondedor</strong> si el GC alcanza o supera
     <strong>${gc15.toFixed(2)} L/min</strong>.
     `
   );
 }
 
-
 /* =========================
-   FA
+   FA (conservada por compatibilidad)
 ========================= */
 function calcularFA() {
-  const dd = getNum("fa_ddvi"),
-        ds = getNum("fa_dsvi");
+  const dd = getNum("fa_ddvi");
+  const ds = getNum("fa_dsvi");
 
   if (dd === null || ds === null || ds >= dd) return;
 
   const fa = ((dd - ds) / dd) * 100;
 
-  let interp =
+  const interp =
     fa < 28 ? "Función sistólica deprimida" :
     fa <= 45 ? "Función sistólica conservada" :
     "Estado hiperdinámico";
@@ -74,12 +77,12 @@ function calcularFA() {
    OXIGENACIÓN
 ========================= */
 function calcularOxigenacion() {
-  const gc = getNum("oxi_gc"),
-        hb = getNum("oxi_hb"),
-        sao2 = getNum("oxi_sao2"),
-        pao2 = getNum("oxi_pao2"),
-        svo2 = getNum("oxi_svo2"),
-        pvo2 = getNum("oxi_pvo2");
+  const gc = getNum("oxi_gc");
+  const hb = getNum("oxi_hb");
+  const sao2 = getNum("oxi_sao2");
+  const pao2 = getNum("oxi_pao2");
+  const svo2 = getNum("oxi_svo2");
+  const pvo2 = getNum("oxi_pvo2");
 
   if ([gc, hb, sao2, pao2, svo2, pvo2].includes(null)) return;
 
@@ -90,11 +93,11 @@ function calcularOxigenacion() {
   const VO2 = gc * (CaO2 - CvO2) * 10;
   const ERO2 = (VO2 / DO2) * 100;
 
-  let interpDO2 =
+  const interpDO2 =
     DO2 < 900 ? "Aporte de oxígeno insuficiente." :
     "Aporte de oxígeno adecuado.";
 
-  let interpERO2 =
+  const interpERO2 =
     ERO2 < 25 ? "Extracción baja." :
     ERO2 <= 30 ? "Extracción adecuada." :
     "Extracción aumentada.";
@@ -113,15 +116,15 @@ function calcularOxigenacion() {
    RVS
 ========================= */
 function calcularRVS() {
-  const tam = getNum("rvs_tam"),
-        pvc = getNum("rvs_pvc") || 0,
-        gc = getNum("rvs_gc");
+  const tam = getNum("rvs_tam");
+  const pvc = getNum("rvs_pvc") || 0;
+  const gc = getNum("rvs_gc");
 
   if (tam === null || gc === null) return;
 
   const rvs = ((tam - pvc) / gc) * 80;
 
-  let interp =
+  const interp =
     rvs < 800 ? "Resistencia vascular baja" :
     rvs <= 1200 ? "Resistencia vascular normal" :
     "Resistencia vascular elevada";
@@ -133,12 +136,14 @@ function calcularRVS() {
   setHTML("interpretacionRVS", interp);
 }
 
+/* =========================
+   EADYN
+========================= */
 function calcularEadyn() {
-
-  const ppv = parseFloat(document.getElementById("ppv").value);
-  const svv = parseFloat(document.getElementById("svv").value);
-  const map = parseFloat(document.getElementById("map").value);
-  const vaso = parseFloat(document.getElementById("vaso").value);
+  const ppv = parseFloat(document.getElementById("ppv")?.value);
+  const svv = parseFloat(document.getElementById("svv")?.value);
+  const map = parseFloat(document.getElementById("map")?.value);
+  const vaso = parseFloat(document.getElementById("vaso")?.value);
 
   if (isNaN(ppv) || isNaN(svv)) {
     alert("Completar PPV y SVV");
@@ -167,8 +172,7 @@ function calcularEadyn() {
         → Si el paciente es respondedor a fluidos, el volumen podría mejorar la presión arterial.
       </div>
     `;
-  } 
-  else if (eadyn >= 0.8 && eadyn < 1.0) {
+  } else if (eadyn >= 0.8 && eadyn < 1.0) {
     html += `
       <div class="result warn">
         ⚠ Zona gris<br>
@@ -176,8 +180,7 @@ function calcularEadyn() {
         → Integrar con ecocardiografía, lactato, perfusión periférica, diuresis y tendencia de vasopresores.
       </div>
     `;
-  } 
-  else {
+  } else {
     html += `
       <div class="result bad">
         ✖ Eadyn baja<br>
@@ -218,27 +221,12 @@ function calcularEadyn() {
     </div>
   `;
 
-  document.getElementById("resultado").innerHTML = html;
+  setHTML("resultado", html);
 }
 
-function getNum(id) {
-  const el = document.getElementById(id);
-  if (!el || el.value === "") return null;
-
-  const value = Number(el.value);
-  return Number.isFinite(value) ? value : null;
-}
-
-function setHTML(id, html) {
-  const el = document.getElementById(id);
-  if (el) el.innerHTML = html;
-}
-
-function claseValor(valor, bajo, alto) {
-  if (valor < bajo || valor > alto) return "result-warn";
-  return "result-normal";
-}
-
+/* =========================
+   SWAN-GANZ
+========================= */
 function calcularSwanGanz() {
   const PAS = getNum("pas");
   const PAD = getNum("pad");
@@ -296,13 +284,8 @@ function calcularSwanGanz() {
   const TPG = PAPM - PW;
   const DPG = PAPD - PW;
 
-  const CaO2 =
-    (Hb * 1.34 * (SaO2 / 100)) +
-    (PaO2 * 0.0031);
-
-  const CvO2 =
-    (Hb * 1.34 * (SvO2 / 100)) +
-    (PvO2 * 0.0031);
+  const CaO2 = (Hb * 1.34 * (SaO2 / 100)) + (PaO2 * 0.0031);
+  const CvO2 = (Hb * 1.34 * (SvO2 / 100)) + (PvO2 * 0.0031);
 
   const IDO2 = IC * CaO2 * 10;
   const IVO2 = IC * (CaO2 - CvO2) * 10;
@@ -325,7 +308,7 @@ function calcularSwanGanz() {
   setHTML("r_ivo2", `<span class="${claseValor(IVO2, 110, 160)}">${IVO2.toFixed(0)} mL/min/m²</span>`);
   setHTML("r_ext", `<span class="${claseValor(EXTO2, 20, 30)}">${EXTO2.toFixed(1)} %</span>`);
 
-  let perfil = [];
+  const perfil = [];
 
   if (PAPM <= 20) {
     perfil.push("✅ No cumple criterio hemodinámico de hipertensión pulmonar: PAPM ≤ 20 mmHg.");
@@ -395,454 +378,234 @@ function calcularSwanGanz() {
     </p>
     `
   );
-}/* =========================================
+}
+
+/* =========================================
    TAPSE / MAPSE CALCULATOR
-   CriticalCareTools
-   ========================================= */
-
+========================================= */
 document.addEventListener("DOMContentLoaded", () => {
-
   const tapseInput = document.getElementById("tapseValue");
   const mapseInput = document.getElementById("mapseValue");
-
   const tapseResult = document.getElementById("tapseResult");
   const mapseResult = document.getElementById("mapseResult");
-
   const combinedResult = document.getElementById("combinedResult");
-
   const rvSummary = document.getElementById("rvSummary");
   const lvSummary = document.getElementById("lvSummary");
+  const shockInterpretation = document.getElementById("shockInterpretation");
 
-  const shockInterpretation =
-    document.getElementById("shockInterpretation");
-
-
-  /* =========================
-     TAPSE
-     ========================= */
+  if (!tapseInput || !mapseInput) return;
 
   function interpretTAPSE(value) {
-
     if (value === null || isNaN(value)) {
-      return {
-        text: "Enter TAPSE value",
-        className: "neutral",
-        summary: "Not assessed"
-      };
+      return { text: "Enter TAPSE value", className: "neutral", summary: "Not assessed" };
     }
-
     if (value >= 17) {
-      return {
-        text: "Normal RV longitudinal systolic function",
-        className: "normal",
-        summary: "Preserved"
-      };
+      return { text: "Normal RV longitudinal systolic function", className: "normal", summary: "Preserved" };
     }
-
     if (value >= 14) {
-      return {
-        text: "Mildly reduced RV longitudinal function",
-        className: "abnormal",
-        summary: "Mildly reduced"
-      };
+      return { text: "Mildly reduced RV longitudinal function", className: "abnormal", summary: "Mildly reduced" };
     }
-
     if (value >= 10) {
-      return {
-        text: "Moderately reduced RV longitudinal function",
-        className: "abnormal",
-        summary: "Moderately reduced"
-      };
+      return { text: "Moderately reduced RV longitudinal function", className: "abnormal", summary: "Moderately reduced" };
     }
-
-    return {
-      text: "Severely reduced RV longitudinal function",
-      className: "severe",
-      summary: "Severely reduced"
-    };
+    return { text: "Severely reduced RV longitudinal function", className: "severe", summary: "Severely reduced" };
   }
-
-
-  /* =========================
-     MAPSE
-     ========================= */
 
   function interpretMAPSE(value) {
-
     if (value === null || isNaN(value)) {
-      return {
-        text: "Enter MAPSE value",
-        className: "neutral",
-        summary: "Not assessed"
-      };
+      return { text: "Enter MAPSE value", className: "neutral", summary: "Not assessed" };
     }
-
     if (value >= 10) {
-      return {
-        text: "Normal LV longitudinal systolic function",
-        className: "normal",
-        summary: "Preserved"
-      };
+      return { text: "Normal LV longitudinal systolic function", className: "normal", summary: "Preserved" };
     }
-
     if (value >= 8) {
-      return {
-        text: "Mildly reduced LV longitudinal function",
-        className: "abnormal",
-        summary: "Mildly reduced"
-      };
+      return { text: "Mildly reduced LV longitudinal function", className: "abnormal", summary: "Mildly reduced" };
     }
-
     if (value >= 6) {
-      return {
-        text: "Moderately reduced LV longitudinal function",
-        className: "abnormal",
-        summary: "Moderately reduced"
-      };
+      return { text: "Moderately reduced LV longitudinal function", className: "abnormal", summary: "Moderately reduced" };
     }
-
-    return {
-      text: "Severely reduced LV longitudinal function",
-      className: "severe",
-      summary: "Severely reduced"
-    };
+    return { text: "Severely reduced LV longitudinal function", className: "severe", summary: "Severely reduced" };
   }
-
-
-  /* =========================
-     UPDATE
-     ========================= */
 
   function updateCalculator() {
+    const tapse = tapseInput.value === "" ? null : parseFloat(tapseInput.value);
+    const mapse = mapseInput.value === "" ? null : parseFloat(mapseInput.value);
 
-    const tapse =
-      tapseInput.value === ""
-        ? null
-        : parseFloat(tapseInput.value);
+    const tapseInterp = interpretTAPSE(tapse);
+    const mapseInterp = interpretMAPSE(mapse);
 
-    const mapse =
-      mapseInput.value === ""
-        ? null
-        : parseFloat(mapseInput.value);
-
-
-    const tapseInterpretation = interpretTAPSE(tapse);
-    const mapseInterpretation = interpretMAPSE(mapse);
-
-
-    /* TAPSE result */
-
-    tapseResult.className =
-      `result-box ${tapseInterpretation.className}`;
-
-    tapseResult.textContent =
-      tapseInterpretation.text;
-
-
-    /* MAPSE result */
-
-    mapseResult.className =
-      `result-box ${mapseInterpretation.className}`;
-
-    mapseResult.textContent =
-      mapseInterpretation.text;
-
-
-    /* Combined interpretation */
-
-    if (tapse !== null && mapse !== null) {
-
-      combinedResult.classList.remove("hidden");
-
-      rvSummary.textContent =
-        tapseInterpretation.summary;
-
-      lvSummary.textContent =
-        mapseInterpretation.summary;
-
-
-      if (tapse < 17 && mapse < 10) {
-
-        shockInterpretation.textContent =
-          "Both TAPSE and MAPSE are reduced, suggesting biventricular longitudinal systolic dysfunction. In shock, integrate with VTI of the LVOT, RV size and function, ventricular interaction, filling pressures and clinical context.";
-
-      } else if (tapse < 17 && mapse >= 10) {
-
-        shockInterpretation.textContent =
-          "Reduced TAPSE with preserved MAPSE suggests predominant RV longitudinal systolic dysfunction. Consider increased RV afterload, pulmonary embolism, pulmonary hypertension, mechanical ventilation/PEEP or RV ischemia.";
-
-      } else if (tapse >= 17 && mapse < 10) {
-
-        shockInterpretation.textContent =
-          "Preserved TAPSE with reduced MAPSE suggests predominant LV longitudinal systolic dysfunction. Integrate with LV ejection fraction, LVOT VTI, GLS and loading conditions.";
-
-      } else {
-
-        shockInterpretation.textContent =
-          "Both TAPSE and MAPSE are within the reference range. This does not exclude shock or low cardiac output. Assess LVOT VTI, preload, afterload, ventricular interaction and other causes of hemodynamic instability.";
-
-      }
-
-    } else {
-
-      combinedResult.classList.add("hidden");
-
+    if (tapseResult) {
+      tapseResult.className = `result-box ${tapseInterp.className}`;
+      tapseResult.textContent = tapseInterp.text;
     }
 
+    if (mapseResult) {
+      mapseResult.className = `result-box ${mapseInterp.className}`;
+      mapseResult.textContent = mapseInterp.text;
+    }
+
+    if (combinedResult) {
+      if (tapse !== null && mapse !== null) {
+        combinedResult.classList.remove("hidden");
+        if (rvSummary) rvSummary.textContent = tapseInterp.summary;
+        if (lvSummary) lvSummary.textContent = mapseInterp.summary;
+
+        if (shockInterpretation) {
+          if (tapse < 17 && mapse < 10) {
+            shockInterpretation.textContent =
+              "Both TAPSE and MAPSE are reduced, suggesting biventricular longitudinal systolic dysfunction. In shock, integrate with VTI of the LVOT, RV size and function, ventricular interaction, filling pressures and clinical context.";
+          } else if (tapse < 17 && mapse >= 10) {
+            shockInterpretation.textContent =
+              "Reduced TAPSE with preserved MAPSE suggests predominant RV longitudinal systolic dysfunction. Consider increased RV afterload, pulmonary embolism, pulmonary hypertension, mechanical ventilation/PEEP or RV ischemia.";
+          } else if (tapse >= 17 && mapse < 10) {
+            shockInterpretation.textContent =
+              "Preserved TAPSE with reduced MAPSE suggests predominant LV longitudinal systolic dysfunction. Integrate with LV ejection fraction, LVOT VTI, GLS and loading conditions.";
+          } else {
+            shockInterpretation.textContent =
+              "Both TAPSE and MAPSE are within the reference range. This does not exclude shock or low cardiac output. Assess LVOT VTI, preload, afterload, ventricular interaction and other causes of hemodynamic instability.";
+          }
+        }
+      } else {
+        combinedResult.classList.add("hidden");
+      }
+    }
   }
-
-
-  /* =========================
-     EVENTS
-     ========================= */
 
   tapseInput.addEventListener("input", updateCalculator);
   mapseInput.addEventListener("input", updateCalculator);
-
-
-  /* =========================
-     INITIAL STATE
-     ========================= */
-
   updateCalculator();
-
 });
-
-
-
 
 /* =========================================
    ACOPLAMIENTO VENTRÍCULO-ARTERIAL (VAC)
 ========================================= */
-
 function calcularVAC() {
-
-  const pas = parseFloat(document.getElementById("vac_pas").value);
-  const vtd = parseFloat(document.getElementById("vac_vtd").value);
-  const vts = parseFloat(document.getElementById("vac_vts").value);
+  const pas = parseFloat(document.getElementById("vac_pas")?.value);
+  const vtd = parseFloat(document.getElementById("vac_vtd")?.value);
+  const vts = parseFloat(document.getElementById("vac_vts")?.value);
 
   const resultados = document.getElementById("vac_resultados");
   const errorBox = document.getElementById("vac_error");
   const interpretacion = document.getElementById("vac_interpretacion");
 
-  /* Limpiar estado previo */
-  errorBox.hidden = true;
-  errorBox.textContent = "";
-
-  resultados.hidden = true;
-  interpretacion.innerHTML = "";
-  interpretacion.className = "vac-interpretation";
-
-
-  /* =========================================
-     VALIDACIONES
-  ========================================= */
+  if (errorBox) {
+    errorBox.hidden = true;
+    errorBox.textContent = "";
+  }
+  if (resultados) resultados.hidden = true;
+  if (interpretacion) {
+    interpretacion.innerHTML = "";
+    interpretacion.className = "vac-interpretation";
+  }
 
   if (!Number.isFinite(pas) || pas <= 0) {
-    mostrarErrorVAC(
-      "Introduzca una presión arterial sistólica (PAS) válida."
-    );
+    mostrarErrorVAC("Introduzca una presión arterial sistólica (PAS) válida.");
     return;
   }
 
   if (!Number.isFinite(vtd) || vtd <= 0) {
-    mostrarErrorVAC(
-      "Introduzca un volumen telediastólico (VTD) válido."
-    );
+    mostrarErrorVAC("Introduzca un volumen telediastólico (VTD) válido.");
     return;
   }
 
   if (!Number.isFinite(vts) || vts <= 0) {
-    mostrarErrorVAC(
-      "Introduzca un volumen telesistólico (VTS) válido."
-    );
+    mostrarErrorVAC("Introduzca un volumen telesistólico (VTS) válido.");
     return;
   }
 
   if (vts >= vtd) {
-    mostrarErrorVAC(
-      "El volumen telesistólico (VTS) debe ser menor que el volumen telediastólico (VTD)."
-    );
+    mostrarErrorVAC("El volumen telesistólico (VTS) debe ser menor que el volumen telediastólico (VTD).");
     return;
   }
 
-
-  /* =========================================
-     CÁLCULOS
-  ========================================= */
-
-  /*
-    Presión telesistólica estimada:
-    Pes ≈ 0.9 × PAS
-  */
-
   const pes = 0.9 * pas;
-
-
-  /*
-    Volumen sistólico:
-    VS = VTD - VTS
-  */
-
   const vs = vtd - vts;
-
-
-  /*
-    Elastancia arterial efectiva:
-    Ea = Pes / VS
-  */
-
   const ea = pes / vs;
-
-
-  /*
-    Elastancia telesistólica ventricular
-    simplificada:
-
-    Ees ≈ Pes / VTS
-
-    Esta aproximación supone V0 ≈ 0.
-  */
-
   const ees = pes / vts;
-
-
-  /*
-    Acoplamiento ventrículo-arterial:
-
-    VAC = Ea / Ees
-  */
-
   const vac = ea / ees;
 
+  const setTxt = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  };
 
-  /* =========================================
-     MOSTRAR RESULTADOS
-  ========================================= */
-
-  document.getElementById("vac_res_pes").textContent =
-    pes.toFixed(1);
-
-  document.getElementById("vac_res_vts").textContent =
-    vts.toFixed(1);
-
-  document.getElementById("vac_res_vs").textContent =
-    vs.toFixed(1);
-
-  document.getElementById("vac_res_ea").textContent =
-    ea.toFixed(2);
-
-  document.getElementById("vac_res_ees").textContent =
-    ees.toFixed(2);
-
-  document.getElementById("vac_res_ratio").textContent =
-    vac.toFixed(2);
-
-
-  /* =========================================
-     INTERPRETACIÓN
-  ========================================= */
+  setTxt("vac_res_pes", pes.toFixed(1));
+  setTxt("vac_res_vts", vts.toFixed(1));
+  setTxt("vac_res_vs", vs.toFixed(1));
+  setTxt("vac_res_ea", ea.toFixed(2));
+  setTxt("vac_res_ees", ees.toFixed(2));
+  setTxt("vac_res_ratio", vac.toFixed(2));
 
   let mensaje = "";
   let clase = "";
 
-
   if (vac < 0.5) {
-
     mensaje = `
       <strong>Acoplamiento ventrículo–arterial bajo.</strong>
       La elastancia ventricular es relativamente elevada respecto
       a la carga arterial. El resultado debe interpretarse junto con
       el estado hemodinámico y la función ventricular.
     `;
-
     clase = "vac-low";
-
   } else if (vac <= 1.0) {
-
     mensaje = `
       <strong>Relación ventrículo–arterial relativamente eficiente.</strong>
       La relación entre elastancia arterial efectiva y elastancia
       telesistólica ventricular se encuentra en un rango fisiológicamente
       favorable dentro de esta aproximación simplificada.
     `;
-
     clase = "vac-normal";
-
   } else if (vac <= 1.36) {
-
     mensaje = `
       <strong>Acoplamiento ventrículo–arterial elevado.</strong>
       Existe un aumento relativo de la carga arterial respecto
       a la elastancia ventricular. Debe valorarse la contribución
       individual de Ea y Ees.
     `;
-
     clase = "vac-warning-result";
-
   } else {
-
     mensaje = `
       <strong>Posible desacoplamiento ventrículo–arterial.</strong>
       Una relación Ea/Ees elevada puede reflejar aumento de la carga
       arterial efectiva, reducción de la elastancia ventricular
       o una combinación de ambas.
     `;
-
     clase = "vac-high";
-
   }
 
-
-  interpretacion.className =
-    "vac-interpretation " + clase;
-
-  interpretacion.innerHTML = mensaje;
-
-  resultados.hidden = false;
+  if (interpretacion) {
+    interpretacion.className = "vac-interpretation " + clase;
+    interpretacion.innerHTML = mensaje;
+  }
+  if (resultados) resultados.hidden = false;
 }
-
-
-/* =========================================
-   MOSTRAR ERROR
-========================================= */
 
 function mostrarErrorVAC(mensaje) {
-
-  const errorBox =
-    document.getElementById("vac_error");
-
+  const errorBox = document.getElementById("vac_error");
+  if (!errorBox) return;
   errorBox.textContent = mensaje;
   errorBox.hidden = false;
-
 }
 
-
-/* =========================================
-   LIMPIAR CALCULADORA
-========================================= */
-
 function limpiarVAC() {
+  ["vac_pas", "vac_vtd", "vac_vts"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.value = "";
+  });
 
-  document.getElementById("vac_pas").value = "";
-  document.getElementById("vac_vtd").value = "";
-  document.getElementById("vac_vts").value = "";
+  const resultados = document.getElementById("vac_resultados");
+  const errorBox = document.getElementById("vac_error");
+  const interpretacion = document.getElementById("vac_interpretacion");
 
-  document.getElementById("vac_resultados").hidden = true;
-  document.getElementById("vac_error").hidden = true;
+  if (resultados) resultados.hidden = true;
+  if (errorBox) errorBox.hidden = true;
+  if (interpretacion) {
+    interpretacion.innerHTML = "";
+    interpretacion.className = "vac-interpretation";
+  }
 
-  const interpretacion =
-    document.getElementById("vac_interpretacion");
-
-  interpretacion.innerHTML = "";
-  interpretacion.className = "vac-interpretation";
-
-
-  document.getElementById("vac_res_pes").textContent = "—";
-  document.getElementById("vac_res_vts").textContent = "—";
-  document.getElementById("vac_res_vs").textContent = "—";
-  document.getElementById("vac_res_ea").textContent = "—";
-  document.getElementById("vac_res_ees").textContent = "—";
-  document.getElementById("vac_res_ratio").textContent = "—";
-
+  ["vac_res_pes", "vac_res_vts", "vac_res_vs", "vac_res_ea", "vac_res_ees", "vac_res_ratio"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = "—";
+  });
 }
