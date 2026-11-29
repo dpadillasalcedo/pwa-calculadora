@@ -11,7 +11,7 @@
 
   <meta
     name="description"
-    content="Farmacoteca UCI basada en evidencia con dosis, diluciones, concentraciones e infusiones de vasopresores, inodilatadores, sedantes, analgésicos, bloqueantes neuromusculares, soluciones osmóticas y trombolíticos."
+    content="Farmacoteca UCI basada en evidencia: dosis, diluciones, concentraciones e infusiones de noradrenalina, vasopresina, dobutamina, propofol, manitol, NaCl 3%, alteplasa y tenecteplasa."
   />
 
   <meta
@@ -126,6 +126,24 @@
     }
   }
   </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Grupos farmacológicos en la Farmacoteca UCI",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Vasopresores", "url": "https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacoteca.html#vasopresores" },
+      { "@type": "ListItem", "position": 2, "name": "Vasodilatadores", "url": "https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacoteca.html#vasodilatadores" },
+      { "@type": "ListItem", "position": 3, "name": "Inodilatadores", "url": "https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacoteca.html#inodilatadores" },
+      { "@type": "ListItem", "position": 4, "name": "Sedantes", "url": "https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacoteca.html#sedantes" },
+      { "@type": "ListItem", "position": 5, "name": "Analgésicos y opioides", "url": "https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacoteca.html#analgesicos" },
+      { "@type": "ListItem", "position": 6, "name": "Bloqueantes neuromusculares", "url": "https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacoteca.html#relajantes" },
+      { "@type": "ListItem", "position": 7, "name": "Soluciones con gradiente osmótico", "url": "https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacoteca.html#osmoticos" },
+      { "@type": "ListItem", "position": 8, "name": "Trombolíticos", "url": "https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacoteca.html#tromboliticos" }
+    ]
+  }
+  </script>
 </head>
 
 <body class="app-root">
@@ -233,7 +251,7 @@
       </div>
     </div>
 
-    <div class="hint">
+    <div class="hint" aria-live="polite">
       Tip: podés buscar por nombre o filtrar por grupo farmacológico.
     </div>
   </section>
