@@ -1,5 +1,3 @@
-console.log("ventilacion.js cargado correctamente");
-
 /* =========================================================
    HELPERS
 ========================================================= */
@@ -19,12 +17,16 @@ function numVal(id) {
    INIT
 ========================================================= */
 document.addEventListener("DOMContentLoaded", () => {
-  // Limpia resultados al cargar
   setHTML("resultadoPeso", "");
   setHTML("resultadoPCO2", "");
   setHTML("resultadoPCO2Detalle", "");
   setHTML("resultadoDeltaP", "");
   setHTML("interpretacionDeltaP", "");
+
+  const btn = document.getElementById("ptp-btn");
+  if (btn) {
+    btn.addEventListener("click", calcularTranspulmonar);
+  }
 });
 
 /* =========================================================
@@ -55,9 +57,9 @@ function calcularPesoIdeal() {
     "resultadoPeso",
     `<strong>PBW:</strong> ${pbw.toFixed(1)} kg<br>
      <strong>VT protector:</strong><br>
-     • 6 ml/kg → <strong>${vt6.toFixed(0)} mL</strong><br>
-     • 7 ml/kg → <strong>${vt7.toFixed(0)} mL</strong><br>
-     • 8 ml/kg → <strong>${vt8.toFixed(0)} mL</strong>`
+- 6 ml/kg → <strong>${vt6.toFixed(0)} mL</strong><br>
+- 7 ml/kg → <strong>${vt7.toFixed(0)} mL</strong><br>
+- 8 ml/kg → <strong>${vt8.toFixed(0)} mL</strong>`
   );
 }
 
@@ -78,7 +80,6 @@ function ajustarPCO2() {
   const fr = numVal("fr_actual");         // rpm
   const vt = numVal("vt_actual");         // mL
 
-  // Si no ingresan Vmin, calcular con FR y VT
   if ((vminActual === null || vminActual <= 0) && fr && vt) {
     vminActual = (fr * vt) / 1000; // L/min
   }
@@ -89,7 +90,7 @@ function ajustarPCO2() {
     return;
   }
 
-  const ratio = pco2Act / pco2Des;        // Vmin_obj / Vmin_act
+  const ratio = pco2Act / pco2Des;
   const vminObjetivo = vminActual * ratio;
 
   setHTML(
@@ -97,10 +98,6 @@ function ajustarPCO2() {
     `<strong>Ventilación minuto objetivo:</strong> ${vminObjetivo.toFixed(2)} L/min`
   );
 
-  // Reporte: FR posible, Vmin máx, VT máx (orientativo)
-  // Si el usuario dio FR y VT, proponemos:
-  // - Mantener VT y subir FR
-  // - Mantener FR y subir VT (como "VT máximo orientativo" según ratio)
   let detalle = `<strong>Relación aplicada:</strong> ${ratio.toFixed(2)}×<br>
                  <strong>Vmin actual:</strong> ${vminActual.toFixed(2)} L/min<br>
                  <strong>Vmin objetivo:</strong> ${vminObjetivo.toFixed(2)} L/min<br>`;
@@ -122,67 +119,71 @@ function ajustarPCO2() {
   setHTML("resultadoPCO2Detalle", detalle);
 }
 
+/* =========================================================
+   DRIVING PRESSURE Y COMPLIANCE ESTÁTICA
+========================================================= */
 function calcularDeltaP() {
-  const pplat = parseFloat(document.getElementById("pplat").value);
-  const peep = parseFloat(document.getElementById("peep").value);
-  const vt = parseFloat(document.getElementById("vt").value);
+  const pplat = parseFloat(document.getElementById("pplat")?.value);
+  const peep = parseFloat(document.getElementById("peep")?.value);
+  const vt = parseFloat(document.getElementById("vt")?.value);
 
   if (isNaN(pplat) || isNaN(peep) || isNaN(vt)) {
-    document.getElementById("resultadoDeltaP").innerHTML = "⚠️ Completa todos los campos";
-    document.getElementById("interpretacionDeltaP").innerHTML = "";
+    setHTML("resultadoDeltaP", "⚠️ Completa todos los campos");
+    setHTML("interpretacionDeltaP", "");
     return;
   }
 
   const deltaP = pplat - peep;
 
   if (deltaP <= 0) {
-    document.getElementById("resultadoDeltaP").innerHTML = "⚠️ ΔP inválida";
-    document.getElementById("interpretacionDeltaP").innerHTML = "";
+    setHTML("resultadoDeltaP", "⚠️ ΔP inválida");
+    setHTML("interpretacionDeltaP", "");
     return;
   }
 
   const compliance = vt / deltaP;
 
-  document.getElementById("resultadoDeltaP").innerHTML = `
-    ΔP: <b>${deltaP.toFixed(1)} cmH₂O</b><br>
-    Compliance: <b>${compliance.toFixed(1)} ml/cmH₂O</b>
-  `;
+  setHTML(
+    "resultadoDeltaP",
+    `ΔP (estática): <b>${deltaP.toFixed(1)} cmH₂O</b><br>
+     Compliance del sistema respiratorio (estática): <b>${compliance.toFixed(1)} ml/cmH₂O</b>`
+  );
 
   let interpretacion = "";
 
-  // interpretación ΔP
   if (deltaP <= 15) {
     interpretacion += "ΔP dentro de rango protector. ";
   } else {
     interpretacion += "ΔP elevada → mayor riesgo de lesión pulmonar. ";
   }
 
-  // interpretación compliance
   if (compliance > 50) {
-    interpretacion += "Complacencia conservada.";
+    interpretacion += "Compliance del sistema respiratorio (pulmón + caja torácica) conservada.";
   } else if (compliance >= 30) {
-    interpretacion += "Complacencia moderadamente reducida.";
+    interpretacion += "Compliance del sistema respiratorio (pulmón + caja torácica) moderadamente reducida.";
   } else {
-    interpretacion += "Complacencia severamente disminuida (SDRA probable).";
+    interpretacion += "Compliance del sistema respiratorio (pulmón + caja torácica) severamente disminuida (SDRA probable).";
   }
 
-  document.getElementById("interpretacionDeltaP").innerHTML = interpretacion;
+  setHTML("interpretacionDeltaP", interpretacion);
 }
 
-
-
+/* =========================================================
+   COMPONENTE RESISTIVO Y RAW
+========================================================= */
 function calcularComponenteResistivo() {
-  const ppico = parseFloat(document.getElementById("ppico").value);
-  const pplat = parseFloat(document.getElementById("pplat_res").value);
-  const flujoMin = parseFloat(document.getElementById("flujo_insp").value);
+  const ppico = parseFloat(document.getElementById("ppico")?.value);
+  const pplat = parseFloat(document.getElementById("pplat_res")?.value);
+  const flujoMin = parseFloat(document.getElementById("flujo_insp")?.value);
 
   const resultado = document.getElementById("resultadoResistivo");
   const interpretacion = document.getElementById("interpretacionResistivo");
 
+  if (!resultado || !interpretacion) return;
+
   resultado.innerHTML = "";
   interpretacion.textContent = "";
 
-  // Validaciones
   if (isNaN(ppico) || isNaN(pplat)) {
     resultado.textContent = "⚠️ Completá Presión pico y Presión plateau.";
     return;
@@ -202,21 +203,19 @@ function calcularComponenteResistivo() {
 
   let textoInterpretacion = "";
 
-  // Interpretación básica (no rígida)
   if (componenteResistivo <= 5) {
     textoInterpretacion =
-      "Componente resistivo dentro de rango esperado <5cmshwo.";
+      "Componente resistivo dentro de rango esperado (<5 cmH₂O).";
   } else if (componenteResistivo <= 10) {
     textoInterpretacion =
-      "Componente resistivo discretamente aumentado 5-10 cmsh2o. Interpretar según flujo.";
+      "Componente resistivo discretamente aumentado (5–10 cmH₂O). Interpretar según flujo.";
   } else {
     textoInterpretacion =
-      "Componente resistivo elevado >10 cmsh2o. Puede sugerir aumento de resistencia o flujo alto.";
+      "Componente resistivo elevado (>10 cmH₂O). Puede sugerir aumento de resistencia o flujo alto.";
   }
 
-  // Si hay flujo → convertir y calcular Raw
   if (!isNaN(flujoMin) && flujoMin > 0) {
-    const flujoSeg = flujoMin / 60; // 🔥 conversión automática
+    const flujoSeg = flujoMin / 60;
     const raw = componenteResistivo / flujoSeg;
 
     textoResultado += `
@@ -224,16 +223,15 @@ function calcularComponenteResistivo() {
       <br>Resistencia (Raw): <b>${raw.toFixed(1)} cmH₂O/L/s</b>
     `;
 
-    // Interpretación basada en evidencia (Raw)
     if (raw < 10) {
       textoInterpretacion +=
-        " Resistencia de la vía aérea dentro de rango esperado. 5-10 cmsh2o/l/seg";
+        " Resistencia de la vía aérea dentro de rango esperado (5–10 cmH₂O/L/s).";
     } else if (raw <= 15) {
       textoInterpretacion +=
-        " Resistencia moderadamente aumentada 10-15 cmsh2o/l/seg.";
+        " Resistencia moderadamente aumentada (10–15 cmH₂O/L/s).";
     } else {
       textoInterpretacion +=
-        " Resistencia elevada, sugerente de obstrucción significativa >15 cmsh2o/l/seg(broncoespasmo, secreciones, tubo acodado).";
+        " Resistencia elevada, sugerente de obstrucción significativa (>15 cmH₂O/L/s: broncoespasmo, secreciones, tubo acodado).";
     }
   } else {
     textoInterpretacion +=
@@ -245,15 +243,8 @@ function calcularComponenteResistivo() {
 }
 
 /* =========================================================
-   EXPOSE GLOBAL (por onclick inline)
-========================================================= */
-window.calcularPesoIdeal = calcularPesoIdeal;
-window.ajustarPCO2 = ajustarPCO2;
-window.calcularDeltaP = calcularDeltaP;
-
-/* =========================
    TOGGLE P0.1 Y POCC
-========================= */
+========================================================= */
 function toggleTablasDriveRespiratorio() {
   const box = document.getElementById("contenidoTablasDriveRespiratorio");
   const btn = document.querySelector("#tablas-drive-respiratorio .toggle-btn");
@@ -271,15 +262,9 @@ function toggleTablasDriveRespiratorio() {
   btn.setAttribute("aria-expanded", abierto ? "true" : "false");
 }
 
-window.toggleTablasDriveRespiratorio = toggleTablasDriveRespiratorio;
-
-
-
-document.addEventListener("DOMContentLoaded", function () {
-  const btn = document.getElementById("ptp-btn");
-  btn.addEventListener("click", calcularTranspulmonar);
-});
-
+/* =========================================================
+   PRESIÓN TRANSPULMONAR (MEDICIONES DINÁMICAS)
+========================================================= */
 function obtenerNumero(id) {
   const campo = document.getElementById(id);
 
@@ -356,3 +341,12 @@ function calcularTranspulmonar() {
   document.getElementById("ptp-lung-component").textContent = lungComponent.toFixed(1);
   document.getElementById("ptp-chest-component").textContent = chestComponent.toFixed(1);
 }
+
+/* =========================================================
+   EXPOSE GLOBAL (por onclick inline)
+========================================================= */
+window.calcularPesoIdeal = calcularPesoIdeal;
+window.ajustarPCO2 = ajustarPCO2;
+window.calcularDeltaP = calcularDeltaP;
+window.calcularComponenteResistivo = calcularComponenteResistivo;
+window.toggleTablasDriveRespiratorio = toggleTablasDriveRespiratorio;
