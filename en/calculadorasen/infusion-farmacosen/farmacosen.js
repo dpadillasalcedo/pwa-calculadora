@@ -1,12 +1,7 @@
-// =========================================================
-// VANCOMICINA EN INFUSIÓN CONTINUA (24 h)
-// =========================================================
-// eGFR = 186.2 * (Cr^-1.154) * (Edad^-0.203) * sexoFactor
-// sexoFactor = 1 (v) | 0.742 (m)
-// CLvanco = 0.029 * eGFR + 0.94
-// Mantenimiento (g/24h) = CLvanco * Meta(mg/L) * 24 / 1000
-// Carga (g) = Peso * 25 / 1000 (máx 2 g)
-// =========================================================
+/* =========================================================
+   Vancomycin Continuous Infusion & Beta-Lactams - EN Script
+   Critical Care Tools
+========================================================= */
 
 function round(n, d = 2) {
   if (!Number.isFinite(n)) return "—";
@@ -37,7 +32,6 @@ function validarInputs({ cr, edad, sexo, meta, peso }) {
 }
 
 function calcular() {
-
   const cr = parseFloat(document.getElementById("cr")?.value);
   const edad = parseFloat(document.getElementById("edad")?.value);
   const sexo = document.getElementById("sexo")?.value;
@@ -52,36 +46,36 @@ function calcular() {
   const resNotas = document.getElementById("res-notas");
 
   hide(errores);
-  [resEgfr, resCl, resMant, resCarga, resNotas].forEach(el => {
+  [resEgfr, resCl, resMant, resCarga, resNotas].forEach((el) => {
     if (el) el.textContent = "";
   });
 
   const errs = validarInputs({ cr, edad, sexo, meta, peso });
   if (errs.length) {
-    show(errores, `<strong>Please review:</strong><br>${errs.map(e => `• ${e}`).join("<br>")}`);
+    show(errores, `<strong>Please review:</strong><br>${errs.map((e) => `• ${e}`).join("<br>")}`);
     return;
   }
 
   const sexoFactor = sexo === "v" ? 1 : 0.742;
-
   const egfr = 186.2 * Math.pow(cr, -1.154) * Math.pow(edad, -0.203) * sexoFactor;
   const clVanco = 0.029 * egfr + 0.94;
-  const mantG24 = clVanco * meta * 24 / 1000;
+  const mantG24 = (clVanco * meta * 24) / 1000;
 
-  const cargaTeorica = peso * 25 / 1000;
+  const cargaTeorica = (peso * 25) / 1000;
   const cargaFinal = Math.min(cargaTeorica, 2);
 
-  resEgfr.innerHTML =
-    `Estimated eGFR (MDRD): <strong>${round(egfr, 1)}</strong> mL/min/1.73m²`;
-
-  resCl.innerHTML =
-    `Estimated Vancomycin Clearance: <strong>${round(clVanco, 2)}</strong> L/h`;
-
-  resMant.innerHTML =
-    `Maintenance Dose (24h infusion): <strong>${round(mantG24, 2)}</strong> g/24 h`;
-
-  resCarga.innerHTML =
-    `Loading Dose (25 mg/kg): <strong>${round(cargaFinal, 2)}</strong> g`;
+  if (resEgfr) {
+    resEgfr.innerHTML = `Estimated eGFR (MDRD): <strong>${round(egfr, 1)}</strong> mL/min/1.73m²`;
+  }
+  if (resCl) {
+    resCl.innerHTML = `Estimated Vancomycin Clearance: <strong>${round(clVanco, 2)}</strong> L/h`;
+  }
+  if (resMant) {
+    resMant.innerHTML = `Maintenance Dose (24h infusion): <strong>${round(mantG24, 2)}</strong> g/24 h`;
+  }
+  if (resCarga) {
+    resCarga.innerHTML = `Loading Dose (25 mg/kg): <strong>${round(cargaFinal, 2)}</strong> g`;
+  }
 
   const notas = [];
   if (cargaTeorica > 2) {
@@ -89,20 +83,22 @@ function calcular() {
   }
   notas.push("Interpret together with therapeutic drug monitoring and dynamic renal function.");
 
-  resNotas.innerHTML = notas.join("<br>");
+  if (resNotas) {
+    resNotas.innerHTML = notas.join("<br>");
+  }
 
-  // GA EVENT (no consent logic here)
   if (typeof gtag === "function") {
     gtag("event", "vancomycin_calculated", {
       event_category: "pharmacology_module",
       event_label: "continuous_infusion_vanco",
-      language: "en"
+      language: "en",
+      transport_type: "beacon"
     });
   }
 }
 
 function limpiar() {
-  ["cr", "edad", "meta", "peso"].forEach(id => {
+  ["cr", "edad", "meta", "peso"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.value = "";
   });
@@ -112,14 +108,79 @@ function limpiar() {
 
   hide(document.getElementById("errores"));
 
-  ["res-egfr","res-cl","res-mant","res-carga","res-notas"].forEach(id => {
+  ["res-egfr", "res-cl", "res-mant", "res-carga", "res-notas"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.textContent = "";
   });
 }
 
-// INIT
+/* =========================================================
+   BETA-LACTAMS TABLE FILTER & SEARCH
+========================================================= */
+function initBetaLactamsTable() {
+  const searchInput = document.getElementById("buscarAntibiotico");
+  const btnTodos = document.getElementById("btnTodos");
+  const btnIC = document.getElementById("btnIC");
+  const counterEl = document.getElementById("contadorResultados");
+  const rows = Array.from(document.querySelectorAll("#tablaBetalactamicos tbody tr"));
+
+  if (!rows.length) return;
+
+  let onlyIC = false;
+
+  function applyFilter() {
+    const query = (searchInput?.value || "").trim().toLowerCase();
+    let visibleCount = 0;
+
+    rows.forEach((row) => {
+      const drugData = (row.getAttribute("data-antibiotico") || "").toLowerCase();
+      const rowText = (row.textContent || "").toLowerCase();
+      const admitsIC = row.getAttribute("data-ic") === "si";
+
+      const matchesQuery = !query || drugData.includes(query) || rowText.includes(query);
+      const matchesIC = !onlyIC || admitsIC;
+
+      const isVisible = matchesQuery && matchesIC;
+      row.style.display = isVisible ? "" : "none";
+      if (isVisible) visibleCount += 1;
+    });
+
+    if (counterEl) {
+      const filterLabel = onlyIC ? " (continuous infusion eligible)" : "";
+      counterEl.textContent = `Showing ${visibleCount} of ${rows.length} beta-lactams${filterLabel}.`;
+    }
+  }
+
+  searchInput?.addEventListener("input", applyFilter);
+
+  btnTodos?.addEventListener("click", () => {
+    onlyIC = false;
+    btnTodos.classList.add("active");
+    btnTodos.setAttribute("aria-pressed", "true");
+    btnIC?.classList.remove("active");
+    btnIC?.setAttribute("aria-pressed", "false");
+    applyFilter();
+  });
+
+  btnIC?.addEventListener("click", () => {
+    onlyIC = true;
+    btnIC.classList.add("active");
+    btnIC.setAttribute("aria-pressed", "true");
+    btnTodos?.classList.remove("active");
+    btnTodos?.setAttribute("aria-pressed", "false");
+    applyFilter();
+  });
+
+  applyFilter();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  const yearEl = document.getElementById("year");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+
   document.getElementById("btnCalcular")?.addEventListener("click", calcular);
   document.getElementById("btnLimpiar")?.addEventListener("click", limpiar);
+  initBetaLactamsTable();
 });
