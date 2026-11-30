@@ -39,7 +39,7 @@ function calcularGCEco() {
     "resultadoGCEco",
     `
     <strong>GC:</strong> ${gc.toFixed(2)} L/min<br>
-    <strong>GC +15% (respondedor):</strong> ${gc15.toFixed(2)} L/min
+    <strong>GC +10% (respondedor):</strong> ${gc15.toFixed(2)} L/min
     `
   );
 
@@ -48,7 +48,7 @@ function calcularGCEco() {
     `
     ${interp} (${normal}).<br>
     Se considera <strong>respondedor</strong> si el GC alcanza o supera
-    <strong>${gc15.toFixed(2)} L/min</strong>.
+    <strong>${gc10.toFixed(2)} L/min</strong>.
     `
   );
 }
