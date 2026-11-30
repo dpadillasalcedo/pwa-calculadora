@@ -1,8 +1,8 @@
-console.log("hemodinamicoen.js loaded successfully");
+/* =========================================================
+   Hemodynamic Monitoring - EN Script
+   Critical Care Tools
+========================================================= */
 
-/* =========================
-   HELPERS
-========================= */
 function getNum(id) {
   const el = document.getElementById(id);
   if (!el) return null;
@@ -42,6 +42,11 @@ function showError(resultId, noteId, message) {
    INITIAL CLEANUP
 ========================= */
 document.addEventListener("DOMContentLoaded", () => {
+  const yearEl = document.getElementById("year");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+
   [
     "resultadoGCEco",
     "interpretacionGCEco",
@@ -97,19 +102,15 @@ function calculateEchoCO() {
 
   setHTML(
     "resultadoGCEco",
-    `
-    <strong>CO:</strong> ${co.toFixed(2)} L/min<br>
-    <strong>CO +15% (fluid responder threshold):</strong> ${co15.toFixed(2)} L/min
-    `
+    `<strong>CO:</strong> ${co.toFixed(2)} L/min<br>` +
+    `<strong>CO +15% (fluid responder threshold):</strong> ${co15.toFixed(2)} L/min`
   );
 
   setHTML(
     "interpretacionGCEco",
-    `
-    ${interpretation} (Normal range: 4–6 L/min).<br>
-    A patient may be considered a <strong>fluid responder</strong> if cardiac output increases by at least
-    <strong>15%</strong>, reaching <strong>${co15.toFixed(2)} L/min</strong>.
-    `
+    `${interpretation} (Normal range: 4–6 L/min).<br>` +
+    `A patient may be considered a <strong>fluid responder</strong> if cardiac output increases by at least ` +
+    `<strong>15%</strong>, reaching <strong>${co15.toFixed(2)} L/min</strong>.`
   );
 
   setResultState("resultadoGCEco", resultClass);
@@ -234,15 +235,13 @@ function calculateOxygenation() {
 
   setHTML(
     "resultadoOxigenacionDetalle",
-    `
-    <ul>
+    `<ul>
       <li><strong>CaO₂:</strong> ${CaO2.toFixed(2)} mL/dL</li>
       <li><strong>CvO₂:</strong> ${CvO2.toFixed(2)} mL/dL</li>
       <li><strong>DO₂:</strong> ${DO2.toFixed(0)} mL/min (900–1100) → ${interpDO2}</li>
       <li><strong>VO₂:</strong> ${VO2.toFixed(0)} mL/min (200–250) → ${interpVO2}</li>
       <li><strong>ERO₂:</strong> ${ERO2.toFixed(1)} % (25–30) → ${interpERO2}</li>
-    </ul>
-    `
+    </ul>`
   );
 
   setResultState("resultadoOxigenacionDetalle", resultClass);
@@ -290,9 +289,6 @@ function calculateSVR() {
   setResultState("resultadoRVS", resultClass);
 }
 
-/* =========================
-   OPTIONAL RESET
-========================= */
 function resetHemodynamicCalculators() {
   const ids = [
     "eco_dtsvi", "eco_vti", "eco_fc",
@@ -324,9 +320,6 @@ function resetHemodynamicCalculators() {
   ].forEach((id) => setResultState(id, ""));
 }
 
-/* =========================
-   COMPATIBILITY ALIASES
-========================= */
 window.calculateEchoCO = calculateEchoCO;
 window.calculateFS = calculateFS;
 window.calculateOxygenation = calculateOxygenation;
