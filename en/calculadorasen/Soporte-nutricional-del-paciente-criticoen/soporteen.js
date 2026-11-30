@@ -1,108 +1,7 @@
-/* =========================
-   DAILY CALORIC REQUIREMENT
-========================= */
-
-function calculateIndirectCalorimetry() {
-  const vo2 = validNumber($("vo2IC").value);
-  const vco2 = validNumber($("vco2IC").value);
-
-  if (!vo2 || !vco2) {
-    $("kcalIC").textContent = "—";
-    return;
-  }
-
-  const kcalDay = ((3.941 * vo2) + (1.106 * vco2)) * 1440;
-
-  $("kcalIC").textContent =
-    `${round10(kcalDay)} kcal/day`;
-}
-
-function oxygenContent(hb, saturation, po2) {
-  return (1.34 * hb * saturation) + (0.0031 * po2);
-}
-
-function calculateFick() {
-  const gc = validNumber($("gcFick").value);
-  const hb = validNumber($("hbFick").value);
-  const sao2 = validNumber($("sao2Fick").value);
-  const svo2 = validNumber($("svo2Fick").value);
-  const pao2 = validNumber($("pao2Fick").value);
-  const pvo2 = validNumber($("pvo2Fick").value);
-  const rq = validNumber($("rqFick").value) || 0.85;
-
-  if (!gc || !hb || !sao2 || !svo2 || !pao2 || !pvo2) {
-    $("vo2FickResult").textContent = "—";
-    $("kcalFick").textContent = "—";
-    return;
-  }
-
-  const caO2 = oxygenContent(hb, sao2 / 100, pao2);
-  const cvO2 = oxygenContent(hb, svo2 / 100, pvo2);
-
-  const vo2MlMin = gc * (caO2 - cvO2) * 10;
-  const vo2LMin = vo2MlMin / 1000;
-  const vco2LMin = vo2LMin * rq;
-
-  const kcalDay =
-    ((3.941 * vo2LMin) + (1.106 * vco2LMin)) * 1440;
-
-  $("vo2FickResult").textContent =
-    `Estimated VO₂: ${round0(vo2MlMin)} ml/min`;
-
-  $("kcalFick").textContent =
-    `${round10(kcalDay)} kcal/day`;
-}
-
-function calculatePredictiveCalories() {
-  const peso = validNumber($("pesoPredictivo").value);
-
-  if (!peso) {
-    $("kcal20").textContent = "—";
-    $("kcal25").textContent = "—";
-    $("kcal30").textContent = "—";
-    return;
-  }
-
-  $("kcal20").textContent =
-    `20 kcal/kg: ${round10(peso * 20)} kcal/day`;
-
-  $("kcal25").textContent =
-    `25 kcal/kg: ${round10(peso * 25)} kcal/day`;
-
-  $("kcal30").textContent =
-    `30 kcal/kg: ${round10(peso * 30)} kcal/day`;
-}
-
-function runCalorieRequirementCalculation() {
-  calculateIndirectCalorimetry();
-  calculateFick();
-  calculatePredictiveCalories();
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  [
-    "vo2IC",
-    "vco2IC",
-    "gcFick",
-    "hbFick",
-    "sao2Fick",
-    "svo2Fick",
-    "pao2Fick",
-    "pvo2Fick",
-    "rqFick",
-    "pesoPredictivo"
-  ].forEach(id => {
-    const el = $(id);
-    if (el) {
-      el.addEventListener("input", runCalorieRequirementCalculation);
-    }
-  });
-});
-
-
-/* =========================
-   CriticalCareTools – Enteral Nutrition
-========================= */
+/* ==========================================
+   Nutritional Support - EN Script
+   Critical Care Tools
+========================================== */
 
 const ENTERALES = [
   { nombre: "Yeviti", kcalMl: 1.0, protMl: 0.04 },
@@ -115,24 +14,110 @@ const ENTERALES = [
   { nombre: "Glucerna 1.5", kcalMl: 1.5, protMl: 0.0825 }
 ];
 
-const $ = id => document.getElementById(id);
+const $ = (id) => document.getElementById(id);
 
-const round0 = value => Math.round(value);
-const round10 = value => Math.round(value / 10) * 10;
+const round0 = (value) => Math.round(value);
+const round10 = (value) => Math.round(value / 10) * 10;
 
 function validNumber(value) {
   const n = Number(value);
   return Number.isFinite(n) && n > 0 ? n : null;
 }
 
-function clearResults() {
-  $("kcalMin").textContent = "—";
-  $("kcalMax").textContent = "—";
-  $("protMin").textContent = "—";
-  $("protMax").textContent = "—";
+/* =========================
+   DAILY CALORIC REQUIREMENT
+========================= */
+function calculateIndirectCalorimetry() {
+  const vo2El = $("vo2IC");
+  const vco2El = $("vco2IC");
+  const outEl = $("kcalIC");
+  if (!vo2El || !vco2El || !outEl) return;
 
-  $("resultadosEnterales").innerHTML =
-    "Enter ideal body weight to calculate.";
+  const vo2 = validNumber(vo2El.value);
+  const vco2 = validNumber(vco2El.value);
+
+  if (!vo2 || !vco2) {
+    outEl.textContent = "—";
+    return;
+  }
+
+  const kcalDay = ((3.941 * vo2) + (1.106 * vco2)) * 1440;
+  outEl.textContent = `${round10(kcalDay)} kcal/day`;
+}
+
+function oxygenContent(hb, saturation, po2) {
+  return (1.34 * hb * saturation) + (0.0031 * po2);
+}
+
+function calculateFick() {
+  const vo2Out = $("vo2FickResult");
+  const kcalOut = $("kcalFick");
+  if (!vo2Out || !kcalOut) return;
+
+  const gc = validNumber($("gcFick")?.value);
+  const hb = validNumber($("hbFick")?.value);
+  const sao2 = validNumber($("sao2Fick")?.value);
+  const svo2 = validNumber($("svo2Fick")?.value);
+  const pao2 = validNumber($("pao2Fick")?.value);
+  const pvo2 = validNumber($("pvo2Fick")?.value);
+  const rq = validNumber($("rqFick")?.value) || 0.85;
+
+  if (!gc || !hb || !sao2 || !svo2 || !pao2 || !pvo2) {
+    vo2Out.textContent = "—";
+    kcalOut.textContent = "—";
+    return;
+  }
+
+  const caO2 = oxygenContent(hb, sao2 / 100, pao2);
+  const cvO2 = oxygenContent(hb, svo2 / 100, pvo2);
+
+  const vo2MlMin = gc * (caO2 - cvO2) * 10;
+  const vo2LMin = vo2MlMin / 1000;
+  const vco2LMin = vo2LMin * rq;
+
+  const kcalDay = ((3.941 * vo2LMin) + (1.106 * vco2LMin)) * 1440;
+
+  vo2Out.textContent = `Estimated VO₂: ${round0(vo2MlMin)} ml/min`;
+  kcalOut.textContent = `${round10(kcalDay)} kcal/day`;
+}
+
+function calculatePredictiveCalories() {
+  const peso = validNumber($("pesoPredictivo")?.value);
+  const k20 = $("kcal20");
+  const k25 = $("kcal25");
+  const k30 = $("kcal30");
+  if (!k20 || !k25 || !k30) return;
+
+  if (!peso) {
+    k20.textContent = "—";
+    k25.textContent = "—";
+    k30.textContent = "—";
+    return;
+  }
+
+  k20.textContent = `20 kcal/kg: ${round10(peso * 20)} kcal/day`;
+  k25.textContent = `25 kcal/kg: ${round10(peso * 25)} kcal/day`;
+  k30.textContent = `30 kcal/kg: ${round10(peso * 30)} kcal/day`;
+}
+
+function runCalorieRequirementCalculation() {
+  calculateIndirectCalorimetry();
+  calculateFick();
+  calculatePredictiveCalories();
+}
+
+/* =========================
+   ENTERAL NUTRITION
+========================= */
+function clearResults() {
+  if ($("kcalMin")) $("kcalMin").textContent = "—";
+  if ($("kcalMax")) $("kcalMax").textContent = "—";
+  if ($("protMin")) $("protMin").textContent = "—";
+  if ($("protMax")) $("protMax").textContent = "—";
+
+  if ($("resultadosEnterales")) {
+    $("resultadosEnterales").innerHTML = "Enter ideal body weight to calculate.";
+  }
 }
 
 function calcularRequerimientos(peso) {
@@ -160,12 +145,7 @@ function crearOpcionSimple(formula, targetKcal, req) {
     deficitRestriccion: Math.max(0, req.protRestriccion - proteina),
     excesoProt: Math.max(0, proteina - req.protMax),
     dentroRango: proteina >= req.protMin && proteina <= req.protMax,
-    formulas: [
-      {
-        nombre: formula.nombre,
-        volumen
-      }
-    ]
+    formulas: [{ nombre: formula.nombre, volumen }]
   };
 }
 
@@ -176,10 +156,7 @@ function crearOpcionCombinada(f1, f2, targetKcal, req, proporcion1) {
   const vol1 = kcal1 / f1.kcalMl;
   const vol2 = kcal2 / f2.kcalMl;
 
-  const proteina =
-    vol1 * f1.protMl +
-    vol2 * f2.protMl;
-
+  const proteina = (vol1 * f1.protMl) + (vol2 * f2.protMl);
   const volumen = vol1 + vol2;
 
   return {
@@ -194,39 +171,23 @@ function crearOpcionCombinada(f1, f2, targetKcal, req, proporcion1) {
     excesoProt: Math.max(0, proteina - req.protMax),
     dentroRango: proteina >= req.protMin && proteina <= req.protMax,
     formulas: [
-      {
-        nombre: f1.nombre,
-        volumen: vol1
-      },
-      {
-        nombre: f2.nombre,
-        volumen: vol2
-      }
+      { nombre: f1.nombre, volumen: vol1 },
+      { nombre: f2.nombre, volumen: vol2 }
     ]
   };
 }
 
 function generarOpciones(formulas, targetKcal, req) {
-  let opciones = [];
+  const opciones = [];
 
-  formulas.forEach(formula => {
-    opciones.push(
-      crearOpcionSimple(formula, targetKcal, req)
-    );
+  formulas.forEach((formula) => {
+    opciones.push(crearOpcionSimple(formula, targetKcal, req));
   });
 
   for (let i = 0; i < formulas.length; i++) {
     for (let j = i + 1; j < formulas.length; j++) {
-      [0.25, 0.5, 0.75].forEach(proporcion => {
-        opciones.push(
-          crearOpcionCombinada(
-            formulas[i],
-            formulas[j],
-            targetKcal,
-            req,
-            proporcion
-          )
-        );
+      [0.25, 0.5, 0.75].forEach((proporcion) => {
+        opciones.push(crearOpcionCombinada(formulas[i], formulas[j], targetKcal, req, proporcion));
       });
     }
   }
@@ -235,57 +196,38 @@ function generarOpciones(formulas, targetKcal, req) {
 }
 
 function calcularOpcionesEnterales(req) {
-  const restriccionVolumen =
-    $("restriccionVolumen")?.checked || false;
-
+  const restriccionVolumen = $("restriccionVolumen")?.checked || false;
   const targetKcal = req.kcalMax;
 
-  let formulasDisponibles = ENTERALES;
+  const formulasDisponibles = restriccionVolumen
+    ? ENTERALES.filter((formula) => formula.protMl >= 0.075)
+    : ENTERALES;
 
-  if (restriccionVolumen) {
-    formulasDisponibles = ENTERALES.filter(formula =>
-      formula.protMl >= 0.075
-    );
-  }
-
-  let opciones =
-    generarOpciones(
-      formulasDisponibles,
-      targetKcal,
-      req
-    );
+  const opciones = generarOpciones(formulasDisponibles, targetKcal, req);
 
   opciones.sort((a, b) => {
     if (restriccionVolumen) {
-      const aCumpleMin =
-        a.proteina >= req.protRestriccion;
-
-      const bCumpleMin =
-        b.proteina >= req.protRestriccion;
+      const aCumpleMin = a.proteina >= req.protRestriccion;
+      const bCumpleMin = b.proteina >= req.protRestriccion;
 
       if (aCumpleMin !== bCumpleMin) {
         return aCumpleMin ? -1 : 1;
       }
-
       if (a.volumen !== b.volumen) {
         return a.volumen - b.volumen;
       }
-
       return b.proteina - a.proteina;
     }
 
     if (a.dentroRango !== b.dentroRango) {
       return a.dentroRango ? -1 : 1;
     }
-
     if (a.deficitMin !== b.deficitMin) {
       return a.deficitMin - b.deficitMin;
     }
-
     if (a.excesoProt !== b.excesoProt) {
       return a.excesoProt - b.excesoProt;
     }
-
     return a.volumen - b.volumen;
   });
 
@@ -298,8 +240,10 @@ function calcularOpcionesEnterales(req) {
 }
 
 function renderOpciones(data) {
-  const mejores = data.opciones.slice(0, 5);
+  const container = $("resultadosEnterales");
+  if (!container) return;
 
+  const mejores = data.opciones.slice(0, 5);
   let html = "";
 
   mejores.forEach((opcion, index) => {
@@ -317,7 +261,7 @@ function renderOpciones(data) {
         : `<span class="badge-alt">Alternative</span>`;
 
     const detalleFormulas = opcion.formulas
-      .map(formula => `${formula.nombre}: ${round0(formula.volumen)} ml/day`)
+      .map((formula) => `${formula.nombre}: ${round0(formula.volumen)} ml/day`)
       .join("<br>");
 
     html += `
@@ -340,11 +284,11 @@ function renderOpciones(data) {
     `;
   });
 
-  $("resultadosEnterales").innerHTML = html;
+  container.innerHTML = html;
 }
 
 function runCalculation() {
-  const pesoIdeal = validNumber($("pesoIdeal").value);
+  const pesoIdeal = validNumber($("pesoIdeal")?.value);
 
   if (!pesoIdeal) {
     clearResults();
@@ -353,16 +297,39 @@ function runCalculation() {
 
   const req = calcularRequerimientos(pesoIdeal);
 
-  $("kcalMin").textContent = `${req.kcalMin} kcal/day`;
-  $("kcalMax").textContent = `${req.kcalMax} kcal/day`;
-
-  $("protMin").textContent = `${req.protMin} g/day`;
-  $("protMax").textContent = `${req.protMax} g/day`;
+  if ($("kcalMin")) $("kcalMin").textContent = `${req.kcalMin} kcal/day`;
+  if ($("kcalMax")) $("kcalMax").textContent = `${req.kcalMax} kcal/day`;
+  if ($("protMin")) $("protMin").textContent = `${req.protMin} g/day`;
+  if ($("protMax")) $("protMax").textContent = `${req.protMax} g/day`;
 
   const data = calcularOpcionesEnterales(req);
-
   renderOpciones(data);
 }
 
-$("pesoIdeal").addEventListener("input", runCalculation);
-$("restriccionVolumen").addEventListener("change", runCalculation);
+document.addEventListener("DOMContentLoaded", () => {
+  const yearEl = $("year");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  [
+    "vo2IC",
+    "vco2IC",
+    "gcFick",
+    "hbFick",
+    "sao2Fick",
+    "svo2Fick",
+    "pao2Fick",
+    "pvo2Fick",
+    "rqFick",
+    "pesoPredictivo"
+  ].forEach((id) => {
+    const el = $(id);
+    if (el) {
+      el.addEventListener("input", runCalorieRequirementCalculation);
+    }
+  });
+
+  $("pesoIdeal")?.addEventListener("input", runCalculation);
+  $("restriccionVolumen")?.addEventListener("change", runCalculation);
+});
