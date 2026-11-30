@@ -1,8 +1,8 @@
-console.log("ventilationen.js loaded successfully");
-
 /* =========================================================
-   HELPERS
+   Mechanical Ventilation - EN Script
+   Critical Care Tools
 ========================================================= */
+
 function setHTML(id, html) {
   const el = document.getElementById(id);
   if (el) el.innerHTML = html;
@@ -15,10 +15,12 @@ function numVal(id) {
   return Number.isFinite(v) ? v : null;
 }
 
-/* =========================================================
-   INIT
-========================================================= */
 document.addEventListener("DOMContentLoaded", () => {
+  const yearEl = document.getElementById("year");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+
   setHTML("resultadoPeso", "");
   setHTML("resultadoPCO2", "");
   setHTML("resultadoPCO2Detalle", "");
@@ -95,144 +97,138 @@ function adjustPCO2() {
     `<strong>Target minute ventilation:</strong> ${minuteVentTarget.toFixed(2)} L/min`
   );
 
-  let detail = `<strong>Applied ratio:</strong> ${ratio.toFixed(2)}×<br>
-                <strong>Current minute ventilation:</strong> ${minuteVentCurrent.toFixed(2)} L/min<br>
-                <strong>Target minute ventilation:</strong> ${minuteVentTarget.toFixed(2)} L/min<br>`;
+  let detail =
+    `<strong>Applied ratio:</strong> ${ratio.toFixed(2)}×<br>` +
+    `<strong>Current minute ventilation:</strong> ${minuteVentCurrent.toFixed(2)} L/min<br>` +
+    `<strong>Target minute ventilation:</strong> ${minuteVentTarget.toFixed(2)} L/min<br>`;
 
   if (rr !== null && rr > 0) {
     const rrTarget = rr * ratio;
     detail += `• <strong>Suggested RR</strong> (if VT is kept constant): ${rrTarget.toFixed(0)} breaths/min<br>`;
-    detail += `• <strong>Increase in RR</strong>: ${(rrTarget - rr).toFixed(0)} breaths/min<br>`;
+    detail += `• <strong>Change in RR</strong>: ${(rrTarget - rr).toFixed(0)} breaths/min<br>`;
   }
 
   if (vt !== null && vt > 0) {
     const vtMax = vt * ratio;
-    detail += `• <strong>Estimated maximum VT</strong> (if RR is kept constant): ${vtMax.toFixed(0)} mL<br>`;
-    detail += `• <strong>Increase in VT</strong>: ${(vtMax - vt).toFixed(0)} mL<br>`;
+    detail += `• <strong>Estimated VT</strong> (if RR is kept constant): ${vtMax.toFixed(0)} mL<br>`;
+    detail += `• <strong>Change in VT</strong>: ${(vtMax - vt).toFixed(0)} mL<br>`;
   }
 
-  detail += `<em>Note: adjust while prioritizing lung safety (protective VT, plateau pressure, ΔP, etc.).</em>`;
+  detail += `<em>Note: adjust while prioritizing lung protection (protective VT, plateau pressure, ΔP, and auto-PEEP avoidance).</em>`;
 
   setHTML("resultadoPCO2Detalle", detail);
 }
 
+/* =========================================================
+   DRIVING PRESSURE & COMPLIANCE
+========================================================= */
 function calculateDeltaP() {
-  const pplat = parseFloat(document.getElementById("pplat").value);
-  const peep = parseFloat(document.getElementById("peep").value);
-  const vt = parseFloat(document.getElementById("vt").value);
+  const pplat = numVal("pplat");
+  const peep = numVal("peep");
+  const vt = numVal("vt");
 
-  if (isNaN(pplat) || isNaN(peep) || isNaN(vt)) {
-    document.getElementById("resultadoDeltaP").innerHTML = "⚠️ Complete all fields";
-    document.getElementById("interpretacionDeltaP").innerHTML = "";
+  if (pplat === null || peep === null || vt === null) {
+    setHTML("resultadoDeltaP", "⚠️ Complete all fields.");
+    setHTML("interpretacionDeltaP", "");
     return;
   }
 
   const deltaP = pplat - peep;
 
   if (deltaP <= 0) {
-    document.getElementById("resultadoDeltaP").innerHTML = "⚠️ Invalid ΔP";
-    document.getElementById("interpretacionDeltaP").innerHTML = "";
+    setHTML("resultadoDeltaP", "⚠️ Invalid ΔP (Plateau pressure must exceed PEEP).");
+    setHTML("interpretacionDeltaP", "");
     return;
   }
 
   const compliance = vt / deltaP;
 
-  document.getElementById("resultadoDeltaP").innerHTML = `
-    ΔP: <b>${deltaP.toFixed(1)} cmH₂O</b><br>
-    Compliance: <b>${compliance.toFixed(1)} mL/cmH₂O</b>
-  `;
+  setHTML(
+    "resultadoDeltaP",
+    `ΔP: <b>${deltaP.toFixed(1)} cmH₂O</b><br>
+     Respiratory system compliance (C<sub>rs</sub>): <b>${compliance.toFixed(1)} mL/cmH₂O</b>`
+  );
 
   let interpretation = "";
-
   if (deltaP <= 15) {
-    interpretation += "ΔP within protective range. ";
+    interpretation += "ΔP within protective range (≤ 15 cmH₂O). ";
   } else {
-    interpretation += "Elevated ΔP → increased risk of lung injury. ";
+    interpretation += "Elevated ΔP (> 15 cmH₂O) → increased risk of ventilator-induced lung injury. ";
   }
 
   if (compliance > 50) {
-    interpretation += "Preserved compliance.";
+    interpretation += "Preserved respiratory system compliance.";
   } else if (compliance >= 30) {
-    interpretation += "Moderately reduced compliance.";
+    interpretation += "Moderately reduced respiratory system compliance.";
   } else {
-    interpretation += "Severely reduced compliance (possible ARDS).";
+    interpretation += "Severely reduced respiratory system compliance (evaluate ARDS, chest wall/abdominal load, or atelectasis).";
   }
 
-  document.getElementById("interpretacionDeltaP").innerHTML = interpretation;
+  setHTML("interpretacionDeltaP", interpretation);
 }
 
+/* =========================================================
+   RESISTIVE COMPONENT & RAW
+========================================================= */
 function calculateResistiveComponent() {
-  const ppeak = parseFloat(document.getElementById("ppico").value);
-  const pplat = parseFloat(document.getElementById("pplat_res").value);
-  const flowMin = parseFloat(document.getElementById("flujo_insp").value);
+  const ppeak = numVal("ppico");
+  const pplat = numVal("pplat_res");
+  const flowMin = numVal("flujo_insp");
 
   const result = document.getElementById("resultadoResistivo");
   const interpretation = document.getElementById("interpretacionResistivo");
 
+  if (!result || !interpretation) return;
+
   result.innerHTML = "";
   interpretation.textContent = "";
 
-  if (isNaN(ppeak) || isNaN(pplat)) {
+  if (ppeak === null || pplat === null) {
     result.textContent = "⚠️ Complete Peak Pressure and Plateau Pressure.";
     return;
   }
 
   if (ppeak < pplat) {
-    result.textContent =
-      "⚠️ Peak pressure cannot be lower than plateau pressure.";
+    result.textContent = "⚠️ Peak pressure cannot be lower than plateau pressure.";
     return;
   }
 
   const resistiveComponent = ppeak - pplat;
 
-  let resultText = `
-    Resistive component: <b>${resistiveComponent.toFixed(1)} cmH₂O</b>
-  `;
-
+  let resultText = `Resistive component: <b>${resistiveComponent.toFixed(1)} cmH₂O</b>`;
   let interpretationText = "";
 
   if (resistiveComponent <= 5) {
-    interpretationText =
-      "Resistive component within expected range.";
+    interpretationText = "Resistive component within expected range.";
   } else if (resistiveComponent <= 10) {
-    interpretationText =
-      "Mildly increased resistive component. Interpret according to flow.";
+    interpretationText = "Mildly increased resistive component. Interpret according to inspiratory flow.";
   } else {
-    interpretationText =
-      "Elevated resistive component. May suggest increased resistance or high flow.";
+    interpretationText = "Elevated resistive component. Evaluate airway resistance, secretions, bronchospasm, tube patency, or high flow.";
   }
 
-  if (!isNaN(flowMin) && flowMin > 0) {
+  if (flowMin !== null && flowMin > 0) {
     const flowSec = flowMin / 60;
     const raw = resistiveComponent / flowSec;
 
-    resultText += `
-      <br>Flow: <b>${flowMin.toFixed(1)} L/min</b> (${flowSec.toFixed(2)} L/s)
-      <br>Airway resistance (Raw): <b>${raw.toFixed(1)} cmH₂O/L/s</b>
-    `;
+    resultText +=
+      `<br>Flow: <b>${flowMin.toFixed(1)} L/min</b> (${flowSec.toFixed(2)} L/s)` +
+      `<br>Airway resistance (Raw): <b>${raw.toFixed(1)} cmH₂O/L/s</b>`;
 
     if (raw < 10) {
-      interpretationText +=
-        " Airway resistance within expected range.";
+      interpretationText += " Airway resistance within expected range.";
     } else if (raw <= 15) {
-      interpretationText +=
-        " Moderately increased airway resistance.";
+      interpretationText += " Moderately increased airway resistance.";
     } else {
-      interpretationText +=
-        " Elevated airway resistance, suggesting significant obstruction (bronchospasm, secretions, or kinked tube).";
+      interpretationText += " Elevated airway resistance, suggesting significant obstruction (bronchospasm, secretions, or kinked tube).";
     }
   } else {
-    interpretationText +=
-      " Enter inspiratory flow in L/min to calculate airway resistance (Raw).";
+    interpretationText += " Enter inspiratory flow in L/min to calculate airway resistance (Raw).";
   }
 
   result.innerHTML = resultText;
   interpretation.textContent = interpretationText;
 }
 
-/* =========================================================
-   EXPOSE GLOBAL
-========================================================= */
 window.calculatePBW = calculatePBW;
 window.adjustPCO2 = adjustPCO2;
 window.calculateDeltaP = calculateDeltaP;
