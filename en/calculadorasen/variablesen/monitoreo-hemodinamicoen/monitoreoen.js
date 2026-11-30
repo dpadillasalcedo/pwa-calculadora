@@ -55,25 +55,21 @@ document.addEventListener("DOMContentLoaded", () => {
   [
     "resultadoGCEco",
     "interpretacionGCEco",
-    "resultadoFA",
-    "interpretacionFA",
     "resultadoOxigenacionDetalle",
     "resultadoRVS",
-    "interpretacionRVS",
     "resultado",
     "interpretacionSwan"
   ].forEach(clearHTML);
 
   [
     "resultadoGCEco",
-    "resultadoFA",
     "resultadoOxigenacionDetalle",
     "resultadoRVS"
   ].forEach((id) => setResultState(id, ""));
 });
 
 /* =========================
-   ECHO CARDIAC OUTPUT (VTI)
+   ECHO CARDIAC OUTPUT (VTI) - 10% RESPONDER
 ========================= */
 function calculateEchoCO() {
   const d = getNum("eco_dtsvi");
@@ -81,12 +77,20 @@ function calculateEchoCO() {
   const fc = getNum("eco_fc");
 
   if ([d, vti, fc].includes(null)) {
-    showError("resultadoGCEco", "interpretacionGCEco", "Please enter LVOT diameter, LVOT VTI, and heart rate.");
+    showError(
+      "resultadoGCEco",
+      "interpretacionGCEco",
+      "Please enter LVOT diameter, LVOT VTI, and heart rate."
+    );
     return;
   }
 
   if (d <= 0 || vti <= 0 || fc <= 0) {
-    showError("resultadoGCEco", "interpretacionGCEco", "Values must be greater than 0.");
+    showError(
+      "resultadoGCEco",
+      "interpretacionGCEco",
+      "Values must be greater than 0."
+    );
     return;
   }
 
