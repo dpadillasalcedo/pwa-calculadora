@@ -1,152 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- =========================
-       Cookiebot (ALWAYS FIRST)
-  ========================== -->
-  <script
-    id="Cookiebot"
-    src="https://consent.cookiebot.com/uc.js"
-    data-cbid="501a395d-6225-4f22-a958-ac2d84bdbd7a"
-    data-blockingmode="auto"
-    type="text/javascript">
-  </script>
-
-  <!-- =========================
-       Basic Meta
-  ========================== -->
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="theme-color" content="#102b40">
 
-  <title>Critical Care Tools | Clinical Calculators for Intensive Care</title>
-
+  <title>ICU &amp; Critical Care Calculators | Critical Care Tools</title>
   <meta
     name="description"
-    content="Evidence-based clinical calculators for intensive care: mechanical ventilation, hemodynamic monitoring, severity scores, drug infusion and nutritional support tools."
+    content="Evidence-based clinical calculators for intensive care: physiological variables, mechanical ventilation, acid-base, severity scores, vancomycin, ICU drug formulary, and nutritional support."
   >
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#f8fafc">
+  <meta
+    name="robots"
+    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  >
   <meta name="author" content="Critical Care Tools">
 
-  <!-- =========================
-       Canonical
-  ========================== -->
-  <link rel="canonical" href="https://criticalcaretools.com/en/indexen.html">
+  <!-- Preconnect & Preload -->
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <link rel="preload" href="/en/en.css" as="style">
 
-  <!-- =========================
-       Hreflang
-  ========================== -->
+  <!-- Canonical & Hreflang -->
+  <link rel="canonical" href="https://criticalcaretools.com/en/indexen.html">
   <link rel="alternate" hreflang="en" href="https://criticalcaretools.com/en/indexen.html">
   <link rel="alternate" hreflang="es" href="https://criticalcaretools.com/">
   <link rel="alternate" hreflang="x-default" href="https://criticalcaretools.com/">
 
-  <!-- =========================
-       Open Graph
-  ========================== -->
-  <meta property="og:title" content="Critical Care Tools | Clinical ICU Calculators">
-  <meta
-    property="og:description"
-    content="Clinical decision-support calculators for ICU professionals."
-  >
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://criticalcaretools.com/en/indexen.html">
-  <meta property="og:site_name" content="Critical Care Tools">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://criticalcaretools.com/assets/logo.png">
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-  <!-- =========================
-       Twitter Card
-  ========================== -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Critical Care Tools | Clinical ICU Calculators">
-  <meta
-    name="twitter:description"
-    content="Clinical decision-support calculators for ICU professionals."
-  >
-  <meta name="twitter:image" content="https://criticalcaretools.com/assets/logo.png">
-
-  <meta name="google-adsense-account" content="ca-pub-2985318585101906">
-
-  <!-- =========================
-       Performance
-  ========================== -->
-  <link rel="preconnect" href="https://www.googletagmanager.com">
-  <link rel="preconnect" href="https://consent.cookiebot.com">
-
-  <!-- =========================
-       CSS
-  ========================== -->
-  <link rel="stylesheet" href="/en/en.css">
-
-  <!-- =========================
-       Google Analytics GA4
-  ========================== -->
+  <!-- Google tag (gtag.js) - Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQREHQ56Q4"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){ dataLayer.push(arguments); }
-
+    function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-WQREHQ56Q4', {
-      anonymize_ip: true,
-      send_page_view: true
-    });
+    gtag('config', 'G-WQREHQ56Q4', { send_page_view: true, transport_type: 'beacon' });
   </script>
 
-  <!-- =========================
-       Structured Data
-  ========================== -->
+  <link rel="stylesheet" href="/en/en.css">
+
+  <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "WebSite",
+    "name": "Critical Care Tools",
+    "url": "https://criticalcaretools.com/en/indexen.html",
+    "inLanguage": "en"
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    "name": "ICU and Critical Care Clinical Calculators",
+    "url": "https://criticalcaretools.com/en/indexen.html",
+    "inLanguage": "en",
+    "description": "Evidence-based clinical calculators covering physiological variables, severity scores, drug infusions, ICU drug formulary, and nutritional support for critical care professionals.",
+    "audience": {
+      "@type": "MedicalAudience",
+      "audienceType": "HealthcareProfessional"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Critical Care Tools",
+      "url": "https://criticalcaretools.com/en/indexen.html"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Critical Care Tools",
+    "url": "https://criticalcaretools.com/",
+    "sameAs": [
+      "https://t.me/criticalcaretools"
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Critical care clinical tools",
+    "itemListElement": [
       {
-        "@type": "Organization",
-        "@id": "https://criticalcaretools.com/#organization",
-        "name": "Critical Care Tools",
-        "url": "https://criticalcaretools.com/",
-        "description": "Educational platform providing clinical scoring calculators and decision-support tools for intensive care medicine.",
-        "logo": "https://criticalcaretools.com/assets/logo.png"
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Clinical Variables and ICU Scores",
+        "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/variablesen.html"
       },
       {
-        "@type": "WebSite",
-        "@id": "https://criticalcaretools.com/#website",
-        "url": "https://criticalcaretools.com/",
-        "name": "Critical Care Tools",
-        "inLanguage": ["es", "en"],
-        "publisher": {
-          "@id": "https://criticalcaretools.com/#organization"
-        }
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Vancomycin and Beta-Lactam Infusions",
+        "url": "https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacosen.html"
       },
       {
-        "@type": "SoftwareApplication",
-        "@id": "https://criticalcaretools.com/#app",
-        "name": "Critical Care Tools Clinical Calculators",
-        "applicationCategory": "MedicalApplication",
-        "operatingSystem": "All",
-        "browserRequirements": "Requires JavaScript",
-        "audience": {
-          "@type": "MedicalAudience",
-          "audienceType": "MedicalProfessional"
-        },
-        "about": [
-          {
-            "@type": "MedicalEntity",
-            "name": "Clinical scoring systems in intensive care"
-          },
-          {
-            "@type": "MedicalEntity",
-            "name": "Severity of illness scores"
-          },
-          {
-            "@type": "MedicalEntity",
-            "name": "Neurological assessment scales"
-          }
-        ],
-        "publisher": {
-          "@id": "https://criticalcaretools.com/#organization"
-        }
+        "@type": "ListItem",
+        "position": 3,
+        "name": "ICU Drug Formulary",
+        "url": "https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacotecaen.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Nutritional Support in the ICU",
+        "url": "https://criticalcaretools.com/en/calculadorasen/Soporte-nutricional-del-paciente-criticoen/soporteen.html"
       }
     ]
   }
@@ -157,80 +126,143 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header">
-    <div class="container header-inner">
-      <nav class="language-switcher" aria-label="Language selector">
-        <a href="https://criticalcaretools.com/en/indexen.html" class="active" aria-current="page">EN</a>
-        <span>|</span>
-        <a href="https://criticalcaretools.com/">ES</a>
+    <div class="topbar container">
+      <a class="brand" href="/en/indexen.html" aria-label="Critical Care Tools, home">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Critical Care <strong>Tools</strong></span>
+      </a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="#calculators">Calculators</a>
+        <a href="/en/calculadorasen/infusion-farmacosen/farmacotecaen.html">Drug Formulary</a>
+        <a href="#about">About</a>
+        <span class="language-switcher" aria-label="Language">
+          <a href="/en/indexen.html" lang="en" hreflang="en" class="active" aria-current="page">EN</a>
+          <span aria-hidden="true">/</span>
+          <a href="/" lang="es" hreflang="es">ES</a>
+        </span>
       </nav>
+    </div>
 
-      <div class="hero">
-        <p class="eyebrow">Evidence-based ICU decision support</p>
-        <h1>Critical Care Tools</h1>
+    <div class="hero container">
+      <div class="hero-copy">
+        <span class="eyebrow">EVIDENCE-BASED CLINICAL RESOURCES / ICU</span>
+        <h1>Clinical calculators for intensive care</h1>
         <p class="hero-text">
-          Clinical calculators designed to support intensive care practice with
-          structured, physiology-based tools for everyday bedside decision-making.
+          Decision-support tools for critical care medicine: physiological variables, mechanical
+          ventilation, acid-base balance, severity scores, vancomycin, drug infusions, and
+          nutritional support.
         </p>
+        <a class="hero-button" href="#calculators">
+          Explore calculators <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="hero-graphic" aria-hidden="true">
+        <div class="graphic-label">CRITICAL CARE <span>/ TOOLS</span></div>
+        <svg viewBox="0 0 520 220" fill="none" preserveAspectRatio="xMidYMid meet">
+          <path d="M0 111H127l19-34 27 78 34-117 42 144 29-71h52l20-37 18 37h152" stroke="#5de0d2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M0 111H520" stroke="#ffffff" stroke-opacity=".1" stroke-width="2"/>
+        </svg>
+        <div class="graphic-footer">PHYSIOLOGY · PRECISION · CARE</div>
       </div>
     </div>
   </header>
 
   <main id="main-content" class="container">
-    <section class="intro" aria-labelledby="intro-title">
+    <section id="calculators" class="menu" aria-labelledby="tools-title">
       <div class="section-heading">
-        <h2 id="intro-title">Clinical calculators for intensive care professionals</h2>
-        <p>
-          Explore practical tools for respiratory assessment, drug infusion,
-          nutritional support, and bedside physiological evaluation in critically ill patients.
-        </p>
-      </div>
-    </section>
-
-    <section class="menu" aria-labelledby="tools-title">
-      <div class="section-heading">
-        <h2 id="tools-title">Available tools</h2>
-        <p>
-          Access specialized calculators organized by major ICU care domains.
-        </p>
+        <div>
+          <span class="eyebrow">EXPLORE THE TOOLS</span>
+          <h2 id="tools-title">Choose a clinical domain</h2>
+        </div>
+        <p>Direct access to calculators and reference tools for intensive care practice.</p>
       </div>
 
       <div class="card-grid">
         <article class="tool-card">
           <a href="/en/calculadorasen/variablesen/variablesen.html">
-            <h3>Clinical Variables</h3>
+            <span class="card-number">01 / PHYSIOLOGY &amp; SCORES</span>
+            <h3>Clinical Variables &amp; Scores</h3>
             <p>
-              Assessment of oxygenation, ventilation, perfusion, and oxygen delivery.
+              Ventilation, driving pressure, P0.1, POCC, hemodynamics, acid-base, electrolytes,
+              and severity scores (SOFA-2, SAPS II, APACHE II, GCS, CAM-ICU, NIHSS).
             </p>
-            <span class="card-link">Explore section</span>
+            <span class="card-link">View tools ↗</span>
           </a>
         </article>
 
         <article class="tool-card">
           <a href="/en/calculadorasen/infusion-farmacosen/farmacosen.html">
-            <h3>Drug Infusion Calculators</h3>
+            <span class="card-number">02 / PHARMACOLOGY</span>
+            <h3>Vancomycin &amp; Beta-Lactams</h3>
             <p>
-              Accurate dosing support and vasoactive infusion tools for safer medication management.
+              Continuous infusion vancomycin dosing with renal adjustment and extended or
+              continuous infusion guidance for beta-lactams in the ICU.
             </p>
-            <span class="card-link">Explore section</span>
+            <span class="card-link">View tools ↗</span>
+          </a>
+        </article>
+
+        <article class="tool-card">
+          <a href="/en/calculadorasen/infusion-farmacosen/farmacotecaen.html">
+            <span class="card-number">03 / ICU FORMULARY</span>
+            <h3>ICU Drug Formulary</h3>
+            <p>
+              Dilutions, concentrations, infusion rates, osmotic solutions (3% NaCl, mannitol),
+              and thrombolytics for critical care.
+            </p>
+            <span class="card-link">Explore formulary ↗</span>
           </a>
         </article>
 
         <article class="tool-card">
           <a href="/en/calculadorasen/Soporte-nutricional-del-paciente-criticoen/soporteen.html">
+            <span class="card-number">04 / NUTRITION</span>
             <h3>Nutritional Support</h3>
             <p>
-              Estimation of energy and protein requirements in critically ill patients.
+              Indirect calorimetry, Fick method, predictive equations, enteral options, and
+              compounded parenteral nutrition for critically ill adults.
             </p>
-            <span class="card-link">Explore section</span>
+            <span class="card-link">View tools ↗</span>
           </a>
         </article>
       </div>
     </section>
+
+    <section id="about" class="about-section" aria-labelledby="about-title">
+      <div class="about-grid">
+        <div>
+          <span class="eyebrow">ABOUT THE PLATFORM</span>
+          <h2 id="about-title">Tools for everyday critical care work</h2>
+        </div>
+        <div>
+          <p>
+            <strong>Critical Care Tools</strong> brings together clinical calculators designed for
+            professionals in intensive care, emergency medicine, anesthesia, and related fields,
+            supporting respiratory, hemodynamic, metabolic, nutritional, severity score, and
+            pharmacological evaluations.
+          </p>
+          <p>
+            Content authored and reviewed by a physician trained in Critical Care and Intensive
+            Medicine. <time datetime="2026-11">Last updated: November 2026</time>. Always verify
+            references and institutional protocols.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="notice" aria-label="Usage notice">
+      <span aria-hidden="true">i</span>
+      <p>
+        <strong>Educational and clinical support use.</strong> Calculators do not replace individual
+        patient assessment, clinical judgment, or institutional guidelines.
+      </p>
+    </aside>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© 2026 Critical Care Tools · For educational purposes only.</p>
+      <p>© 2026 Critical Care Tools · Educational and clinical support use only.</p>
 
       <div class="footer-links">
         <a href="/en/referencias-bibliograficasen/referenciasen.html">References</a>
@@ -240,16 +272,11 @@
     </div>
   </footer>
 
+  <script src="/en/en.js" defer></script>
   <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('/sw.js')
-          .then(function (registration) {
-            console.log('Service Worker registered:', registration.scope);
-          })
-          .catch(function (error) {
-            console.log('Service Worker registration failed:', error);
-          });
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/service-worker.js").catch(function () {});
       });
     }
   </script>
