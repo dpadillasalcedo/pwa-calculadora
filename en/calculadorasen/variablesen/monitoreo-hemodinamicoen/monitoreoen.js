@@ -73,98 +73,39 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* =========================
-   CARDIAC OUTPUT BY ECHO (VTI)
+   ECHO CARDIAC OUTPUT (VTI)
 ========================= */
 function calculateEchoCO() {
   const d = getNum("eco_dtsvi");
   const vti = getNum("eco_vti");
-  const hr = getNum("eco_fc");
+  const fc = getNum("eco_fc");
 
-  if ([d, vti, hr].includes(null)) {
-    showError("resultadoGCEco", "interpretacionGCEco", "Please complete all variables.");
-    return;
-  }
+  if ([d, vti, fc].includes(null)) return;
+  if (d <= 0 || vti <= 0 || fc <= 0) return;
 
-  if (d <= 0 || vti <= 0 || hr <= 0) {
-    showError("resultadoGCEco", "interpretacionGCEco", "Values must be greater than 0.");
-    return;
-  }
-
-  const co = ((Math.PI * (d / 2) ** 2) * vti * hr) / 1000;
-  const co15 = co * 1.15;
+  const gc = ((Math.PI * (d / 2) ** 2) * vti * fc) / 1000;
+  const gc10 = gc * 1.10;
   const normal = "Normal: 4–6 L/min";
 
-  let interpretation = "";
-  let resultClass = "";
-
-  if (co < 4) {
-    interpretation = "Low cardiac output";
-    resultClass = "result-bad";
-  } else if (co <= 6) {
-    interpretation = "Normal cardiac output";
-    resultClass = "result-ok";
-  } else {
-    interpretation = "Hyperdynamic state";
-    resultClass = "result-warn";
-  }
+  const interp =
+    gc < 4 ? "Low cardiac output" :
+    gc <= 6 ? "Normal cardiac output" :
+    "Hyperdynamic state";
 
   setHTML(
     "resultadoGCEco",
-    `<strong>CO:</strong> ${co.toFixed(2)} L/min<br>
-     <strong>CO +10% (fluid responder threshold):</strong> ${co10.toFixed(2)} L/min`
+    `<strong>CO:</strong> ${gc.toFixed(2)} L/min<br>
+     <strong>CO +10% (responder):</strong> ${gc10.toFixed(2)} L/min`
   );
 
   setHTML(
     "interpretacionGCEco",
-    `${interpretation} (${normal}).<br>
-     A patient is generally considered a <strong>fluid responder</strong> if CO reaches or exceeds
-     <strong>${co15.toFixed(2)} L/min</strong> (+15%).`
+    `${interp} (${normal}).<br>
+     A patient is considered a <strong>fluid responder</strong> if CO reaches or exceeds
+     <strong>${gc10.toFixed(2)} L/min</strong>.`
   );
-
-  setResultState("resultadoGCEco", resultClass);
 }
 
-/* =========================
-   FRACTIONAL SHORTENING (FS)
-========================= */
-function calculateFS() {
-  const dd = getNum("fa_ddvi");
-  const ds = getNum("fa_dsvi");
-
-  if (dd === null || ds === null) {
-    showError("resultadoFA", "interpretacionFA", "Please complete all variables.");
-    return;
-  }
-
-  if (dd <= 0 || ds < 0 || ds >= dd) {
-    showError(
-      "resultadoFA",
-      "interpretacionFA",
-      "LV end-systolic diameter must be lower than LV end-diastolic diameter."
-    );
-    return;
-  }
-
-  const fs = ((dd - ds) / dd) * 100;
-
-  let interpretation = "";
-  let resultClass = "";
-
-  if (fs < 28) {
-    interpretation = "Depressed systolic function";
-    resultClass = "result-bad";
-  } else if (fs <= 45) {
-    interpretation = "Preserved systolic function";
-    resultClass = "result-ok";
-  } else {
-    interpretation = "Hyperdynamic state";
-    resultClass = "result-warn";
-  }
-
-  setHTML("resultadoFA", `<strong>FS:</strong> ${fs.toFixed(1)} %`);
-  setHTML("interpretacionFA", `${interpretation} (Normal: 28–45%)`);
-  setResultState("resultadoFA", resultClass);
-}
 
 /* =========================
    OXYGEN DELIVERY / CONSUMPTION
