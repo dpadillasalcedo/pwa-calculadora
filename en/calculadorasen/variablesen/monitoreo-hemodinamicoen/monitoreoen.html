@@ -1,39 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-  <!-- Cookiebot -->
-  <script
-    id="Cookiebot"
-    src="https://consent.cookiebot.com/uc.js"
-    data-cbid="501a395d-6225-4f22-a958-ac2d84bdbd7a"
-    data-blockingmode="auto"
-    type="text/javascript">
-  </script>
-
+  <!-- =========================
+       BASIC META & PERFORMANCE
+  ========================== -->
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Hemodynamic Monitoring | ICU Calculators | Critical Care Tools</title>
+  <title>Hemodynamic Monitoring ICU Calculators | Cardiac Output, DO₂ &amp; SVR</title>
 
   <meta
     name="description"
-    content="Hemodynamic monitoring calculators for ICU: echocardiographic cardiac output, fractional shortening, oxygen delivery and systemic vascular resistance."
+    content="Evidence-based ICU hemodynamic monitoring calculators: echocardiographic cardiac output (LVOT VTI), fractional shortening, oxygen delivery/consumption (DO₂, VO₂, ERO₂), and SVR."
   />
 
-  <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#f8fafc" />
-  <meta name="google-adsense-account" content="ca-pub-2985318585101906" />
+  <meta
+    name="robots"
+    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  />
+  <meta name="author" content="Critical Care Tools" />
+  <meta name="theme-color" content="#102b40" />
 
+  <!-- Preconnect, DNS-prefetch & Preload -->
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+  <link rel="preload" href="/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.css?v=2" as="style" />
+
+  <!-- =========================
+       CANONICAL & HREFLANG
+  ========================== -->
   <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
-  <!-- Canonical -->
   <link
     rel="canonical"
     href="https://criticalcaretools.com/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html"
   />
-
-  <!-- Hreflang -->
   <link
     rel="alternate"
     hreflang="en"
@@ -50,276 +54,410 @@
     href="https://criticalcaretools.com/"
   />
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Hemodynamic Monitoring | ICU Calculators" />
-  <meta
-    property="og:description"
-    content="Clinical tools for hemodynamic assessment in critically ill patients."
-  />
-  <meta property="og:type" content="website" />
-  <meta
-    property="og:url"
-    content="https://criticalcaretools.com/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html"
-  />
-
+  <!-- =========================
+       CSS
+  ========================== -->
   <link
     rel="stylesheet"
-    href="/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.css?v=1"
+    href="/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.css?v=2"
   />
 
-  <!-- GA4 -->
+  <!-- =========================
+       GOOGLE ANALYTICS GA4
+  ========================== -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQREHQ56Q4"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    function gtag(){ dataLayer.push(arguments); }
     gtag('js', new Date());
-    gtag('config', 'G-WQREHQ56Q4', {
-      anonymize_ip: true,
-      send_page_view: true
-    });
+    gtag('config', 'G-WQREHQ56Q4', { send_page_view: true, transport_type: 'beacon' });
   </script>
 
+  <!-- =========================
+       STRUCTURED DATA (JSON-LD)
+  ========================== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://criticalcaretools.com/en/indexen.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Clinical Variables",
+        "item": "https://criticalcaretools.com/en/calculadorasen/variablesen/variablesen.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Hemodynamic Monitoring",
+        "item": "https://criticalcaretools.com/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html"
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    "name": "Hemodynamic Monitoring ICU Calculators",
+    "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html",
+    "inLanguage": "en",
+    "description": "Evidence-based clinical tools for bedside hemodynamic monitoring in the ICU: echocardiographic cardiac output, fractional shortening, oxygen delivery/extraction, and systemic vascular resistance.",
+    "about": {
+      "@type": "MedicalCondition",
+      "name": "Hemodynamic instability and shock"
+    },
+    "audience": {
+      "@type": "MedicalAudience",
+      "audienceType": "HealthcareProfessional"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Critical Care Tools",
+      "url": "https://criticalcaretools.com/en/indexen.html"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Critical Care Tools",
+      "url": "https://criticalcaretools.com/"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "ICU hemodynamic monitoring calculators",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Cardiac Output by Echocardiography (LVOT VTI)", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html#echo-co" },
+      { "@type": "ListItem", "position": 2, "name": "Fractional Shortening (FS)", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html#fractional-shortening" },
+      { "@type": "ListItem", "position": 3, "name": "Oxygen Delivery and Consumption (DO₂, VO₂, ERO₂)", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html#oxygenation" },
+      { "@type": "ListItem", "position": 4, "name": "Systemic Vascular Resistance (SVR)", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html#svr" }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is cardiac output estimated by echocardiography in the ICU?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Using left ventricular outflow tract (LVOT) cross-sectional area (derived from LVOT diameter), LVOT velocity-time integral (VTI), and heart rate: CO = [π × (d/2)² × VTI × HR] / 1000."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is oxygen extraction ratio (ERO₂) useful alongside DO₂?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Evaluating ERO₂ and venous oxygenation alongside DO₂ helps determine whether oxygen delivery meets cellular metabolic demand or if tissue dysoxia/shunting is present."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How should systemic vascular resistance (SVR) be interpreted?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SVR reflects afterload and vascular tone; interpret it alongside cardiac output, MAP, CVP, and clinical context rather than targeting a rigid numerical value in isolation."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
+
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<main class="app container">
-
-  <div class="language-switcher">
-    <a
-      href="/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html"
-      class="active"
-    >
-      EN
-    </a>
-    <span class="separator">|</span>
-    <a
-      href="/calculadoras/variables-clinicas/monitoreo-hemodinamico/monitoreo.html"
-    >
-      ES
-    </a>
-  </div>
-
-  <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href="/en/indexen.html">Home</a>
-    <span aria-hidden="true">›</span>
-    <a href="/en/calculadorasen/variablesen/variablesen.html">Clinical Variables</a>
-    <span aria-hidden="true">›</span>
-    <span aria-current="page">Hemodynamic Monitoring</span>
-  </nav>
-
-  <header class="app-header">
-    <h1>Hemodynamic Monitoring</h1>
-    <p class="seo-intro">
-      Practical calculators for bedside hemodynamic assessment in critically ill patients.
-    </p>
-    <p class="subtitle">
-      Educational and clinical support tools. Always interpret results within the full clinical context.
-    </p>
+  <header class="site-top">
+    <div class="topbar">
+      <a class="brand" href="/en/indexen.html" aria-label="Critical Care Tools, home">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Critical Care <strong>Tools</strong></span>
+      </a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="/en/indexen.html">Home</a>
+        <a href="/en/calculadorasen/variablesen/variablesen.html">Clinical Variables</a>
+        <span class="language-switcher" aria-label="Language">
+          <a href="/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html" lang="en" hreflang="en" class="active" aria-current="page">EN</a>
+          <span aria-hidden="true">/</span>
+          <a href="/calculadoras/variables-clinicas/monitoreo-hemodinamico/monitoreo.html" lang="es" hreflang="es">ES</a>
+        </span>
+      </nav>
+    </div>
   </header>
 
-  <section class="panel">
-    <h2>Cardiac Output by Echocardiography (VTI)</h2>
+  <main id="main-content" class="app container">
 
-    <p class="note">
-      Cardiac output estimation using LVOT diameter, LVOT VTI and heart rate.
-    </p>
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/en/indexen.html">Home</a>
+      <span aria-hidden="true">›</span>
+      <a href="/en/calculadorasen/variablesen/variablesen.html">Clinical Variables</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Hemodynamic Monitoring</span>
+    </nav>
 
-    <fieldset>
-      <legend>Required variables</legend>
+    <header class="app-header">
+      <span class="page-eyebrow">EVIDENCE-BASED CLINICAL TOOLS / HEMODYNAMICS</span>
+      <h1>Hemodynamic Monitoring Calculators in the ICU</h1>
+      <p class="subtitle">
+        Clinical calculators for bedside hemodynamic assessment in critically ill patients:
+        echocardiographic cardiac output, fractional shortening, oxygen delivery and extraction,
+        and systemic vascular resistance.
+      </p>
+    </header>
 
-      <div class="grid-3">
-        <div>
-          <label for="eco_dtsvi">LVOT diameter (cm)</label>
-          <input type="number" id="eco_dtsvi" step="0.1" min="0" />
+    <nav class="calculator-nav" aria-label="Jump to a calculator">
+      <a href="#echo-co">Echo Cardiac Output</a>
+      <a href="#fractional-shortening">Fractional Shortening</a>
+      <a href="#oxygenation">DO₂, VO₂ &amp; ERO₂</a>
+      <a href="#svr">Systemic Vascular Resistance</a>
+    </nav>
+
+    <!-- ECHO CARDIAC OUTPUT -->
+    <section id="echo-co" class="panel">
+      <h2>Cardiac Output by Echocardiography (VTI)</h2>
+
+      <p class="note">
+        Cardiac output estimation using LVOT diameter, LVOT VTI, and heart rate.
+      </p>
+      <p class="clinical-scope">
+        <strong>Clinical function and application:</strong> Applied at the bedside in shock or hemodynamic instability to estimate stroke volume and cardiac output non-invasively and evaluate dynamic stroke volume/cardiac output responsiveness.
+      </p>
+
+      <fieldset>
+        <legend>Required variables</legend>
+
+        <div class="grid-3">
+          <div>
+            <label for="eco_dtsvi">LVOT diameter (cm)</label>
+            <input type="number" id="eco_dtsvi" step="0.1" min="0" placeholder="e.g., 2.2" />
+          </div>
+
+          <div>
+            <label for="eco_vti">LVOT VTI (cm)</label>
+            <input type="number" id="eco_vti" step="0.1" min="0" placeholder="e.g., 18" />
+          </div>
+
+          <div>
+            <label for="eco_fc">Heart rate (bpm)</label>
+            <input type="number" id="eco_fc" step="1" min="0" placeholder="e.g., 85" />
+          </div>
         </div>
 
-        <div>
-          <label for="eco_vti">LVOT VTI (cm)</label>
-          <input type="number" id="eco_vti" step="0.1" min="0" />
+        <button type="button" onclick="calculateEchoCO()">Calculate CO</button>
+
+        <div id="resultadoGCEco" class="result" aria-live="polite"></div>
+        <div id="interpretacionGCEco" class="note" aria-live="polite"></div>
+      </fieldset>
+
+      <p class="score-ref">
+        Clinical reference: Porter TR, Shillcutt SK, Adams MS, et al. Guidelines for the use of echocardiography as a monitor for therapeutic intervention in adults: a report from the American Society of Echocardiography. <em>J Am Soc Echocardiogr</em>. 2015 (<a href="https://pubmed.ncbi.nlm.nih.gov/25639647/" target="_blank" rel="noopener noreferrer">PubMed 25639647</a>).
+      </p>
+    </section>
+
+    <!-- FRACTIONAL SHORTENING -->
+    <section id="fractional-shortening" class="panel">
+      <h2>Fractional Shortening (FS)</h2>
+
+      <p class="note">
+        Simplified echocardiographic estimate of left ventricular systolic function.
+      </p>
+      <p class="clinical-scope">
+        <strong>Clinical function and application:</strong> Applied in acute cardiac or shock evaluation to estimate left ventricular linear shortening from end-diastolic and end-systolic dimensions, interpreted alongside visual contractility and loading conditions.
+      </p>
+
+      <fieldset>
+        <legend>Required variables</legend>
+
+        <div class="grid-2">
+          <div>
+            <label for="fa_ddvi">LV end-diastolic diameter (mm or cm, same unit)</label>
+            <input type="number" id="fa_ddvi" step="0.1" min="0" placeholder="e.g., 48" />
+          </div>
+
+          <div>
+            <label for="fa_dsvi">LV end-systolic diameter (same unit)</label>
+            <input type="number" id="fa_dsvi" step="0.1" min="0" placeholder="e.g., 30" />
+          </div>
         </div>
 
-        <div>
-          <label for="eco_fc">Heart rate (bpm)</label>
-          <input type="number" id="eco_fc" step="1" min="0" />
-        </div>
-      </div>
+        <button type="button" onclick="calculateFS()">Calculate FS</button>
 
-      <button type="button" onclick="calculateEchoCO()">Calculate CO</button>
+        <div id="resultadoFA" class="result" aria-live="polite"></div>
+        <div id="interpretacionFA" class="note" aria-live="polite"></div>
+      </fieldset>
+    </section>
 
-      <div id="resultadoGCEco" class="result"></div>
-      <div id="interpretacionGCEco" class="note"></div>
-    </fieldset>
-  </section>
+    <!-- OXYGENATION -->
+    <section id="oxygenation" class="panel">
+      <h2>Oxygen Delivery and Consumption</h2>
 
-  <section class="panel">
-    <h2>Fractional Shortening (FS)</h2>
+      <p class="note">
+        Calculates CaO₂, CvO₂, DO₂, VO₂, and oxygen extraction ratio (ERO₂) from cardiac output,
+        hemoglobin, arterial oxygenation, and venous oxygenation.
+      </p>
+      <p class="clinical-scope">
+        <strong>Clinical function and application:</strong> Applied in shock, severe hypoxemia, or low-output states to balance systemic oxygen transport (DO₂) against oxygen uptake (VO₂) and extraction (ERO₂).
+      </p>
 
-    <p class="note">
-      Simplified echocardiographic estimate of left ventricular systolic function.
-    </p>
+      <fieldset>
+        <legend>Required variables</legend>
 
-    <fieldset>
-      <legend>Required variables</legend>
+        <div class="grid-3">
+          <div>
+            <label for="oxi_gc">Cardiac output (L/min)</label>
+            <input type="number" id="oxi_gc" step="0.1" min="0" placeholder="e.g., 5.0" />
+          </div>
 
-      <div class="grid-2">
-        <div>
-          <label for="fa_ddvi">LV end-diastolic diameter (mm or cm, same unit)</label>
-          <input type="number" id="fa_ddvi" step="0.1" min="0" />
-        </div>
+          <div>
+            <label for="oxi_hb">Hemoglobin (g/dL)</label>
+            <input type="number" id="oxi_hb" step="0.1" min="0" placeholder="e.g., 10.0" />
+          </div>
 
-        <div>
-          <label for="fa_dsvi">LV end-systolic diameter (same unit)</label>
-          <input type="number" id="fa_dsvi" step="0.1" min="0" />
-        </div>
-      </div>
+          <div>
+            <label for="oxi_sao2">Arterial oxygen saturation SaO₂ (%)</label>
+            <input type="number" id="oxi_sao2" step="0.1" min="0" max="100" placeholder="e.g., 96" />
+          </div>
 
-      <button type="button" onclick="calculateFS()">Calculate FS</button>
+          <div>
+            <label for="oxi_pao2">Arterial oxygen pressure PaO₂ (mmHg)</label>
+            <input type="number" id="oxi_pao2" step="0.1" min="0" placeholder="e.g., 90" />
+          </div>
 
-      <div id="resultadoFA" class="result"></div>
-      <div id="interpretacionFA" class="note"></div>
-    </fieldset>
-  </section>
+          <div>
+            <label for="oxi_svo2">Venous oxygen saturation SvO₂ (%)</label>
+            <input type="number" id="oxi_svo2" step="0.1" min="0" max="100" placeholder="e.g., 70" />
+          </div>
 
-  <section class="panel">
-    <h2>Oxygen Delivery and Consumption</h2>
-
-    <p class="note">
-      Calculates DO₂, VO₂ and oxygen extraction ratio from cardiac output, hemoglobin,
-      arterial oxygenation and venous oxygenation.
-    </p>
-
-    <fieldset>
-      <legend>Required variables</legend>
-
-      <div class="grid-3">
-        <div>
-          <label for="oxi_gc">Cardiac output (L/min)</label>
-          <input type="number" id="oxi_gc" step="0.1" min="0" />
+          <div>
+            <label for="oxi_pvo2">Venous oxygen pressure PvO₂ (mmHg)</label>
+            <input type="number" id="oxi_pvo2" step="0.1" min="0" placeholder="e.g., 40" />
+          </div>
         </div>
 
-        <div>
-          <label for="oxi_hb">Hemoglobin (g/dL)</label>
-          <input type="number" id="oxi_hb" step="0.1" min="0" />
+        <button type="button" onclick="calculateOxygenation()">Calculate oxygenation</button>
+
+        <div id="resultadoOxigenacionDetalle" class="result" aria-live="polite"></div>
+      </fieldset>
+    </section>
+
+    <!-- SVR -->
+    <section id="svr" class="panel">
+      <h2>Pressures and Systemic Vascular Resistance (SVR)</h2>
+
+      <p class="note">
+        Systemic vascular resistance estimated from mean arterial pressure, central venous pressure,
+        and cardiac output: SVR = [(MAP − CVP) / CO] × 80.
+      </p>
+      <p class="clinical-scope">
+        <strong>Clinical function and application:</strong> Applied in shock evaluation to characterize vasodilatory, cardiogenic, or vasoconstrictive profiles alongside perfusion markers (lactate, capillary refill, urine output).
+      </p>
+
+      <fieldset>
+        <legend>Required variables</legend>
+
+        <div class="grid-3">
+          <div>
+            <label for="rvs_tam">Mean arterial pressure MAP (mmHg)</label>
+            <input type="number" id="rvs_tam" step="0.1" min="0" placeholder="e.g., 70" />
+          </div>
+
+          <div>
+            <label for="rvs_pvc">Central venous pressure CVP (mmHg)</label>
+            <input type="number" id="rvs_pvc" step="0.1" min="0" placeholder="e.g., 8" />
+          </div>
+
+          <div>
+            <label for="rvs_gc">Cardiac output (L/min)</label>
+            <input type="number" id="rvs_gc" step="0.1" min="0" placeholder="e.g., 5.0" />
+          </div>
         </div>
 
-        <div>
-          <label for="oxi_sao2">Arterial oxygen saturation SaO₂ (%)</label>
-          <input type="number" id="oxi_sao2" step="0.1" min="0" max="100" />
-        </div>
+        <button type="button" onclick="calculateSVR()">Calculate SVR</button>
 
-        <div>
-          <label for="oxi_pao2">Arterial oxygen pressure PaO₂ (mmHg)</label>
-          <input type="number" id="oxi_pao2" step="0.1" min="0" />
-        </div>
+        <div id="resultadoRVS" class="result" aria-live="polite"></div>
+        <div id="interpretacionRVS" class="note" aria-live="polite"></div>
+      </fieldset>
+    </section>
 
-        <div>
-          <label for="oxi_svo2">Venous oxygen saturation SvO₂ (%)</label>
-          <input type="number" id="oxi_svo2" step="0.1" min="0" max="100" />
-        </div>
+    <!-- CLINICAL BASIS & FAQ -->
+    <section class="panel seo-panel">
+      <h2>Clinical Basis of Hemodynamic Monitoring in the ICU</h2>
+      <p>
+        Hemodynamic monitoring helps evaluate tissue perfusion, ventricular performance, oxygen
+        transport, and vascular tone in critically ill patients. Always interpret calculations
+        alongside clinical examination, lactate trends, echocardiography, and institutional protocols.
+      </p>
 
-        <div>
-          <label for="oxi_pvo2">Venous oxygen pressure PvO₂ (mmHg)</label>
-          <input type="number" id="oxi_pvo2" step="0.1" min="0" />
-        </div>
-      </div>
+      <h2>Frequently Asked Questions</h2>
+      <dl class="faq-list">
+        <dt><h3>How is cardiac output estimated by echocardiography in the ICU?</h3></dt>
+        <dd><p>Using left ventricular outflow tract (LVOT) cross-sectional area (derived from LVOT diameter), LVOT velocity-time integral (VTI), and heart rate: CO = [π × (d/2)² × VTI × HR] / 1000.</p></dd>
 
-      <button type="button" onclick="calculateOxygenation()">Calculate oxygenation</button>
+        <dt><h3>Why is oxygen extraction ratio (ERO₂) useful alongside DO₂?</h3></dt>
+        <dd><p>Evaluating ERO₂ and venous oxygenation alongside DO₂ helps determine whether oxygen delivery meets cellular metabolic demand or if tissue dysoxia/shunting is present.</p></dd>
 
-      <div id="resultadoOxigenacionDetalle" class="result"></div>
-    </fieldset>
-  </section>
+        <dt><h3>How should systemic vascular resistance (SVR) be interpreted?</h3></dt>
+        <dd><p>SVR reflects afterload and vascular tone; interpret it alongside cardiac output, MAP, CVP, and clinical context rather than targeting a rigid numerical value in isolation.</p></dd>
+      </dl>
+    </section>
 
-  <section class="panel">
-    <h2>Pressures and Systemic Vascular Resistance (SVR)</h2>
+    <aside class="panel seo-panel" aria-label="Editorial responsibility">
+      <h2>Editorial Responsibility</h2>
+      <p>
+        Content authored and reviewed by a physician trained in Critical Care and Intensive
+        Medicine. Critical Care Tools develops evidence-informed educational resources for
+        critically ill patient care.
+      </p>
+      <p>
+        <time datetime="2026-11">Last updated: November 2026</time>.
+      </p>
+    </aside>
 
-    <p class="note">
-      Systemic vascular resistance estimated from mean arterial pressure, central venous pressure and cardiac output.
-    </p>
+  </main>
 
-    <fieldset>
-      <legend>Required variables</legend>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="/en/referencias-bibliograficasen/referenciasen.html">References</a>
+        <span aria-hidden="true">·</span>
+        <a href="/en/legalen/legalen.html">Legal Notice</a>
+        <span aria-hidden="true">·</span>
+        <a href="/en/privacidad-cookiesen/privacidaden.html">Privacy &amp; Cookies</a>
+        <span aria-hidden="true">·</span>
+        <a href="/en/indexen.html">Home</a>
+      </nav>
 
-      <div class="grid-3">
-        <div>
-          <label for="rvs_tam">Mean arterial pressure MAP (mmHg)</label>
-          <input type="number" id="rvs_tam" step="0.1" min="0" />
-        </div>
+      <p class="footer-copy">
+        © <span id="year">2026</span> Critical Care Tools · Educational and clinical support use only.
+        Does not replace medical judgment or institutional guidelines.
+      </p>
+    </div>
+  </footer>
 
-        <div>
-          <label for="rvs_pvc">Central venous pressure CVP (mmHg)</label>
-          <input type="number" id="rvs_pvc" step="0.1" min="0" />
-        </div>
-
-        <div>
-          <label for="rvs_gc">Cardiac output (L/min)</label>
-          <input type="number" id="rvs_gc" step="0.1" min="0" />
-        </div>
-      </div>
-
-      <button type="button" onclick="calculateSVR()">Calculate SVR</button>
-
-      <div id="resultadoRVS" class="result"></div>
-      <div id="interpretacionRVS" class="note"></div>
-    </fieldset>
-  </section>
-
-  <section class="panel seo-panel">
-    <h2>Clinical basis of hemodynamic monitoring in the ICU</h2>
-
-    <p>
-      Hemodynamic monitoring is essential in critically ill patients to assess tissue perfusion,
-      cardiac function and vascular tone. These tools support bedside interpretation of cardiovascular status.
-    </p>
-
-    <h3>Cardiac output by echocardiography</h3>
-    <p>
-      Estimation of cardiac output from LVOT diameter, velocity-time integral and heart rate provides a non-invasive
-      approach to assess circulatory performance and response to therapy.
-    </p>
-
-    <h3>Fractional shortening</h3>
-    <p>
-      Fractional shortening is a simplified index of left ventricular systolic performance and may help identify
-      depressed, preserved or hyperdynamic function in the appropriate context.
-    </p>
-
-    <h3>Oxygen delivery and extraction</h3>
-    <p>
-      DO₂, VO₂ and oxygen extraction ratio provide complementary information on the balance between oxygen transport
-      and tissue demand, especially in shock states or severe hypoxemia.
-    </p>
-
-    <h3>Systemic vascular resistance</h3>
-    <p>
-      SVR helps characterize distributive, cardiogenic or vasoconstrictive hemodynamic patterns and may support
-      therapeutic decisions regarding fluids, vasopressors and inotropes.
-    </p>
-
-    <h3>Clinical warning</h3>
-    <p>
-      These tools are intended for educational and clinical support purposes only. They do not replace medical
-      judgment, ultrasound expertise, invasive monitoring when indicated, or institutional protocols.
-    </p>
-  </section>
-
-</main>
-
-<footer class="site-footer">
-  <nav class="footer-nav" aria-label="Footer navigation">
-    <a href="/en/referencias-bibliograficasen/referenciasen.html">References</a>
-    <span aria-hidden="true">·</span>
-    <a href="/en/legalen/legalen.html">Legal Notice</a>
-    <span aria-hidden="true">·</span>
-    <a href="/en/privacidad-cookiesen/privacidaden.html">Privacy &amp; Cookies</a>
-  </nav>
-
-  <p>
-    © 2026 Critical Care Tools · Educational and clinical support use.
-    Does not replace medical judgment or institutional guidelines.
-  </p>
-</footer>
-
-<script src="/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.js?v=1" defer></script>
-
+  <script src="/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.js?v=2" defer></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
