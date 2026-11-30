@@ -285,43 +285,44 @@
       </nav>
     </section>
 
-    <!-- =========================
-         ECOCARDIOGRAFÍA (GC POR VTI)
-    ========================== -->
-    <section id="eco" class="panel">
-      <h2><span aria-hidden="true">🫀</span> Ecocardiografía · Gasto cardíaco por VTI</h2>
+ <!-- =========================
+     ECOCARDIOGRAFÍA (GC POR VTI)
+========================== -->
+<section id="eco" class="panel">
+  <h2><span aria-hidden="true">🫀</span> Ecocardiografía · Gasto cardíaco por VTI</h2>
 
-      <p class="clinical-scope">
-        <strong>Función clínica y aplicación:</strong> Estima el volumen sistólico y el gasto cardíaco mediante el diámetro del tracto de salida del ventrículo izquierdo (TSVI), la integral velocidad-tiempo (VTI) y la frecuencia cardíaca en pacientes críticos, permitiendo evaluar bajo gasto, estados hiperdinámicos o cambios dinámicos (por ejemplo, umbral de incremento ≥10% tras maniobra elevación pasiva de piernas o minicarga de fluidos).
-      </p>
+  <p class="clinical-scope">
+    <strong>Función clínica y aplicación:</strong> Estima el volumen sistólico y el gasto cardíaco mediante el diámetro del tracto de salida del ventrículo izquierdo (TSVI), la integral velocidad-tiempo (VTI) y la frecuencia cardíaca en pacientes críticos, permitiendo evaluar bajo gasto, estados hiperdinámicos o cambios dinámicos (por ejemplo, umbral de incremento ≥10% tras maniobra de elevación pasiva de piernas o minicarga de fluidos).
+  </p>
 
-      <fieldset>
-        <legend><h3>Gasto cardíaco por VTI</h3></legend>
-        <div class="grid-3">
-          <div>
-            <label for="eco_dtsvi">Diámetro TSVI (cm)</label>
-            <input type="number" id="eco_dtsvi" step="0.1" placeholder="Ej. 2.0">
-          </div>
-          <div>
-            <label for="eco_vti">VTI TSVI (cm)</label>
-            <input type="number" id="eco_vti" step="0.1" placeholder="Ej. 20.0">
-          </div>
-          <div>
-            <label for="eco_fc">Frecuencia cardíaca (lpm)</label>
-            <input type="number" id="eco_fc" placeholder="Ej. 85">
-          </div>
-        </div>
+  <fieldset>
+    <legend><h3>Gasto cardíaco por VTI</h3></legend>
+    <div class="grid-3">
+      <div>
+        <label for="eco_dtsvi">Diámetro TSVI (cm)</label>
+        <input type="number" id="eco_dtsvi" step="0.1" placeholder="Ej. 2.0">
+      </div>
+      <div>
+        <label for="eco_vti">VTI TSVI (cm)</label>
+        <input type="number" id="eco_vti" step="0.1" placeholder="Ej. 20.0">
+      </div>
+      <div>
+        <label for="eco_fc">Frecuencia cardíaca (lpm)</label>
+        <input type="number" id="eco_fc" placeholder="Ej. 85">
+      </div>
+    </div>
 
-        <button type="button" onclick="calcularGCEco()">Calcular GC</button>
-        <div id="resultadoGCEco" class="result" aria-live="polite"></div>
-        <div id="interpretacionGCEco" class="note" aria-live="polite"></div>
-      </fieldset>
+    <button type="button" onclick="calcularGCEco()">Calcular GC</button>
+    <div id="resultadoGCEco" class="result" aria-live="polite"></div>
+    <div id="interpretacionGCEco" class="note" aria-live="polite"></div>
+  </fieldset>
 
-      <p class="score-ref">
-        Estudio / referencia clínica: Porter TR, Shillcutt SK, Adams MS, et al. Guidelines for the use of echocardiography as a monitor for therapeutic intervention in patients with shock. <em>J Am Soc Echocardiogr</em>. 2015;28(1):40–56.
-        <a href="https://pubmed.ncbi.nlm.nih.gov/25559474/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 25559474)</a>.
-      </p>
-    </section>
+  <p class="score-ref">
+    Estudio / referencia clínica: Porter TR, Shillcutt SK, Adams MS, et al. Guidelines for the use of echocardiography as a monitor for therapeutic intervention in patients with shock. <em>J Am Soc Echocardiogr</em>. 2015;28(1):40–56.
+    <a href="https://pubmed.ncbi.nlm.nih.gov/25559474/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 25559474)</a>.
+  </p>
+</section>
+
 
     <!-- =========================
          TAPSE & MAPSE
