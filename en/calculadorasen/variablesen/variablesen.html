@@ -1,270 +1,427 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- =========================
+       BASIC META & PERFORMANCE
+  ========================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>ICU Clinical Variables &amp; Scores | Critical Care Tools</title>
+
+  <meta
+    name="description"
+    content="Evidence-based ICU clinical variable and score calculators: neurocritical care, mechanical ventilation, driving pressure, hemodynamic monitoring, acid-base, and severity scores."
+  />
+
+  <meta
+    name="robots"
+    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  />
+  <meta name="author" content="Critical Care Tools" />
+  <meta name="theme-color" content="#102b40" />
+
+  <!-- Preconnect, DNS-prefetch & Preload -->
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+  <link rel="preload" href="/en/calculadorasen/variablesen/variablesen.css?v=2" as="style" />
 
   <!-- =========================
-       Cookiebot (ALWAYS FIRST)
+       CANONICAL & HREFLANG
   ========================== -->
-  <script
-    id="Cookiebot"
-    src="https://consent.cookiebot.com/uc.js"
-    data-cbid="501a395d-6225-4f22-a958-ac2d84bdbd7a"
-    data-blockingmode="auto"
-    type="text/javascript">
-  </script>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
-  <!-- =========================
-       Basic Meta
-  ========================== -->
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>Clinical Variables | ICU Calculators | Critical Care Tools</title>
-
-  <meta name="description"
-        content="ICU clinical calculators for critical care: neurocritical care, mechanical ventilation, hemodynamics, acid-base analysis and prognostic scoring systems.">
-
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#020617">
-
-  <!-- =========================
-       Canonical
-  ========================== -->
-  <link rel="canonical"
-        href="https://criticalcaretools.com/en/calculadorasen/variablesen/variablesen.html">
-
-  <!-- =========================
-       Hreflang
-  ========================== -->
-  <link rel="alternate" hreflang="en"
-        href="https://criticalcaretools.com/en/calculadorasen/variablesen/variablesen.html">
-  <link rel="alternate" hreflang="es"
-        href="https://criticalcaretools.com/calculadoras/variables-clinicas/variables.html">
-  <link rel="alternate" hreflang="x-default"
-        href="https://criticalcaretools.com/">
-
-  <!-- =========================
-       Open Graph
-  ========================== -->
-  <meta property="og:title"
-        content="Clinical Variables | ICU Calculators">
-  <meta property="og:description"
-        content="Clinical calculators for intensive care: neurocritical care, ventilation, hemodynamics, acid-base analysis and scoring systems.">
-  <meta property="og:type" content="website">
-  <meta property="og:url"
-        content="https://criticalcaretools.com/en/calculadorasen/variablesen/variablesen.html">
-  <meta name="google-adsense-account" content="ca-pub-2985318585101906">
-
-  <!-- =========================
-       PWA
-  ========================== -->
-  <link rel="manifest" href="/manifest.json">
+  <link
+    rel="canonical"
+    href="https://criticalcaretools.com/en/calculadorasen/variablesen/variablesen.html"
+  />
+  <link
+    rel="alternate"
+    hreflang="en"
+    href="https://criticalcaretools.com/en/calculadorasen/variablesen/variablesen.html"
+  />
+  <link
+    rel="alternate"
+    hreflang="es"
+    href="https://criticalcaretools.com/calculadoras/variables-clinicas/variables.html"
+  />
+  <link
+    rel="alternate"
+    hreflang="x-default"
+    href="https://criticalcaretools.com/"
+  />
 
   <!-- =========================
        CSS
   ========================== -->
-  <link rel="stylesheet"
-        href="/en/calculadorasen/variablesen/variablesen.css">
+  <link
+    rel="stylesheet"
+    href="/en/calculadorasen/variablesen/variablesen.css?v=2"
+  />
 
   <!-- =========================
-       Performance Hints
+       GOOGLE ANALYTICS GA4
   ========================== -->
-  <link rel="preconnect" href="https://www.googletagmanager.com">
-  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
-
-  <!-- =========================
-       Google Analytics (Cookiebot Compatible)
-  ========================== -->
-  <script async
-    src="https://www.googletagmanager.com/gtag/js?id=G-WQREHQ56Q4"
-    data-cookieconsent="statistics">
-  </script>
-
-  <script data-cookieconsent="statistics">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQREHQ56Q4"></script>
+  <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    function gtag(){ dataLayer.push(arguments); }
     gtag('js', new Date());
-    gtag('config', 'G-WQREHQ56Q4', {
-      anonymize_ip: true
-    });
+    gtag('config', 'G-WQREHQ56Q4', { send_page_view: true, transport_type: 'beacon' });
   </script>
 
   <!-- =========================
-       Google Ads (Consent Controlled)
+       STRUCTURED DATA (JSON-LD)
   ========================== -->
-  <script async
-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2985318585101906"
-    crossorigin="anonymous"
-    data-cookieconsent="marketing">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://criticalcaretools.com/en/indexen.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Clinical Variables",
+        "item": "https://criticalcaretools.com/en/calculadorasen/variablesen/variablesen.html"
+      }
+    ]
+  }
   </script>
 
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://criticalcaretools.com/#organization",
-      "name": "Critical Care Tools",
-      "url": "https://criticalcaretools.com/",
-      "description": "Educational platform providing clinical scoring calculators and decision-support tools for intensive care medicine.",
-      "logo": "https://criticalcaretools.com/assets/logo.png"
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    "name": "Clinical Variables in Intensive Care",
+    "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/variablesen.html",
+    "inLanguage": "en",
+    "description": "Evidence-based clinical tools for assessing physiological, respiratory, hemodynamic, neurologic, and metabolic variables in critically ill patients.",
+    "about": {
+      "@type": "MedicalSpecialty",
+      "name": "Critical Care"
     },
-    {
+    "audience": {
+      "@type": "MedicalAudience",
+      "audienceType": "HealthcareProfessional"
+    },
+    "isPartOf": {
       "@type": "WebSite",
-      "@id": "https://criticalcaretools.com/#website",
-      "url": "https://criticalcaretools.com/",
       "name": "Critical Care Tools",
-      "inLanguage": ["es", "en"],
-      "publisher": {
-        "@id": "https://criticalcaretools.com/#organization"
-      }
+      "url": "https://criticalcaretools.com/en/indexen.html"
     },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://criticalcaretools.com/#app",
-      "name": "Critical Care Tools Clinical Calculators",
-      "applicationCategory": "MedicalApplication",
-      "operatingSystem": "All",
-      "browserRequirements": "Requires JavaScript",
-      "audience": {
-        "@type": "MedicalAudience",
-        "audienceType": "MedicalProfessional"
-      },
-      "about": [
-        {
-          "@type": "MedicalEntity",
-          "name": "Clinical scoring systems in intensive care"
-        },
-        {
-          "@type": "MedicalEntity",
-          "name": "Severity of illness scores"
-        },
-        {
-          "@type": "MedicalEntity",
-          "name": "Neurological assessment scales"
-        }
-      ],
-      "publisher": {
-        "@id": "https://criticalcaretools.com/#organization"
-      }
+    "publisher": {
+      "@type": "Organization",
+      "name": "Critical Care Tools",
+      "url": "https://criticalcaretools.com/"
     }
-  ]
-}
-</script>
+  }
+  </script>
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "ICU clinical variable modules",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Neurocritical Care",
+        "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/neurologia-criticaen/neurologiaen.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Mechanical Ventilation",
+        "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Hemodynamic Monitoring",
+        "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Acid–Base & Internal Environment",
+        "url": "https://criticalcaretools.com/en/calculadorasen/estado-acido-baseen/acido-baseen.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "Scoring Systems",
+        "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.html"
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What are clinical variables and how are they used in the ICU?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "They are physiological, biochemical, ventilatory, neurologic, hemodynamic, or prognostic parameters that help quantify organ dysfunction, monitor therapeutic response, and detect clinical deterioration early."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What scientific evidence supports these calculators?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "They are built from established physiological equations, original validation studies, and critical care clinical practice guidelines. Each module and tool should be reviewed alongside its references and validation criteria."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do calculators replace clinical judgment?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. They are educational and clinical support tools. Final decisions must always integrate comprehensive patient assessment, parameter trends, and the care team's judgment."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can they be used in emergency departments or resuscitation bays?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Many variables and scores are useful in emergency and resuscitation settings to estimate severity, oxygenation, perfusion, acid-base disturbances, or neurologic status within the clinical context."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do these tools apply to pediatric patients?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "They should only be applied to pediatric populations when the equation or scale has been specifically validated in children. Many adult ICU formulas and scores do not transfer directly."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 
-
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <div class="app-root">
+    <header class="site-top">
+      <div class="topbar">
+        <a class="brand" href="/en/indexen.html" aria-label="Critical Care Tools, home">
+          <span class="brand-mark" aria-hidden="true">+</span>
+          <span>Critical Care <strong>Tools</strong></span>
+        </a>
+        <nav class="top-nav" aria-label="Primary navigation">
+          <a href="/en/indexen.html">Home</a>
+          <a href="#modules">Modules</a>
+          <a href="#clinical-evidence">Evidence</a>
+          <span class="language-switcher" aria-label="Language">
+            <a href="/en/calculadorasen/variablesen/variablesen.html" lang="en" hreflang="en" class="active" aria-current="page">EN</a>
+            <span aria-hidden="true">/</span>
+            <a href="/calculadoras/variables-clinicas/variables.html" lang="es" hreflang="es">ES</a>
+          </span>
+        </nav>
+      </div>
+    </header>
 
-    <main>
+    <main id="main-content" class="app container">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a class="breadcrumb-link" href="/en/indexen.html">Home</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Clinical Variables</span>
+      </nav>
 
-      <!-- =========================
-           LANGUAGE SWITCHER
-      ========================= -->
-<div class="language-switcher">
-  <a href="/en/calculadorasen/variablesen/variablesen.html" class="active">EN</a> |
-  <a href="/calculadoras/variables-clinicas/variables.html">ES</a>
-</div>
-
-
-  <!-- =========================
-       BREADCRUMB
-  ========================= -->
-  <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href="/en/indexen.html">Home</a>
-    <span aria-hidden="true">›</span>
-  </nav>
-
-
-      <header>
-        <h1>Clinical Variables</h1>
+      <header class="page-header">
+        <span class="page-eyebrow">EVIDENCE-BASED CLINICAL TOOLS / ICU</span>
+        <h1>Clinical Variables in Intensive Care</h1>
         <p class="subtitle">
-          Select a clinical evaluation module for the critically ill patient.
-          Each section includes validated tools designed to support decision-making in intensive care.
+          Evidence-based calculators and resources to evaluate neurologic, ventilatory,
+          hemodynamic, acid-base, and prognostic variables in critically ill patients.
         </p>
       </header>
 
-      <section class="menu">
-
-        <!-- Neurocritical Care -->
-        <a href="/en/calculadorasen/variablesen/neurologia-criticaen/neurologiaen.html">
-          <div class="card">
-            <div class="icon">🧠</div>
-            <h3>Neurocritical Care</h3>
-            <p>
-              CAM-ICU, NIHSS, Hunt &amp; Hess, Marshall score and neurological assessment tools.
-            </p>
-          </div>
-        </a>
-
-        <!-- Mechanical Ventilation -->
-        <a href="/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html">
-          <div class="card">
-            <div class="icon">🫁</div>
-            <h3>Mechanical Ventilation</h3>
-            <p>
-              Ventilator modes, driving pressure, compliance and lung-protective strategies.
-            </p>
-          </div>
-        </a>
-
-        <!-- Hemodynamics -->
-        <a href="/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html">
-          <div class="card">
-            <div class="icon">🩺</div>
-            <h3>Hemodynamic Monitoring</h3>
-            <p>
-              Cardiac output, mean arterial pressure, tissue perfusion and microcirculation.
-            </p>
-          </div>
-        </a>
-
-        <!-- Acid-Base -->
-        <a href="/en/calculadorasen/estado-acido-baseen/acido-baseen.html">
-          <div class="card">
-            <div class="icon">🩸</div>
-            <h3>Acid-Base & Internal Environment</h3>
-            <p>
-              Arterial blood gases, anion gap, acid-base disorders and electrolyte analysis.
-            </p>
-          </div>
-        </a>
-
-        <!-- Scoring Systems -->
-        <a href="/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.html">
-          <div class="card">
-            <div class="icon">📈</div>
-            <h3>Scoring Systems</h3>
-            <p>
-              APACHE, SOFA, SAPS, NEWS and prognostic ICU scoring tools.
-            </p>
-          </div>
-        </a>
-
+      <section class="intro-content" aria-labelledby="intro-title">
+        <h2 id="intro-title">Integrated Physiological Assessment in the Critically Ill</h2>
+        <p>
+          Clinical variables form a core pillar of modern intensive care medicine. Quantifying
+          physiological, respiratory, hemodynamic, metabolic, and neurologic parameters helps
+          detect early organ dysfunction, gauge illness severity, and evaluate response to
+          interventions such as mechanical ventilation, fluid resuscitation, or vasoactive support.
+        </p>
+        <p>
+          In critically ill patients, parameters should rarely be interpreted in isolation. A single
+          blood pressure, saturation, pH, or score carries greater clinical meaning when evaluated
+          alongside serial trends, physical examination, comorbidities, and ongoing organ support.
+        </p>
       </section>
 
+      <section id="modules" aria-labelledby="modules-title">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">EXPLORE THE TOOLS</span>
+            <h2 id="modules-title">Available Modules</h2>
+          </div>
+          <p>Modules organized by pathophysiologic domain for critically ill adults.</p>
+        </div>
+
+        <div class="menu">
+          <article class="card-item">
+            <a href="/en/calculadorasen/variablesen/neurologia-criticaen/neurologiaen.html" class="card">
+              <div class="icon" aria-hidden="true">🧠</div>
+              <h3>Neurocritical Care</h3>
+              <p>
+                Validated clinical scales to assess level of consciousness, sedation/agitation,
+                delirium, stroke, subarachnoid hemorrhage, and traumatic brain injury.
+              </p>
+            </a>
+          </article>
+
+          <article class="card-item">
+            <a href="/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html" class="card">
+              <div class="icon" aria-hidden="true">🫁</div>
+              <h3>Mechanical Ventilation</h3>
+              <p>
+                Oxygenation and respiratory mechanics indices (compliance, driving pressure,
+                mechanical power, P0.1, POCC, and lung protection) during invasive ventilation.
+              </p>
+            </a>
+          </article>
+
+          <article class="card-item">
+            <a href="/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html" class="card">
+              <div class="icon" aria-hidden="true">🩺</div>
+              <h3>Hemodynamic Monitoring</h3>
+              <p>
+                Perfusion and cardiovascular parameters: mean arterial pressure, cardiac output and
+                stroke volume, vascular resistances, Eadyn, ventriculoarterial coupling, and oxygen delivery/uptake.
+              </p>
+            </a>
+          </article>
+
+          <article class="card-item">
+            <a href="/en/calculadorasen/estado-acido-baseen/acido-baseen.html" class="card">
+              <div class="icon" aria-hidden="true">🩸</div>
+              <h3>Acid–Base &amp; Internal Environment</h3>
+              <p>
+                Tools for blood gas analysis, albumin-corrected anion gap, delta-delta ratio,
+                expected compensation, mixed disorders, and electrolyte/osmotic corrections.
+              </p>
+            </a>
+          </article>
+
+          <article class="card-item">
+            <a href="/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.html" class="card">
+              <div class="icon" aria-hidden="true">📈</div>
+              <h3>Scoring Systems</h3>
+              <p>
+                Organ dysfunction, severity, and risk stratification scores used in the ICU and
+                emergency department (SOFA-2, SAPS II, APACHE II, PESI, PLASMIC), with validation context.
+              </p>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <section id="clinical-evidence" class="panel seo-content" aria-label="Scientific evidence, limitations, and frequently asked questions">
+        <h2>Scientific Basis and Formula Selection</h2>
+        <p>
+          Calculators in this section are built from established physiological equations, original
+          validation studies, and critical care clinical guidelines. When multiple variants or
+          revisions of a formula or score exist, verify which matches your reference protocol or study.
+        </p>
+        <p>
+          Result accuracy depends directly on input quality (such as proper units, predicted vs.
+          actual body weight, or appropriate arterial/venous sampling) and understanding the
+          physiological assumptions behind each equation.
+        </p>
+
+        <h2>Responsible Clinical Use and Scope</h2>
+        <p>
+          These tools are intended for educational and clinical support purposes. They do not
+          replace bedside medical evaluation, individualized diagnosis, or hospital and ICU protocols.
+        </p>
+
+        <h2>Methodological and Population Limitations</h2>
+        <p>
+          Scales and equations validated in critically ill adults may lose accuracy or not apply to
+          pediatric, neonatal, or pregnant patients, or to clinical scenarios outside original
+          study cohorts. Severity scores are not standalone bases for limiting care.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+        <dl class="faq-list">
+          <dt><h3>What are clinical variables and how are they used in the ICU?</h3></dt>
+          <dd><p>They are physiological, biochemical, ventilatory, neurologic, hemodynamic, or prognostic parameters that help quantify organ dysfunction, monitor therapeutic response, and detect clinical deterioration early.</p></dd>
+
+          <dt><h3>What scientific evidence supports these calculators?</h3></dt>
+          <dd><p>They are built from established physiological equations, original validation studies, and critical care clinical practice guidelines. Each module and tool should be reviewed alongside its references and validation criteria.</p></dd>
+
+          <dt><h3>Do calculators replace clinical judgment?</h3></dt>
+          <dd><p>No. They are educational and clinical support tools. Final decisions must always integrate comprehensive patient assessment, parameter trends, and the care team's judgment.</p></dd>
+
+          <dt><h3>Can they be used in emergency departments or resuscitation bays?</h3></dt>
+          <dd><p>Many variables and scores are useful in emergency and resuscitation settings to estimate severity, oxygenation, perfusion, acid-base disturbances, or neurologic status within the clinical context.</p></dd>
+
+          <dt><h3>Do these tools apply to pediatric patients?</h3></dt>
+          <dd><p>They should only be applied to pediatric populations when the equation or scale has been specifically validated in children. Many adult ICU formulas and scores do not transfer directly.</p></dd>
+        </dl>
+      </section>
+
+      <aside class="about-mini" aria-label="Editorial responsibility">
+        <h2>Editorial Responsibility &amp; Review</h2>
+        <p>
+          Content authored and reviewed by a physician trained in Critical Care and Intensive
+          Medicine. Critical Care Tools develops evidence-based educational resources for
+          healthcare professionals.
+        </p>
+        <p>
+          <time datetime="2026-11">Last updated: November 2026</time>.
+        </p>
+      </aside>
     </main>
 
-    <footer>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="/en/referencias-bibliograficasen/referenciasen.html">Scientific References</a>
-        <span aria-hidden="true">·</span>
-        <a href="/en/legalen/legalen.html">Legal Notice</a>
-        <span aria-hidden="true">·</span>
-        <a href="/en/privacidad-cookiesen/privacidaden.html">Privacy & Cookies</a>
-      </nav>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="/en/indexen.html">Home</a>
+          <span aria-hidden="true">·</span>
+          <a href="/en/referencias-bibliograficasen/referenciasen.html">References</a>
+          <span aria-hidden="true">·</span>
+          <a href="/en/privacidad-cookiesen/privacidaden.html">Privacy &amp; Cookies</a>
+          <span aria-hidden="true">·</span>
+          <a href="/en/legalen/legalen.html">Legal Notice</a>
+        </nav>
 
-      <p>
-        © 2026 Critical Care Tools · For educational and clinical support purposes only.
-        This platform does not replace professional medical judgment or institutional guidelines.
-      </p>
+        <p class="footer-copy">
+          © <span id="year">2026</span> Critical Care Tools · Educational and clinical support use only.
+          Does not replace medical judgment or institutional guidelines.
+        </p>
+      </div>
     </footer>
-
   </div>
 
+  <script src="/en/calculadorasen/variablesen/variablesen.js?v=2" defer></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
