@@ -1,89 +1,75 @@
 /* ==========================================
    Critical Care Tools - EN Main Script
-   Version: 1.0
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
+  "use strict";
 
-  /* ==========================================
-     1️⃣ Highlight Active Navigation
-  ========================================== */
-
+  /* =========================
+     1. Highlight Active Navigation
+  ========================= */
   const currentPath = window.location.pathname;
   const navLinks = document.querySelectorAll("a");
 
-  navLinks.forEach(link => {
-    if (link.getAttribute("href") === currentPath) {
+  navLinks.forEach((link) => {
+    const href = link.getAttribute("href");
+    if (href && href === currentPath) {
       link.classList.add("active-link");
     }
   });
 
-
-  /* ==========================================
-     2️⃣ Track Calculator Clicks (GA4 Events)
-  ========================================== */
-
+  /* =========================
+     2. Track Calculator Clicks (GA4 Events)
+  ========================= */
   const calculatorLinks = document.querySelectorAll(".menu a");
 
-  calculatorLinks.forEach(link => {
+  calculatorLinks.forEach((link) => {
     link.addEventListener("click", function () {
-
       if (typeof gtag === "function") {
         gtag("event", "calculator_click", {
           event_category: "navigation",
           event_label: link.href,
-          language: "en"
+          language: "en",
+          transport_type: "beacon"
         });
       }
-
     });
   });
 
-
-  /* ==========================================
-     3️⃣ Outbound Link Tracking
-  ========================================== */
-
+  /* =========================
+     3. Outbound Link Tracking
+  ========================= */
   const externalLinks = document.querySelectorAll("a[href^='http']");
 
-  externalLinks.forEach(link => {
+  externalLinks.forEach((link) => {
     if (!link.href.includes(window.location.hostname)) {
       link.addEventListener("click", function () {
-
         if (typeof gtag === "function") {
           gtag("event", "outbound_click", {
             event_category: "external_link",
             event_label: link.href,
-            language: "en"
+            language: "en",
+            transport_type: "beacon"
           });
         }
-
       });
     }
   });
 
-
-  /* ==========================================
-     4️⃣ Smooth Scroll (Optional Enhancement)
-  ========================================== */
-
-  document.querySelectorAll("a[href^='#']").forEach(anchor => {
+  /* =========================
+     4. Smooth Scroll for Anchor Links
+  ========================= */
+  document.querySelectorAll("a[href^='#']").forEach((anchor) => {
     anchor.addEventListener("click", function (e) {
-      e.preventDefault();
-      const target = document.querySelector(this.getAttribute("href"));
+      const targetId = this.getAttribute("href");
+      if (!targetId || targetId === "#") return;
+      const target = document.querySelector(targetId);
       if (target) {
+        e.preventDefault();
         target.scrollIntoView({
           behavior: "smooth"
         });
       }
     });
   });
-
-
-  /* ==========================================
-     5️⃣ Debug Mode (disable in production if needed)
-  ========================================== */
-
-  console.log("Critical Care Tools EN script loaded correctly.");
-
 });
