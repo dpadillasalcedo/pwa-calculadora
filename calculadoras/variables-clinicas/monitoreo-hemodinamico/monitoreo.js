@@ -53,6 +53,7 @@ function calcularGCEco() {
   );
 }
 
+
 /* =========================
    FA (conservada por compatibilidad)
 ========================= */
