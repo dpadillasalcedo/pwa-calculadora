@@ -1,17 +1,515 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- =========================
+       BASIC META & PERFORMANCE
+  ========================== -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>ICU Nutritional Support Calculator | Indirect Calorimetry &amp; Enteral</title>
+
+  <meta
+    name="description"
+    content="Evidence-based ICU nutritional support calculators: indirect calorimetry, Fick method, predictive equations, and enteral nutrition options for critically ill adults."
+  />
+
+  <meta
+    name="robots"
+    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  />
+  <meta name="author" content="Critical Care Tools" />
+  <meta name="theme-color" content="#102b40" />
+
+  <!-- Preconnect, DNS-prefetch & Preload -->
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+  <link rel="preload" href="/en/calculadorasen/Soporte-nutricional-del-paciente-criticoen/soporteen.css?v=2" as="style" />
 
   <!-- =========================
-       Cookiebot (ALWAYS FIRST)
+       CANONICAL & HREFLANG
   ========================== -->
-  <script
-    id="Cookiebot"
-    src="https://consent.cookiebot.com/uc.js"
-    data-cbid="501a395d-6225-4f22-a958-ac2d84bdbd7a"
-    data-blockingmode="auto"
-    type="text/javascript">
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <link
+    rel="canonical"
+    href="https://criticalcaretools.com/en/calculadorasen/Soporte-nutricional-del-paciente-criticoen/soporteen.html"
+  />
+
+  <link
+    rel="alternate"
+    hreflang="en"
+    href="https://criticalcaretools.com/en/calculadorasen/Soporte-nutricional-del-paciente-criticoen/soporteen.html"
+  />
+  <link
+    rel="alternate"
+    hreflang="es"
+    href="https://criticalcaretools.com/calculadoras/Soporte-nutricional-del-paciente-critico/soporte.html"
+  />
+  <link
+    rel="alternate"
+    hreflang="x-default"
+    href="https://criticalcaretools.com/"
+  />
+
+  <!-- =========================
+       CSS
+  ========================== -->
+  <link
+    rel="stylesheet"
+    href="/en/calculadorasen/Soporte-nutricional-del-paciente-criticoen/soporteen.css?v=2"
+  />
+
+  <!-- =========================
+       GOOGLE ANALYTICS GA4
+  ========================== -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQREHQ56Q4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-WQREHQ56Q4', { send_page_view: true, transport_type: 'beacon' });
   </script>
+
+  <!-- =========================
+       STRUCTURED DATA (JSON-LD)
+  ========================== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://criticalcaretools.com/en/indexen.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Nutritional Support",
+        "item": "https://criticalcaretools.com/en/calculadorasen/Soporte-nutricional-del-paciente-criticoen/soporteen.html"
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    "name": "ICU Nutritional Support Calculator",
+    "url": "https://criticalcaretools.com/en/calculadorasen/Soporte-nutricional-del-paciente-criticoen/soporteen.html",
+    "inLanguage": "en",
+    "description": "Evidence-based clinical calculator for estimating daily energy and protein targets and enteral nutrition options in critically ill adults.",
+    "about": {
+      "@type": "MedicalTherapy",
+      "name": "Nutritional support in intensive care"
+    },
+    "audience": {
+      "@type": "MedicalAudience",
+      "audienceType": "HealthcareProfessional"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Critical Care Tools",
+      "url": "https://criticalcaretools.com/en/indexen.html"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Critical Care Tools",
+      "url": "https://criticalcaretools.com/"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "ICU nutritional support modules",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Daily Caloric Requirement (Indirect Calorimetry, Fick & Predictive Equations)",
+        "url": "https://criticalcaretools.com/en/calculadorasen/Soporte-nutricional-del-paciente-criticoen/soporteen.html#calories"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Energy, Protein Targets & Enteral Nutrition",
+        "url": "https://criticalcaretools.com/en/calculadorasen/Soporte-nutricional-del-paciente-criticoen/soporteen.html#enteral"
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which method is preferred to estimate energy expenditure?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Indirect calorimetry is the preferred method when available. Predictive equations should be considered initial approximations."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What should be done if indirect calorimetry is unavailable?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Weight-based estimates or predictive equations can be used while reassessing tolerance, clinical trajectory, glycemia, fluid balance, and care goals."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which body weight should be used?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on the clinical context. Actual, ideal, adjusted, or estimated dry weight may be used, particularly in obesity, edema, or marked body composition shifts."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can this tool be used in patients with obesity?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hypocaloric, high-protein strategies are often considered in obesity. Calculations should be individualized rather than extrapolating actual weight directly without adjustment."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How often should nutritional targets be recalculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Reevaluate whenever major clinical changes occur, such as shock resolution, mechanical ventilation changes, renal replacement therapy, weight shifts, surgery, or new infection."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can it be used in patients on renal replacement therapy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It can provide an initial estimate, but these patients require individualization due to protein losses, fluid balance, and dialysis modality."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-top">
+    <div class="topbar">
+      <a class="brand" href="/en/indexen.html" aria-label="Critical Care Tools, home">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Critical Care <strong>Tools</strong></span>
+      </a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="/en/indexen.html">Home</a>
+        <a href="#calories">Calories</a>
+        <a href="#enteral">Enteral</a>
+        <span class="language-switcher" aria-label="Language">
+          <a href="/en/calculadorasen/Soporte-nutricional-del-paciente-criticoen/soporteen.html" lang="en" hreflang="en" class="active" aria-current="page">EN</a>
+          <span aria-hidden="true">/</span>
+          <a href="/calculadoras/Soporte-nutricional-del-paciente-critico/soporte.html" lang="es" hreflang="es">ES</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap">
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/en/indexen.html">Home</a>
+      <span aria-hidden="true">›</span>
+      <a href="/en/calculadorasen/variablesen/variablesen.html">Clinical Variables</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Nutritional Support</span>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+      <span class="page-eyebrow">EVIDENCE-BASED CLINICAL TOOLS / NUTRITION</span>
+      <h1>ICU Nutritional Support Calculator</h1>
+      <p class="subtitle">
+        Guideline-informed estimation of daily caloric and protein requirements and enteral
+        nutrition options for critically ill adults, aligned with <strong>ASPEN / ESPEN</strong>
+        recommendations.
+      </p>
+    </header>
+
+    <section class="card seo-panel">
+      <h2>Nutritional Support in Intensive Care</h2>
+      <p>
+        Nutritional support is a core component of intensive care management. During acute
+        illness, the metabolic stress response can cause hypercatabolism, insulin resistance,
+        accelerated skeletal muscle loss, and increased protein requirements.
+      </p>
+      <p>
+        This calculator estimates daily energy and protein targets using indirect calorimetry,
+        the Fick method, and weight-based predictive equations. Results should be interpreted
+        alongside clinical phase, hemodynamic stability, gastrointestinal tolerance, nutritional
+        risk, and care goals.
+      </p>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Calories Section -->
+    <section id="calories" class="card calorie-section">
+      <h2>Daily Caloric Requirement</h2>
+      <p class="small">
+        Estimation using indirect calorimetry, the Fick method, or predictive equations.
+      </p>
+      <p class="clinical-scope">
+        <strong>Clinical function and application:</strong> Applied in critically ill adults to estimate daily energy expenditure via indirect calorimetry (preferred when available), the Fick method, or weight-based predictive equations (20–30 kcal/kg/day), helping avoid early overfeeding or prolonged underfeeding across metabolic phases.
+      </p>
+
+      <div class="method-grid">
+        <article class="method-card">
+          <h3>Indirect Calorimetry</h3>
+          <p class="formula">EE = [(3.941 × VO₂) + (1.106 × VCO₂)] × 1440</p>
+
+          <div class="form-group">
+            <label for="vo2IC">VO₂ (L/min)</label>
+            <input id="vo2IC" type="number" min="0" step="0.01" placeholder="e.g., 0.25">
+          </div>
+
+          <div class="form-group">
+            <label for="vco2IC">VCO₂ (L/min)</label>
+            <input id="vco2IC" type="number" min="0" step="0.01" placeholder="e.g., 0.20">
+          </div>
+
+          <div class="result-box">
+            <b id="kcalIC" aria-live="polite">—</b>
+          </div>
+        </article>
+
+        <article class="method-card">
+          <h3>Fick Method</h3>
+          <p class="formula">VO₂ = CO × (CaO₂ − CvO₂) × 10</p>
+
+          <div class="form-group">
+            <label for="gcFick">Cardiac output (L/min)</label>
+            <input id="gcFick" type="number" min="0" step="0.1" placeholder="e.g., 5">
+          </div>
+
+          <div class="form-group">
+            <label for="hbFick">Hemoglobin (g/dL)</label>
+            <input id="hbFick" type="number" min="0" step="0.1" placeholder="e.g., 10">
+          </div>
+
+          <div class="form-group">
+            <label for="sao2Fick">SaO₂ (%)</label>
+            <input id="sao2Fick" type="number" min="0" max="100" step="1" placeholder="e.g., 96">
+          </div>
+
+          <div class="form-group">
+            <label for="svo2Fick">SvO₂ (%)</label>
+            <input id="svo2Fick" type="number" min="0" max="100" step="1" placeholder="e.g., 70">
+          </div>
+
+          <div class="form-group">
+            <label for="pao2Fick">PaO₂ (mmHg)</label>
+            <input id="pao2Fick" type="number" min="0" step="1" placeholder="e.g., 90">
+          </div>
+
+          <div class="form-group">
+            <label for="pvo2Fick">PvO₂ (mmHg)</label>
+            <input id="pvo2Fick" type="number" min="0" step="1" placeholder="e.g., 40">
+          </div>
+
+          <div class="form-group">
+            <label for="rqFick">Estimated RQ</label>
+            <input id="rqFick" type="number" min="0.7" max="1.0" step="0.01" value="0.85">
+          </div>
+
+          <div class="result-box">
+            <b id="vo2FickResult" aria-live="polite">—</b>
+            <b id="kcalFick" aria-live="polite">—</b>
+          </div>
+        </article>
+
+        <article class="method-card">
+          <h3>Predictive Equations</h3>
+          <p class="formula">20, 25 and 30 kcal/kg/day</p>
+
+          <div class="form-group">
+            <label for="pesoPredictivo">Calculation weight (kg)</label>
+            <input id="pesoPredictivo" type="number" min="1" step="0.1" placeholder="e.g., 70">
+          </div>
+
+          <div class="result-box">
+            <b id="kcal20" aria-live="polite">—</b>
+            <b id="kcal25" aria-live="polite">—</b>
+            <b id="kcal30" aria-live="polite">—</b>
+          </div>
+        </article>
+      </div>
+
+      <div class="note">
+        <b>Clinical interpretation:</b><br>
+        Indirect calorimetry is the preferred method when available. The Fick method can estimate
+        VO₂ when cardiac output and arterial/venous blood gases are available. Predictive equations
+        are approximate and should be individualized according to illness phase, tolerance, and risk
+        of overfeeding.
+      </div>
+
+      <p class="score-ref">
+        Clinical reference: Singer P, Blaser AR, Berger MM, et al. ESPEN practical and partially revised guideline: Clinical nutrition in the intensive care unit. <em>Clin Nutr</em>. 2023 (<a href="https://pubmed.ncbi.nlm.nih.gov/37279824/" target="_blank" rel="noopener noreferrer">PubMed 37279824</a>).
+      </p>
+    </section>
+
+    <!-- Enteral Section -->
+    <section id="enteral" class="card">
+      <h2>Energy, Protein Targets &amp; Enteral Nutrition</h2>
+      <p class="clinical-scope">
+        <strong>Clinical function and application:</strong> Applied in critically ill adults with a functional gastrointestinal tract to estimate caloric (20–30 kcal/kg/day) and protein (1.2–1.5 g/kg/day) targets from reference weight and suggest single or combined enteral regimens with optional volume restriction.
+      </p>
+
+      <div class="form-group">
+        <label for="pesoIdeal">Ideal body weight (kg)</label>
+        <input id="pesoIdeal" type="number" min="1" step="0.1" placeholder="e.g., 70">
+      </div>
+
+      <div class="checkbox-field">
+        <input id="restriccionVolumen" type="checkbox">
+        <label for="restriccionVolumen">Patient requires volume restriction</label>
+      </div>
+
+      <div class="grid" style="margin-top: 1.25rem;">
+        <article class="card">
+          <h3>Caloric Requirement</h3>
+          <p class="small">20–30 kcal/kg/day</p>
+          <div class="result">
+            <b id="kcalMin" aria-live="polite">—</b>
+            <b id="kcalMax" aria-live="polite">—</b>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Protein Requirement</h3>
+          <p class="small">1.2–1.5 g/kg/day</p>
+          <div class="result">
+            <b id="protMin" aria-live="polite">—</b>
+            <b id="protMax" aria-live="polite">—</b>
+          </div>
+        </article>
+      </div>
+
+      <div class="divider"></div>
+
+      <h3>Suggested Enteral Nutrition Options</h3>
+      <p class="small">
+        Individual and combined options are displayed according to caloric intake, protein intake, and total volume.
+      </p>
+
+      <div id="resultadosEnterales" class="enteral-results" aria-live="polite">
+        Enter ideal body weight to calculate.
+      </div>
+
+      <p class="score-ref">
+        Clinical guidelines: McClave SA, Taylor BE, Martindale RG, et al. Guidelines for the Provision and Assessment of Nutrition Support Therapy in the Adult Critically Ill Patient. <em>JPEN J Parenter Enteral Nutr</em>. 2016 (<a href="https://pubmed.ncbi.nlm.nih.gov/26773077/" target="_blank" rel="noopener noreferrer">PubMed 26773077</a>).
+      </p>
+    </section>
+
+    <!-- Clinical Background & FAQ -->
+    <section class="card seo-panel">
+      <h2>Clinical Background of ICU Nutrition Support</h2>
+      <p>
+        Enteral nutrition is indicated in critically ill patients who cannot meet nutritional needs
+        orally, particularly during mechanical ventilation, altered consciousness, prolonged critical
+        illness, or high nutritional risk. When the gastrointestinal tract is functional, enteral
+        feeding is generally preferred.
+      </p>
+
+      <h3>Caloric and Protein Targets</h3>
+      <p>
+        International guidelines commonly use ranges around <strong>20–30 kcal/kg/day</strong> for
+        energy and <strong>1.2–2.0 g/kg/day</strong> for protein in critically ill adults, tailored
+        to illness phase, renal function, renal replacement therapy, obesity, and tolerance.
+      </p>
+
+      <h2>Frequently Asked Questions</h2>
+      <dl class="faq-list">
+        <dt><h3>Which method is preferred to estimate energy expenditure?</h3></dt>
+        <dd><p>Indirect calorimetry is the preferred method when available. Predictive equations should be considered initial approximations.</p></dd>
+
+        <dt><h3>What should be done if indirect calorimetry is unavailable?</h3></dt>
+        <dd><p>Weight-based estimates or predictive equations can be used while reassessing tolerance, clinical trajectory, glycemia, fluid balance, and care goals.</p></dd>
+
+        <dt><h3>Which body weight should be used?</h3></dt>
+        <dd><p>It depends on the clinical context. Actual, ideal, adjusted, or estimated dry weight may be used, particularly in obesity, edema, or marked body composition shifts.</p></dd>
+
+        <dt><h3>Can this tool be used in patients with obesity?</h3></dt>
+        <dd><p>Hypocaloric, high-protein strategies are often considered in obesity. Calculations should be individualized rather than extrapolating actual weight directly without adjustment.</p></dd>
+
+        <dt><h3>How often should nutritional targets be recalculated?</h3></dt>
+        <dd><p>Reevaluate whenever major clinical changes occur, such as shock resolution, mechanical ventilation changes, renal replacement therapy, weight shifts, surgery, or new infection.</p></dd>
+
+        <dt><h3>Can it be used in patients on renal replacement therapy?</h3></dt>
+        <dd><p>It can provide an initial estimate, but these patients require individualization due to protein losses, fluid balance, and dialysis modality.</p></dd>
+      </dl>
+    </section>
+
+    <aside class="card seo-panel" aria-label="Editorial responsibility">
+      <h2>Editorial Responsibility</h2>
+      <p>
+        Content authored and reviewed by a physician trained in Critical Care and Intensive
+        Medicine. Critical Care Tools develops evidence-informed educational resources for
+        critically ill patient care.
+      </p>
+      <p>
+        <time datetime="2026-11">Last updated: November 2026</time>.
+      </p>
+    </aside>
+
+  </main>
+
+  <footer class="site-footer">
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/en/referencias-bibliograficasen/referenciasen.html">References</a>
+      <span aria-hidden="true">·</span>
+      <a href="/en/legalen/legalen.html">Legal Notice</a>
+      <span aria-hidden="true">·</span>
+      <a href="/en/privacidad-cookiesen/privacidaden.html">Privacy &amp; Cookies</a>
+      <span aria-hidden="true">·</span>
+      <a href="/en/indexen.html">Home</a>
+    </nav>
+
+    <p class="footer-copy">
+      © <span id="year">2026</span> Critical Care Tools · Educational and clinical support use only.
+      Does not replace medical judgment or institutional guidelines.
+    </p>
+  </footer>
+
+  <script
+    src="/en/calculadorasen/Soporte-nutricional-del-paciente-criticoen/soporteen.js?v=2"
+    defer>
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
+
 
   <!-- =========================
        Basic Meta
