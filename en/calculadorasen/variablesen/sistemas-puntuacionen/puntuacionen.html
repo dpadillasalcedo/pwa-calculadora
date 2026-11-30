@@ -1,138 +1,212 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- =========================
+       BASIC META & PERFORMANCE
+  ========================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Cookiebot -->
-  <script
-    id="Cookiebot"
-    src="https://consent.cookiebot.com/uc.js"
-    data-cbid="501a395d-6225-4f22-a958-ac2d84bdbd7a"
-    data-blockingmode="auto"
-    type="text/javascript">
-  </script>
+  <title>ICU Severity Scores Calculator | SOFA-2, APACHE II, SAPS II &amp; PESI</title>
 
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    name="description"
+    content="Evidence-based ICU severity and risk score calculators: SOFA-2, APACHE II, SAPS II, classic SOFA-1, PESI, PE risk classification, CLIF-SOFA/ACLF, and PLASMIC score."
+  />
 
-  <title>ICU Calculators – SOFA-2 · APACHE II · SAPS II | Critical Care Tools</title>
+  <meta
+    name="robots"
+    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  />
+  <meta name="author" content="Critical Care Tools" />
+  <meta name="theme-color" content="#102b40" />
 
-  <meta name="description"
-        content="ICU clinical calculators: SOFA-2, APACHE II and SAPS II. Educational tools for severity assessment in intensive care.">
+  <!-- Preconnect, DNS-prefetch & Preload -->
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+  <link rel="preload" href="/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.css?v=2" as="style" />
 
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#f8fafc">
+  <!-- =========================
+       CANONICAL & HREFLANG
+  ========================== -->
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
-  <link rel="manifest" href="/manifest.json">
+  <link
+    rel="canonical"
+    href="https://criticalcaretools.com/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.html"
+  />
+  <link
+    rel="alternate"
+    hreflang="en"
+    href="https://criticalcaretools.com/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.html"
+  />
+  <link
+    rel="alternate"
+    hreflang="es"
+    href="https://criticalcaretools.com/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.html"
+  />
+  <link
+    rel="alternate"
+    hreflang="x-default"
+    href="https://criticalcaretools.com/"
+  />
 
-  <!-- Canonical -->
-  <link rel="canonical"
-        href="https://criticalcaretools.com/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.html">
+  <!-- =========================
+       CSS
+  ========================== -->
+  <link
+    rel="stylesheet"
+    href="/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.css?v=2"
+  />
 
-  <!-- Hreflang -->
-  <link rel="alternate" hreflang="en"
-        href="https://criticalcaretools.com/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.html">
-  <link rel="alternate" hreflang="es"
-        href="https://criticalcaretools.com/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.html">
-  <link rel="alternate" hreflang="x-default"
-        href="https://criticalcaretools.com/">
-
-  <!-- Open Graph -->
-  <meta property="og:title"
-        content="ICU Calculators – SOFA-2 · APACHE II · SAPS II">
-  <meta property="og:description"
-        content="Clinical ICU severity calculators: SOFA-2, APACHE II and SAPS II.">
-  <meta property="og:type" content="website">
-  <meta property="og:url"
-        content="https://criticalcaretools.com/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.html">
-  <meta name="google-adsense-account" content="ca-pub-2985318585101906">
-
-  <link rel="stylesheet"
-        href="/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.css">
-
-  <link rel="preconnect" href="https://www.googletagmanager.com">
-  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
-
-  <!-- GA4 -->
-  <script async
-    src="https://www.googletagmanager.com/gtag/js?id=G-WQREHQ56Q4"
-    data-cookieconsent="statistics">
-  </script>
-
-  <script data-cookieconsent="statistics">
+  <!-- =========================
+       GOOGLE ANALYTICS GA4
+  ========================== -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQREHQ56Q4"></script>
+  <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    function gtag(){ dataLayer.push(arguments); }
     gtag('js', new Date());
-    gtag('config', 'G-WQREHQ56Q4', { anonymize_ip: true });
+    gtag('config', 'G-WQREHQ56Q4', { send_page_view: true, transport_type: 'beacon' });
   </script>
 
+  <!-- =========================
+       STRUCTURED DATA (JSON-LD)
+  ========================== -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "BreadcrumbList",
+    "itemListElement": [
       {
-        "@type": "Organization",
-        "@id": "https://criticalcaretools.com/#organization",
-        "name": "Critical Care Tools",
-        "url": "https://criticalcaretools.com/",
-        "description": "Educational platform providing clinical scoring calculators and decision-support tools for intensive care medicine.",
-        "logo": "https://criticalcaretools.com/assets/logo.png"
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://criticalcaretools.com/en/indexen.html"
       },
       {
-        "@type": "WebSite",
-        "@id": "https://criticalcaretools.com/#website",
-        "url": "https://criticalcaretools.com/",
-        "name": "Critical Care Tools",
-        "inLanguage": ["es", "en"],
-        "publisher": {
-          "@id": "https://criticalcaretools.com/#organization"
-        }
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Clinical Variables",
+        "item": "https://criticalcaretools.com/en/calculadorasen/variablesen/variablesen.html"
       },
       {
-        "@type": "SoftwareApplication",
-        "@id": "https://criticalcaretools.com/#app",
-        "name": "Critical Care Tools Clinical Calculators",
-        "applicationCategory": "MedicalApplication",
-        "operatingSystem": "All",
-        "browserRequirements": "Requires JavaScript",
-        "audience": {
-          "@type": "MedicalAudience",
-          "audienceType": "MedicalProfessional"
-        },
-        "about": [
-          {
-            "@type": "MedicalEntity",
-            "name": "Clinical scoring systems in intensive care"
-          },
-          {
-            "@type": "MedicalEntity",
-            "name": "Severity of illness scores"
-          },
-          {
-            "@type": "MedicalEntity",
-            "name": "Neurological assessment scales"
-          }
-        ],
-        "publisher": {
-          "@id": "https://criticalcaretools.com/#organization"
-        }
+        "@type": "ListItem",
+        "position": 3,
+        "name": "ICU Severity Scores",
+        "item": "https://criticalcaretools.com/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.html"
       }
     ]
   }
   </script>
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    "name": "ICU Severity Scores Calculator",
+    "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.html",
+    "inLanguage": "en",
+    "description": "Evidence-based clinical calculators for ICU organ dysfunction, severity scores, pulmonary embolism risk, ACLF, and thrombotic microangiopathy.",
+    "about": {
+      "@type": "MedicalCondition",
+      "name": "Organ dysfunction and critical illness severity"
+    },
+    "audience": {
+      "@type": "MedicalAudience",
+      "audienceType": "HealthcareProfessional"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Critical Care Tools",
+      "url": "https://criticalcaretools.com/en/indexen.html"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Critical Care Tools",
+      "url": "https://criticalcaretools.com/"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "ICU severity and clinical risk scores",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "SOFA-2 Score", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.html#sofa2" },
+      { "@type": "ListItem", "position": 2, "name": "APACHE II Score", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.html#apache2" },
+      { "@type": "ListItem", "position": 3, "name": "SAPS II Score", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.html#saps2" },
+      { "@type": "ListItem", "position": 4, "name": "SOFA-1 Classic Score", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.html#sofa1" },
+      { "@type": "ListItem", "position": 5, "name": "PESI & Global PE Risk Classification", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.html#tep-risk" },
+      { "@type": "ListItem", "position": 6, "name": "CLIF-SOFA / CLIF-C ACLF", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.html#clif-sofa-aclf" },
+      { "@type": "ListItem", "position": 7, "name": "PLASMIC Score", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.html#plasmic" }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the difference between SOFA-1 and SOFA-2?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SOFA-1 is the classic organ dysfunction score, whereas SOFA-2 reflects updated organ support and physiological thresholds used in contemporary critical care evaluation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do APACHE II or SAPS II replace bedside clinical judgment?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Severity scores estimate cohort mortality risk and aid communication, but must never replace individualized clinical evaluation or goals-of-care discussions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is PESI used in acute pulmonary embolism?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PESI stratifies 30-day mortality risk across classes I to V and is integrated with hemodynamic status, right ventricular function, and cardiac biomarkers to classify overall PE risk."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<header class="site-header">
-  <div class="container header-inner">
-
-    <div class="language-switcher">
-      <a href="/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.html" class="active">EN</a>
-      <span>|</span>
-      <a href="/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.html">ES</a>
+  <header class="site-top">
+    <div class="topbar">
+      <a class="brand" href="/en/indexen.html" aria-label="Critical Care Tools, home">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Critical Care <strong>Tools</strong></span>
+      </a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="/en/indexen.html">Home</a>
+        <a href="/en/calculadorasen/variablesen/variablesen.html">Clinical Variables</a>
+        <span class="language-switcher" aria-label="Language">
+          <a href="/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.html" lang="en" hreflang="en" class="active" aria-current="page">EN</a>
+          <span aria-hidden="true">/</span>
+          <a href="/calculadoras/variables-clinicas/sistemas-puntuacion/puntuacion.html" lang="es" hreflang="es">ES</a>
+        </span>
+      </nav>
     </div>
+  </header>
 
+  <main id="main-content" class="container main-content">
+
+    <!-- Breadcrumb -->
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
       <a href="/en/indexen.html">Home</a>
       <span aria-hidden="true">›</span>
@@ -142,988 +216,905 @@
     </nav>
 
     <div class="hero">
-      <p class="eyebrow">Severity assessment</p>
+      <span class="page-eyebrow">EVIDENCE-BASED CLINICAL TOOLS / SEVERITY SCORES</span>
       <h1>ICU Severity Scores</h1>
       <p class="hero-text">
-        Clinical tools for severity stratification in critically ill patients using
-        SOFA-2, APACHE II and SAPS II.
+        Clinical calculators for severity and organ dysfunction stratification in critically ill
+        patients: SOFA-2, APACHE II, SAPS II, classic SOFA-1, PESI, PE risk classification,
+        CLIF-SOFA/ACLF, and PLASMIC score.
       </p>
     </div>
 
-  </div>
-</header>
-
-<main class="container main-content">
-
- <section class="card">
-
-  <h2>SOFA-1 Score (Classic SOFA)</h2>
-
-  <p class="small">
-    Sequential Organ Failure Assessment (SOFA) score for evaluating organ dysfunction and estimating mortality risk in critically ill patients.
-  </p>
-
-  <div class="form-grid">
-
-    <label>
-      Respiratory (PaO₂/FiO₂)
-      <select class="sofa1">
-        <option value="">Select</option>
-        <option value="0">&gt;400</option>
-        <option value="1">≤400</option>
-        <option value="2">≤300</option>
-        <option value="3">≤200 with respiratory support</option>
-        <option value="4">≤100 with respiratory support</option>
-      </select>
-    </label>
-
-    <label>
-      Coagulation (Platelets ×10³/µL)
-      <select class="sofa1">
-        <option value="">Select</option>
-        <option value="0">&gt;150</option>
-        <option value="1">≤150</option>
-        <option value="2">≤100</option>
-        <option value="3">≤50</option>
-        <option value="4">≤20</option>
-      </select>
-    </label>
-
-    <label>
-      Liver (Bilirubin mg/dL)
-      <select class="sofa1">
-        <option value="">Select</option>
-        <option value="0">&lt;1.2</option>
-        <option value="1">1.2–1.9</option>
-        <option value="2">2.0–5.9</option>
-        <option value="3">6.0–11.9</option>
-        <option value="4">&gt;12.0</option>
-      </select>
-    </label>
-
-    <label>
-      Cardiovascular
-      <select class="sofa1">
-        <option value="">Select</option>
-        <option value="0">Normal MAP</option>
-        <option value="1">MAP &lt;70 mmHg</option>
-        <option value="2">Dopamine ≤5 or Dobutamine</option>
-        <option value="3">Dopamine &gt;5 or Epinephrine/Norepinephrine ≤0.1</option>
-        <option value="4">Dopamine &gt;15 or Epinephrine/Norepinephrine &gt;0.1</option>
-      </select>
-    </label>
-
-    <label>
-      Central Nervous System (Glasgow Coma Scale)
-      <select class="sofa1">
-        <option value="">Select</option>
-        <option value="0">15</option>
-        <option value="1">13–14</option>
-        <option value="2">10–12</option>
-        <option value="3">6–9</option>
-        <option value="4">&lt;6</option>
-      </select>
-    </label>
-
-    <label>
-      Renal (Creatinine mg/dL)
-      <select class="sofa1">
-        <option value="">Select</option>
-        <option value="0">&lt;1.2</option>
-        <option value="1">1.2–1.9</option>
-        <option value="2">2.0–3.4</option>
-        <option value="3">3.5–4.9</option>
-        <option value="4">&gt;5.0 or renal replacement therapy</option>
-      </select>
-    </label>
-
-  </div>
-
-  <div class="button-group">
-    <button onclick="calcSOFA1()">Calculate SOFA-1</button>
-    <button onclick="resetSOFA1()" class="secondary">Reset</button>
-  </div>
-
-  <div class="result-box">
-    <div id="sofa1_result"></div>
-    <div id="sofa1_mortality"></div>
-    <div id="sofa1_breakdown"></div>
-  </div>
-
-</section>
-
-  <section class="card">
-
-  <h2>SOFA-1 Score (Classic SOFA)</h2>
-
-  <p class="small">
-    Sequential Organ Failure Assessment (SOFA) score for evaluating organ dysfunction and estimating mortality risk in critically ill patients.
-  </p>
-
-  <div class="form-grid">
-
-    <label>
-      Respiratory (PaO₂/FiO₂)
-      <select class="sofa1">
-        <option value="">Select</option>
-        <option value="0">&gt;400</option>
-        <option value="1">≤400</option>
-        <option value="2">≤300</option>
-        <option value="3">≤200 with respiratory support</option>
-        <option value="4">≤100 with respiratory support</option>
-      </select>
-    </label>
-
-    <label>
-      Coagulation (Platelets ×10³/µL)
-      <select class="sofa1">
-        <option value="">Select</option>
-        <option value="0">&gt;150</option>
-        <option value="1">≤150</option>
-        <option value="2">≤100</option>
-        <option value="3">≤50</option>
-        <option value="4">≤20</option>
-      </select>
-    </label>
-
-    <label>
-      Liver (Bilirubin mg/dL)
-      <select class="sofa1">
-        <option value="">Select</option>
-        <option value="0">&lt;1.2</option>
-        <option value="1">1.2–1.9</option>
-        <option value="2">2.0–5.9</option>
-        <option value="3">6.0–11.9</option>
-        <option value="4">&gt;12.0</option>
-      </select>
-    </label>
-
-    <label>
-      Cardiovascular
-      <select class="sofa1">
-        <option value="">Select</option>
-        <option value="0">Normal MAP</option>
-        <option value="1">MAP &lt;70 mmHg</option>
-        <option value="2">Dopamine ≤5 or Dobutamine</option>
-        <option value="3">Dopamine &gt;5 or Epinephrine/Norepinephrine ≤0.1</option>
-        <option value="4">Dopamine &gt;15 or Epinephrine/Norepinephrine &gt;0.1</option>
-      </select>
-    </label>
-
-    <label>
-      Central Nervous System (Glasgow Coma Scale)
-      <select class="sofa1">
-        <option value="">Select</option>
-        <option value="0">15</option>
-        <option value="1">13–14</option>
-        <option value="2">10–12</option>
-        <option value="3">6–9</option>
-        <option value="4">&lt;6</option>
-      </select>
-    </label>
-
-    <label>
-      Renal (Creatinine mg/dL)
-      <select class="sofa1">
-        <option value="">Select</option>
-        <option value="0">&lt;1.2</option>
-        <option value="1">1.2–1.9</option>
-        <option value="2">2.0–3.4</option>
-        <option value="3">3.5–4.9</option>
-        <option value="4">&gt;5.0 or renal replacement therapy</option>
-      </select>
-    </label>
-
-  </div>
-
-  <div class="button-group">
-    <button onclick="calcSOFA1()">Calculate SOFA-1</button>
-    <button onclick="resetSOFA1()" class="secondary">Reset</button>
-  </div>
-
-  <div class="result-box">
-    <div id="sofa1_result"></div>
-    <div id="sofa1_mortality"></div>
-    <div id="sofa1_breakdown"></div>
-  </div>
-
-</section>
-
-  <section class="panel">
-
-<h2>APACHE II</h2>
-
-<p class="note">
-12 acute physiological variables + age + chronic health conditions
-</p>
-
-<div class="grid">
-
-<label>
-Temperature (°C)
-<select class="apache">
-<option value="" selected></option>
-<option value="0">36–38.4</option>
-<option value="1">34–35.9 / 38.5–38.9</option>
-<option value="2">32–33.9 / 39–40.9</option>
-<option value="3">30–31.9</option>
-<option value="4">&lt;30 / ≥41</option>
-</select>
-</label>
-
-<label>
-Mean Arterial Pressure (MAP, mmHg)
-<select class="apache">
-<option value="" selected></option>
-<option value="0">70–109</option>
-<option value="2">50–69 / 110–129</option>
-<option value="3">130–159</option>
-<option value="4">&lt;50 / ≥160</option>
-</select>
-</label>
-
-<label>
-Heart Rate
-<select class="apache">
-<option value="" selected></option>
-<option value="0">70–109</option>
-<option value="2">55–69 / 110–139</option>
-<option value="3">40–54 / 140–179</option>
-<option value="4">&lt;40 / ≥180</option>
-</select>
-</label>
-
-<label>
-Respiratory Rate
-<select class="apache">
-<option value="" selected></option>
-<option value="0">12–24</option>
-<option value="1">10–11 / 25–34</option>
-<option value="2">6–9</option>
-<option value="3">35–49</option>
-<option value="4">&lt;6 / ≥50</option>
-</select>
-</label>
-
-<label for="oxygenation">
-Oxygenation (PaO₂ / A–a Gradient)
-
-<select id="oxygenation" class="apache">
-
-<option value="" selected></option>
-
-<option value="0">
-Normal — PaO₂ ≥70 mmHg (FiO₂ &lt;0.5)
-</option>
-
-<option value="1">
-Mild impairment — PaO₂ 61–70 mmHg (FiO₂ &lt;0.5)
-</option>
-
-<option value="3">
-Moderate impairment — PaO₂ 55–60 mmHg (FiO₂ &lt;0.5)
-</option>
-
-<option value="4">
-Severe impairment — PaO₂ &lt;55 mmHg (FiO₂ &lt;0.5)
-</option>
-
-<option value="0">
-Normal — A–a Gradient &lt;200 mmHg (FiO₂ ≥0.5)
-</option>
-
-<option value="2">
-Moderate impairment — A–a Gradient 200–349 mmHg (FiO₂ ≥0.5)
-</option>
-
-<option value="3">
-Severe impairment — A–a Gradient 350–499 mmHg (FiO₂ ≥0.5)
-</option>
-
-<option value="4">
-Very severe impairment — A–a Gradient ≥500 mmHg (FiO₂ ≥0.5)
-</option>
-
-</select>
-</label>
-
-<label>
-Arterial pH
-<select class="apache">
-<option value="" selected></option>
-<option value="0">7.33–7.49</option>
-<option value="2">7.25–7.32 / 7.50–7.59</option>
-<option value="3">7.15–7.24 / 7.60–7.69</option>
-<option value="4">&lt;7.15 / ≥7.70</option>
-</select>
-</label>
-
-<label>
-Sodium (mmol/L)
-<select class="apache">
-<option value="" selected></option>
-<option value="0">130–149</option>
-<option value="1">150–154</option>
-<option value="2">120–129 / 155–159</option>
-<option value="3">160–179</option>
-<option value="4">&lt;120 / ≥180</option>
-</select>
-</label>
-
-<label>
-Potassium (mmol/L)
-<select class="apache">
-<option value="" selected></option>
-<option value="0">3.5–5.4</option>
-<option value="1">3.0–3.4 / 5.5–5.9</option>
-<option value="2">2.5–2.9 / 6.0–6.9</option>
-<option value="4">&lt;2.5 / ≥7.0</option>
-</select>
-</label>
-
-<label>
-Creatinine (mg/dL)
-<select class="apache">
-<option value="" selected></option>
-<option value="0">&lt;1.5</option>
-<option value="2">1.5–1.9</option>
-<option value="3">2.0–3.4</option>
-<option value="4">≥3.5</option>
-</select>
-</label>
-
-<label>
-Hematocrit (%)
-<select class="apache">
-<option value="" selected></option>
-<option value="0">30–45</option>
-<option value="2">20–29.9 / 46–49.9</option>
-<option value="3">50–59.9</option>
-<option value="4">&lt;20 / ≥60</option>
-</select>
-</label>
-
-<label>
-White Blood Cell Count (×10³/µL)
-<select class="apache">
-<option value="" selected></option>
-<option value="0">3–14.9</option>
-<option value="1">15–19.9</option>
-<option value="2">1–2.9 / ≥20</option>
-<option value="4">&lt;1</option>
-</select>
-</label>
-
-<label>
-Glasgow Coma Scale
-<select class="apache">
-<option value="" selected></option>
-<option value="0">15</option>
-<option value="1">13–14</option>
-<option value="2">10–12</option>
-<option value="3">6–9</option>
-<option value="4">&lt;6</option>
-</select>
-</label>
-
-</div>
-
-<hr style="margin:1.5rem 0;border-color:var(--border)">
-
-<div class="grid">
-
-<label>
-Age
-<select id="apache_age">
-<option value="" selected></option>
-<option value="0">&lt;44</option>
-<option value="2">45–54</option>
-<option value="3">55–64</option>
-<option value="5">65–74</option>
-<option value="6">≥75</option>
-</select>
-</label>
-
-<label>
-Chronic Health Condition
-<select id="apache_chronic">
-<option value="" selected></option>
-<option value="0">No</option>
-<option value="2">Postoperative Patient</option>
-<option value="5">Nonoperative Patient</option>
-</select>
-</label>
-
-</div>
-
-<div class="actions">
-
-<button
-class="primary"
-type="button"
-onclick="calcAPACHE()">
-Calculate APACHE II
-</button>
-
-<button
-class="secondary"
-type="button"
-onclick="resetAPACHE()">
-Reset
-</button>
-
-</div>
-
-<div id="apache_result" class="result"></div>
-<div id="apache_mortality" class="note"></div>
-
-</section>
-
-  <section class="panel">
-
-<h2>SAPS II</h2>
-
-<p class="note">
-17 variables – logistic mortality prediction model
-</p>
-
-<div class="grid">
-
-<label>
-Age
-<select class="saps">
-<option value="" selected></option>
-<option value="0">&lt;40</option>
-<option value="7">40–59</option>
-<option value="12">60–69</option>
-<option value="15">70–74</option>
-<option value="16">75–79</option>
-<option value="18">≥80</option>
-</select>
-</label>
-
-<label>
-Heart Rate
-<select class="saps">
-<option value="" selected></option>
-<option value="0">70–119</option>
-<option value="2">55–69 / 120–159</option>
-<option value="4">&lt;55 / ≥160</option>
-</select>
-</label>
-
-<label>
-Systolic Blood Pressure
-<select class="saps">
-<option value="" selected></option>
-<option value="0">100–199</option>
-<option value="5">70–99</option>
-<option value="13">&lt;70 / ≥200</option>
-</select>
-</label>
-
-<label>
-Temperature
-<select class="saps">
-<option value="" selected></option>
-<option value="0">≥39</option>
-<option value="3">38–38.9</option>
-<option value="6">&lt;38</option>
-</select>
-</label>
-
-<label>
-Glasgow Coma Scale
-<select class="saps">
-<option value="" selected></option>
-<option value="0">15</option>
-<option value="5">13–14</option>
-<option value="10">10–12</option>
-<option value="15">&lt;10</option>
-</select>
-</label>
-
-<label>
-Oxygenation (PaO₂/FiO₂)
-<select class="saps">
-<option value="" selected></option>
-<option value="0">≥200</option>
-<option value="9">&lt;200</option>
-</select>
-</label>
-
-<label>
-Blood Urea Nitrogen (mg/dL)
-<select class="saps">
-<option value="" selected></option>
-<option value="0">&lt;10</option>
-<option value="6">10–29</option>
-<option value="10">30–59</option>
-<option value="15">≥60</option>
-</select>
-</label>
-
-<label>
-Sodium
-<select class="saps">
-<option value="" selected></option>
-<option value="0">125–144</option>
-<option value="5">&lt;125 / ≥145</option>
-</select>
-</label>
-
-<label>
-Potassium
-<select class="saps">
-<option value="" selected></option>
-<option value="0">3–4.9</option>
-<option value="3">&lt;3 / ≥5</option>
-</select>
-</label>
-
-<label>
-Bicarbonate
-<select class="saps">
-<option value="" selected></option>
-<option value="0">≥20</option>
-<option value="6">&lt;20</option>
-</select>
-</label>
-
-<label>
-Bilirubin
-<select class="saps">
-<option value="" selected></option>
-<option value="0">&lt;4</option>
-<option value="4">4–5.9</option>
-<option value="9">≥6</option>
-</select>
-</label>
-
-<label>
-White Blood Cell Count
-<select class="saps">
-<option value="" selected></option>
-<option value="0">3–20</option>
-<option value="3">&lt;3 / ≥20</option>
-</select>
-</label>
-
-<label>
-Urine Output (24 h)
-<select class="saps">
-<option value="" selected></option>
-<option value="0">≥1 L</option>
-<option value="11">&lt;1 L</option>
-</select>
-</label>
-
-<label>
-Admission Type
-<select class="saps">
-<option value="" selected></option>
-<option value="0">Scheduled</option>
-<option value="6">Emergency</option>
-</select>
-</label>
-
-<label>
-Surgery
-<select class="saps">
-<option value="" selected></option>
-<option value="0">No</option>
-<option value="8">Yes</option>
-</select>
-</label>
-
-<label>
-AIDS
-<select class="saps">
-<option value="" selected></option>
-<option value="0">No</option>
-<option value="17">Yes</option>
-</select>
-</label>
-
-<label>
-Hematologic Malignancy
-<select class="saps">
-<option value="" selected></option>
-<option value="0">No</option>
-<option value="10">Yes</option>
-</select>
-</label>
-
-</div>
-
-<div class="actions">
-  <button type="button" class="primary" onclick="calcSAPS()">Calculate SAPS II</button>
-  <button type="button" class="secondary" onclick="resetSAPS()">Reset</button>
-</div>
-
-<div id="saps_result" class="result"></div>
-<div id="saps_mortality" class="note"></div>
-
-</section>
-
-  <div class="card">
-
-<h3>📊 PESI (Pulmonary Embolism Severity Index)</h3>
-
-<div class="grid-2">
-
-<label class="field">
-<span>Age (years)</span>
-<input type="number" id="pesi_age" min="0">
-</label>
-
-<label class="field">
-<span>Male Sex</span>
-<select id="pesi_male">
-<option value="0">No</option>
-<option value="10">Yes (+10)</option>
-</select>
-</label>
-
-<label class="field">
-<span>Cancer</span>
-<select id="pesi_cancer">
-<option value="0">No</option>
-<option value="30">Yes (+30)</option>
-</select>
-</label>
-
-<label class="field">
-<span>Chronic Heart Failure</span>
-<select id="pesi_chf">
-<option value="0">No</option>
-<option value="10">Yes (+10)</option>
-</select>
-</label>
-
-<label class="field">
-<span>Chronic Lung Disease</span>
-<select id="pesi_copd">
-<option value="0">No</option>
-<option value="10">Yes (+10)</option>
-</select>
-</label>
-
-<label class="field">
-<span>Heart Rate ≥110 bpm</span>
-<select id="pesi_hr">
-<option value="0">No</option>
-<option value="20">Yes (+20)</option>
-</select>
-</label>
-
-<label class="field">
-<span>Systolic Blood Pressure &lt;100 mmHg</span>
-<select id="pesi_sbp">
-<option value="0">No</option>
-<option value="30">Yes (+30)</option>
-</select>
-</label>
-
-<label class="field">
-<span>Respiratory Rate ≥30 breaths/min</span>
-<select id="pesi_rr">
-<option value="0">No</option>
-<option value="20">Yes (+20)</option>
-</select>
-</label>
-
-<label class="field">
-<span>Temperature &lt;36°C</span>
-<select id="pesi_temp">
-<option value="0">No</option>
-<option value="20">Yes (+20)</option>
-</select>
-</label>
-
-<label class="field">
-<span>Altered Mental Status</span>
-<select id="pesi_mental">
-<option value="0">No</option>
-<option value="60">Yes (+60)</option>
-</select>
-</label>
-
-<label class="field">
-<span>Oxygen Saturation &lt;90%</span>
-<select id="pesi_sat">
-<option value="0">No</option>
-<option value="20">Yes (+20)</option>
-</select>
-</label>
-
-</div>
-
-<div class="actions" style="margin-top:1rem;">
-<button type="button" class="btn" id="pesi_calc">
-Calculate PESI
-</button>
-
-<button type="button" class="btn-secondary" id="pesi_reset">
-Reset
-</button>
-</div>
-
-<div id="resultadoPESI" class="resultado"></div>
-<div id="interpretacionPESI" class="note"></div>
-
-</div>
-
-  <div class="card" style="margin-top:1.5rem;">
-
-<h3>📌 Global Pulmonary Embolism Risk Classification</h3>
-
-<div class="grid-2">
-
-<label class="field">
-<span>Hemodynamic Instability</span>
-<select id="tep_hemo">
-<option value="0">No</option>
-<option value="1">Yes</option>
-</select>
-</label>
-
-<label class="field">
-<span>Right Ventricular Dysfunction</span>
-<select id="tep_vd">
-<option value="0">No</option>
-<option value="1">Yes</option>
-</select>
-</label>
-
-<label class="field">
-<span>Elevated Cardiac Troponins</span>
-<select id="tep_trop">
-<option value="0">No</option>
-<option value="1">Yes</option>
-</select>
-</label>
-
-</div>
-
-<div class="actions" style="margin-top:1rem;">
-<button type="button" class="btn" id="tep_calc">
-Classify Risk
-</button>
-</div>
-
-<div id="resultadoTEP" class="resultado"></div>
-<div id="interpretacionTEP" class="note"></div>
-
-</div>
-
-  <section class="plasmic-card">
-  <h2>PLASMIC Score</h2>
-  <p class="subtitle">A seven-component prediction score</p>
-
-  <div class="plasmic-table">
-    <div class="header">
-      <span>Variable</span>
-      <span>Points</span>
+    <nav class="calculator-nav" aria-label="Jump to a score">
+      <a href="#sofa2">SOFA-2</a>
+      <a href="#apache2">APACHE II</a>
+      <a href="#saps2">SAPS II</a>
+      <a href="#sofa1">SOFA-1</a>
+      <a href="#tep-risk">PESI &amp; PE Risk</a>
+      <a href="#clif-sofa-aclf">CLIF-SOFA / ACLF</a>
+      <a href="#plasmic">PLASMIC</a>
+    </nav>
+
+    <!-- SOFA-2 -->
+    <section id="sofa2" class="panel">
+      <h2>SOFA-2 Score</h2>
+      <p class="clinical-scope">
+        <strong>Clinical function and application:</strong> Quantifies organ dysfunction across major physiological systems in critically ill patients to track clinical trajectory and support severity assessment.
+      </p>
+
+      <div class="grid">
+        <label>
+          Respiratory (PaO₂/FiO₂ or support)
+          <select class="sofa">
+            <option value="">Select…</option>
+            <option value="0">0 – Normal / &gt;400</option>
+            <option value="1">1 – Mild dysfunction</option>
+            <option value="2">2 – Moderate dysfunction</option>
+            <option value="3">3 – Severe dysfunction</option>
+            <option value="4">4 – Critical support / failure</option>
+          </select>
+        </label>
+
+        <label>
+          Cardiovascular (MAP / vasopressors)
+          <select class="sofa">
+            <option value="">Select…</option>
+            <option value="0">0 – Normal</option>
+            <option value="1">1 – MAP &lt;70 mmHg</option>
+            <option value="2">2 – Low-dose vasoactive support</option>
+            <option value="3">3 – Moderate vasoactive support</option>
+            <option value="4">4 – High-dose vasoactive support</option>
+          </select>
+        </label>
+
+        <label>
+          Liver (Bilirubin)
+          <select class="sofa">
+            <option value="">Select…</option>
+            <option value="0">0 – &lt;1.2 mg/dL</option>
+            <option value="1">1 – 1.2–1.9 mg/dL</option>
+            <option value="2">2 – 2.0–5.9 mg/dL</option>
+            <option value="3">3 – 6.0–11.9 mg/dL</option>
+            <option value="4">4 – ≥12.0 mg/dL</option>
+          </select>
+        </label>
+
+        <label>
+          Kidney (Creatinine / RRT)
+          <select class="sofa">
+            <option value="">Select…</option>
+            <option value="0">0 – &lt;1.2 mg/dL</option>
+            <option value="1">1 – 1.2–1.9 mg/dL</option>
+            <option value="2">2 – 2.0–3.4 mg/dL</option>
+            <option value="3">3 – 3.5–4.9 mg/dL</option>
+            <option value="4">4 – ≥5.0 mg/dL or RRT</option>
+          </select>
+        </label>
+
+        <label>
+          Coagulation (Platelets)
+          <select class="sofa">
+            <option value="">Select…</option>
+            <option value="0">0 – &gt;150 ×10³/µL</option>
+            <option value="1">1 – ≤150 ×10³/µL</option>
+            <option value="2">2 – ≤100 ×10³/µL</option>
+            <option value="3">3 – ≤50 ×10³/µL</option>
+            <option value="4">4 – ≤20 ×10³/µL</option>
+          </select>
+        </label>
+
+        <label>
+          Neurologic (GCS)
+          <select class="sofa">
+            <option value="">Select…</option>
+            <option value="0">0 – 15</option>
+            <option value="1">1 – 13–14</option>
+            <option value="2">2 – 10–12</option>
+            <option value="3">3 – 6–9</option>
+            <option value="4">4 – &lt;6</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="primary" onclick="calcSOFA()">Calculate SOFA-2</button>
+        <button type="button" class="secondary" onclick="resetSOFA()">Reset</button>
+      </div>
+
+      <div id="sofa_result" class="result" aria-live="polite"></div>
+      <div id="sofa_mortality" class="note" aria-live="polite"></div>
+      <div id="sofa_breakdown" class="note" style="display:none;" aria-live="polite"></div>
+    </section>
+
+    <!-- APACHE II -->
+    <section id="apache2" class="panel">
+      <h2>APACHE II</h2>
+      <p class="note">12 acute physiological variables + age + chronic health conditions.</p>
+
+      <div class="grid">
+        <label>
+          Temperature (°C)
+          <select class="apache">
+            <option value="" selected></option>
+            <option value="0">36–38.4</option>
+            <option value="1">34–35.9 / 38.5–38.9</option>
+            <option value="2">32–33.9 / 39–40.9</option>
+            <option value="3">30–31.9</option>
+            <option value="4">&lt;30 / ≥41</option>
+          </select>
+        </label>
+
+        <label>
+          Mean Arterial Pressure (MAP, mmHg)
+          <select class="apache">
+            <option value="" selected></option>
+            <option value="0">70–109</option>
+            <option value="2">50–69 / 110–129</option>
+            <option value="3">130–159</option>
+            <option value="4">&lt;50 / ≥160</option>
+          </select>
+        </label>
+
+        <label>
+          Heart Rate
+          <select class="apache">
+            <option value="" selected></option>
+            <option value="0">70–109</option>
+            <option value="2">55–69 / 110–139</option>
+            <option value="3">40–54 / 140–179</option>
+            <option value="4">&lt;40 / ≥180</option>
+          </select>
+        </label>
+
+        <label>
+          Respiratory Rate
+          <select class="apache">
+            <option value="" selected></option>
+            <option value="0">12–24</option>
+            <option value="1">10–11 / 25–34</option>
+            <option value="2">6–9</option>
+            <option value="3">35–49</option>
+            <option value="4">&lt;6 / ≥50</option>
+          </select>
+        </label>
+
+        <label for="oxygenation">
+          Oxygenation (PaO₂ / A–a Gradient)
+          <select id="oxygenation" class="apache">
+            <option value="" selected></option>
+            <option value="0">Normal — PaO₂ ≥70 mmHg (FiO₂ &lt;0.5)</option>
+            <option value="1">Mild impairment — PaO₂ 61–70 mmHg (FiO₂ &lt;0.5)</option>
+            <option value="3">Moderate impairment — PaO₂ 55–60 mmHg (FiO₂ &lt;0.5)</option>
+            <option value="4">Severe impairment — PaO₂ &lt;55 mmHg (FiO₂ &lt;0.5)</option>
+            <option value="0">Normal — A–a Gradient &lt;200 mmHg (FiO₂ ≥0.5)</option>
+            <option value="2">Moderate impairment — A–a Gradient 200–349 mmHg (FiO₂ ≥0.5)</option>
+            <option value="3">Severe impairment — A–a Gradient 350–499 mmHg (FiO₂ ≥0.5)</option>
+            <option value="4">Very severe impairment — A–a Gradient ≥500 mmHg (FiO₂ ≥0.5)</option>
+          </select>
+        </label>
+
+        <label>
+          Arterial pH
+          <select class="apache">
+            <option value="" selected></option>
+            <option value="0">7.33–7.49</option>
+            <option value="2">7.25–7.32 / 7.50–7.59</option>
+            <option value="3">7.15–7.24 / 7.60–7.69</option>
+            <option value="4">&lt;7.15 / ≥7.70</option>
+          </select>
+        </label>
+
+        <label>
+          Sodium (mmol/L)
+          <select class="apache">
+            <option value="" selected></option>
+            <option value="0">130–149</option>
+            <option value="1">150–154</option>
+            <option value="2">120–129 / 155–159</option>
+            <option value="3">160–179</option>
+            <option value="4">&lt;120 / ≥180</option>
+          </select>
+        </label>
+
+        <label>
+          Potassium (mmol/L)
+          <select class="apache">
+            <option value="" selected></option>
+            <option value="0">3.5–5.4</option>
+            <option value="1">3.0–3.4 / 5.5–5.9</option>
+            <option value="2">2.5–2.9 / 6.0–6.9</option>
+            <option value="4">&lt;2.5 / ≥7.0</option>
+          </select>
+        </label>
+
+        <label>
+          Creatinine (mg/dL)
+          <select class="apache">
+            <option value="" selected></option>
+            <option value="0">&lt;1.5</option>
+            <option value="2">1.5–1.9</option>
+            <option value="3">2.0–3.4</option>
+            <option value="4">≥3.5</option>
+          </select>
+        </label>
+
+        <label>
+          Hematocrit (%)
+          <select class="apache">
+            <option value="" selected></option>
+            <option value="0">30–45</option>
+            <option value="2">20–29.9 / 46–49.9</option>
+            <option value="3">50–59.9</option>
+            <option value="4">&lt;20 / ≥60</option>
+          </select>
+        </label>
+
+        <label>
+          White Blood Cell Count (×10³/µL)
+          <select class="apache">
+            <option value="" selected></option>
+            <option value="0">3–14.9</option>
+            <option value="1">15–19.9</option>
+            <option value="2">1–2.9 / ≥20</option>
+            <option value="4">&lt;1</option>
+          </select>
+        </label>
+
+        <label>
+          Glasgow Coma Scale
+          <select class="apache">
+            <option value="" selected></option>
+            <option value="0">15</option>
+            <option value="1">13–14</option>
+            <option value="2">10–12</option>
+            <option value="3">6–9</option>
+            <option value="4">&lt;6</option>
+          </select>
+        </label>
+      </div>
+
+      <hr />
+
+      <div class="grid">
+        <label>
+          Age
+          <select id="apache_age">
+            <option value="" selected></option>
+            <option value="0">&lt;44</option>
+            <option value="2">45–54</option>
+            <option value="3">55–64</option>
+            <option value="5">65–74</option>
+            <option value="6">≥75</option>
+          </select>
+        </label>
+
+        <label>
+          Chronic Health Condition
+          <select id="apache_chronic">
+            <option value="" selected></option>
+            <option value="0">No</option>
+            <option value="2">Postoperative Patient</option>
+            <option value="5">Nonoperative Patient</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button class="primary" type="button" onclick="calcAPACHE()">Calculate APACHE II</button>
+        <button class="secondary" type="button" onclick="resetAPACHE()">Reset</button>
+      </div>
+
+      <div id="apache_result" class="result" aria-live="polite"></div>
+      <div id="apache_mortality" class="note" aria-live="polite"></div>
+    </section>
+
+    <!-- SAPS II -->
+    <section id="saps2" class="panel">
+      <h2>SAPS II</h2>
+      <p class="note">17 variables – logistic mortality prediction model.</p>
+
+      <div class="grid">
+        <label>
+          Age
+          <select class="saps">
+            <option value="" selected></option>
+            <option value="0">&lt;40</option>
+            <option value="7">40–59</option>
+            <option value="12">60–69</option>
+            <option value="15">70–74</option>
+            <option value="16">75–79</option>
+            <option value="18">≥80</option>
+          </select>
+        </label>
+
+        <label>
+          Heart Rate
+          <select class="saps">
+            <option value="" selected></option>
+            <option value="0">70–119</option>
+            <option value="2">55–69 / 120–159</option>
+            <option value="4">&lt;55 / ≥160</option>
+          </select>
+        </label>
+
+        <label>
+          Systolic Blood Pressure
+          <select class="saps">
+            <option value="" selected></option>
+            <option value="0">100–199</option>
+            <option value="5">70–99</option>
+            <option value="13">&lt;70 / ≥200</option>
+          </select>
+        </label>
+
+        <label>
+          Temperature
+          <select class="saps">
+            <option value="" selected></option>
+            <option value="0">≥39</option>
+            <option value="3">38–38.9</option>
+            <option value="6">&lt;38</option>
+          </select>
+        </label>
+
+        <label>
+          Glasgow Coma Scale
+          <select class="saps">
+            <option value="" selected></option>
+            <option value="0">15</option>
+            <option value="5">13–14</option>
+            <option value="10">10–12</option>
+            <option value="15">&lt;10</option>
+          </select>
+        </label>
+
+        <label>
+          Oxygenation (PaO₂/FiO₂)
+          <select class="saps">
+            <option value="" selected></option>
+            <option value="0">≥200</option>
+            <option value="9">&lt;200</option>
+          </select>
+        </label>
+
+        <label>
+          Blood Urea Nitrogen (mg/dL)
+          <select class="saps">
+            <option value="" selected></option>
+            <option value="0">&lt;10</option>
+            <option value="6">10–29</option>
+            <option value="10">30–59</option>
+            <option value="15">≥60</option>
+          </select>
+        </label>
+
+        <label>
+          Sodium
+          <select class="saps">
+            <option value="" selected></option>
+            <option value="0">125–144</option>
+            <option value="5">&lt;125 / ≥145</option>
+          </select>
+        </label>
+
+        <label>
+          Potassium
+          <select class="saps">
+            <option value="" selected></option>
+            <option value="0">3–4.9</option>
+            <option value="3">&lt;3 / ≥5</option>
+          </select>
+        </label>
+
+        <label>
+          Bicarbonate
+          <select class="saps">
+            <option value="" selected></option>
+            <option value="0">≥20</option>
+            <option value="6">&lt;20</option>
+          </select>
+        </label>
+
+        <label>
+          Bilirubin
+          <select class="saps">
+            <option value="" selected></option>
+            <option value="0">&lt;4</option>
+            <option value="4">4–5.9</option>
+            <option value="9">≥6</option>
+          </select>
+        </label>
+
+        <label>
+          White Blood Cell Count
+          <select class="saps">
+            <option value="" selected></option>
+            <option value="0">3–20</option>
+            <option value="3">&lt;3 / ≥20</option>
+          </select>
+        </label>
+
+        <label>
+          Urine Output (24 h)
+          <select class="saps">
+            <option value="" selected></option>
+            <option value="0">≥1 L</option>
+            <option value="11">&lt;1 L</option>
+          </select>
+        </label>
+
+        <label>
+          Admission Type
+          <select class="saps">
+            <option value="" selected></option>
+            <option value="0">Scheduled</option>
+            <option value="6">Emergency</option>
+          </select>
+        </label>
+
+        <label>
+          Surgery
+          <select class="saps">
+            <option value="" selected></option>
+            <option value="0">No</option>
+            <option value="8">Yes</option>
+          </select>
+        </label>
+
+        <label>
+          AIDS
+          <select class="saps">
+            <option value="" selected></option>
+            <option value="0">No</option>
+            <option value="17">Yes</option>
+          </select>
+        </label>
+
+        <label>
+          Hematologic Malignancy
+          <select class="saps">
+            <option value="" selected></option>
+            <option value="0">No</option>
+            <option value="10">Yes</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="primary" onclick="calcSAPS()">Calculate SAPS II</button>
+        <button type="button" class="secondary" onclick="resetSAPS()">Reset</button>
+      </div>
+
+      <div id="saps_result" class="result" aria-live="polite"></div>
+      <div id="saps_mortality" class="note" aria-live="polite"></div>
+    </section>
+
+    <!-- SOFA-1 CLASSIC -->
+    <section id="sofa1" class="card">
+      <h2>SOFA-1 Score (Classic SOFA)</h2>
+      <p class="small">
+        Sequential Organ Failure Assessment (SOFA) score for evaluating organ dysfunction and estimating mortality risk in critically ill patients.
+      </p>
+
+      <div class="form-grid">
+        <label>
+          Respiratory (PaO₂/FiO₂)
+          <select class="sofa1">
+            <option value="">Select…</option>
+            <option value="0">&gt;400</option>
+            <option value="1">≤400</option>
+            <option value="2">≤300</option>
+            <option value="3">≤200 with respiratory support</option>
+            <option value="4">≤100 with respiratory support</option>
+          </select>
+        </label>
+
+        <label>
+          Coagulation (Platelets ×10³/µL)
+          <select class="sofa1">
+            <option value="">Select…</option>
+            <option value="0">&gt;150</option>
+            <option value="1">≤150</option>
+            <option value="2">≤100</option>
+            <option value="3">≤50</option>
+            <option value="4">≤20</option>
+          </select>
+        </label>
+
+        <label>
+          Liver (Bilirubin mg/dL)
+          <select class="sofa1">
+            <option value="">Select…</option>
+            <option value="0">&lt;1.2</option>
+            <option value="1">1.2–1.9</option>
+            <option value="2">2.0–5.9</option>
+            <option value="3">6.0–11.9</option>
+            <option value="4">&gt;12.0</option>
+          </select>
+        </label>
+
+        <label>
+          Cardiovascular
+          <select class="sofa1">
+            <option value="">Select…</option>
+            <option value="0">Normal MAP</option>
+            <option value="1">MAP &lt;70 mmHg</option>
+            <option value="2">Dopamine ≤5 or Dobutamine</option>
+            <option value="3">Dopamine &gt;5 or Epinephrine/Norepinephrine ≤0.1</option>
+            <option value="4">Dopamine &gt;15 or Epinephrine/Norepinephrine &gt;0.1</option>
+          </select>
+        </label>
+
+        <label>
+          Central Nervous System (Glasgow Coma Scale)
+          <select class="sofa1">
+            <option value="">Select…</option>
+            <option value="0">15</option>
+            <option value="1">13–14</option>
+            <option value="2">10–12</option>
+            <option value="3">6–9</option>
+            <option value="4">&lt;6</option>
+          </select>
+        </label>
+
+        <label>
+          Renal (Creatinine mg/dL)
+          <select class="sofa1">
+            <option value="">Select…</option>
+            <option value="0">&lt;1.2</option>
+            <option value="1">1.2–1.9</option>
+            <option value="2">2.0–3.4</option>
+            <option value="3">3.5–4.9</option>
+            <option value="4">&gt;5.0 or renal replacement therapy</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="button-group">
+        <button type="button" onclick="calcSOFA1()">Calculate SOFA-1</button>
+        <button type="button" onclick="resetSOFA1()" class="secondary">Reset</button>
+      </div>
+
+      <div class="result-box">
+        <div id="sofa1_result" aria-live="polite"></div>
+        <div id="sofa1_mortality" aria-live="polite"></div>
+        <div id="sofa1_breakdown" style="display:none;" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- PESI & PE RISK -->
+    <section id="tep-risk" class="card">
+      <h3>📊 PESI (Pulmonary Embolism Severity Index)</h3>
+
+      <div class="grid-2">
+        <label class="field">
+          <span>Age (years)</span>
+          <input type="number" id="pesi_age" min="0">
+        </label>
+
+        <label class="field">
+          <span>Male Sex</span>
+          <select id="pesi_male">
+            <option value="0">No</option>
+            <option value="10">Yes (+10)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Cancer</span>
+          <select id="pesi_cancer">
+            <option value="0">No</option>
+            <option value="30">Yes (+30)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Chronic Heart Failure</span>
+          <select id="pesi_chf">
+            <option value="0">No</option>
+            <option value="10">Yes (+10)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Chronic Lung Disease</span>
+          <select id="pesi_copd">
+            <option value="0">No</option>
+            <option value="10">Yes (+10)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Heart Rate ≥110 bpm</span>
+          <select id="pesi_hr">
+            <option value="0">No</option>
+            <option value="20">Yes (+20)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Systolic Blood Pressure &lt;100 mmHg</span>
+          <select id="pesi_sbp">
+            <option value="0">No</option>
+            <option value="30">Yes (+30)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Respiratory Rate ≥30 breaths/min</span>
+          <select id="pesi_rr">
+            <option value="0">No</option>
+            <option value="20">Yes (+20)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Temperature &lt;36°C</span>
+          <select id="pesi_temp">
+            <option value="0">No</option>
+            <option value="20">Yes (+20)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Altered Mental Status</span>
+          <select id="pesi_mental">
+            <option value="0">No</option>
+            <option value="60">Yes (+60)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Oxygen Saturation &lt;90%</span>
+          <select id="pesi_sat">
+            <option value="0">No</option>
+            <option value="20">Yes (+20)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="pesi_calc">Calculate PESI</button>
+        <button type="button" class="btn-secondary" id="pesi_reset">Reset</button>
+      </div>
+
+      <div id="resultadoPESI" class="resultado" aria-live="polite"></div>
+      <div id="interpretacionPESI" class="note" aria-live="polite"></div>
+
+      <hr />
+
+      <h3>📌 Global Pulmonary Embolism Risk Classification</h3>
+
+      <div class="grid-2">
+        <label class="field">
+          <span>Hemodynamic Instability</span>
+          <select id="tep_hemo">
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Right Ventricular Dysfunction</span>
+          <select id="tep_vd">
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Elevated Cardiac Troponins</span>
+          <select id="tep_trop">
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="tep_calc">Classify Risk</button>
+      </div>
+
+      <div id="resultadoTEP" class="resultado" aria-live="polite"></div>
+      <div id="interpretacionTEP" class="note" aria-live="polite"></div>
+    </section>
+
+    <!-- CLIF-SOFA / ACLF -->
+    <section id="clif-sofa-aclf" class="panel">
+      <h2>CLIF-SOFA / CLIF-C ACLF</h2>
+      <p class="clinical-scope">
+        <strong>Clinical function and application:</strong> Evaluates organ failures and dysfunctions in acute-on-chronic liver failure (ACLF) across liver, kidney, brain, coagulation, circulation, and respiration.
+      </p>
+
+      <div class="grid">
+        <label class="field">
+          <span>Bilirubin (mg/dL)</span>
+          <input type="number" id="clif_bili" step="0.1" min="0" placeholder="e.g., 2.5">
+        </label>
+
+        <label class="field">
+          <span>Creatinine (mg/dL)</span>
+          <input type="number" id="clif_creat" step="0.1" min="0" placeholder="e.g., 1.4">
+        </label>
+
+        <label class="field">
+          <span>INR</span>
+          <input type="number" id="clif_inr" step="0.1" min="0" placeholder="e.g., 1.6">
+        </label>
+
+        <label class="field">
+          <span>MAP (mmHg)</span>
+          <input type="number" id="clif_map" step="1" min="0" placeholder="e.g., 72">
+        </label>
+
+        <label class="field">
+          <span>PaO₂/FiO₂ (optional)</span>
+          <input type="number" id="clif_pafi" step="1" min="0" placeholder="e.g., 280">
+        </label>
+
+        <label class="field">
+          <span>SpO₂/FiO₂ (optional)</span>
+          <input type="number" id="clif_spofi" step="1" min="0" placeholder="e.g., 320">
+        </label>
+
+        <label class="field">
+          <span>Hepatic Encephalopathy Grade</span>
+          <select id="clif_he">
+            <option value="0">Grade 0 (None)</option>
+            <option value="1">Grade I</option>
+            <option value="2">Grade II</option>
+            <option value="3">Grade III</option>
+            <option value="4">Grade IV</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Renal Replacement Therapy</span>
+          <select id="clif_rrt">
+            <option value="no">No</option>
+            <option value="si">Yes</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Vasopressor Support</span>
+          <select id="clif_vaso">
+            <option value="no">No</option>
+            <option value="si">Yes</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="primary" onclick="calcularClifSofaAclf()">Calculate CLIF-SOFA</button>
+        <button type="button" class="secondary" onclick="resetClifSofaAclf()">Reset</button>
+      </div>
+
+      <div id="resultadoClifSofa" class="result" aria-live="polite"></div>
+      <div id="interpretacionClifSofa" class="note" aria-live="polite"></div>
+    </section>
+
+    <!-- PLASMIC -->
+    <section id="plasmic" class="plasmic-card">
+      <h2>PLASMIC Score</h2>
+      <p class="small">A seven-component prediction score for severe ADAMTS13 deficiency.</p>
+
+      <div class="plasmic-table">
+        <div class="header">
+          <span>Variable</span>
+          <span>Points</span>
+        </div>
+
+        <label>
+          <span>Platelet count &lt;30 × 10<sup>9</sup>/L</span>
+          <input type="checkbox" value="1">
+        </label>
+
+        <label>
+          <span>
+            Evidence of hemolysis<br>
+            <small>Reticulocyte count &gt;2.5%, undetectable haptoglobin, or indirect bilirubin &gt;2.0 mg/dL</small>
+          </span>
+          <input type="checkbox" value="1">
+        </label>
+
+        <label>
+          <span>No active cancer</span>
+          <input type="checkbox" value="1">
+        </label>
+
+        <label>
+          <span>No history of solid-organ or stem-cell transplant</span>
+          <input type="checkbox" value="1">
+        </label>
+
+        <label>
+          <span>MCV &lt;90 fL</span>
+          <input type="checkbox" value="1">
+        </label>
+
+        <label>
+          <span>INR &lt;1.5</span>
+          <input type="checkbox" value="1">
+        </label>
+
+        <label>
+          <span>Creatinine &lt;2 mg/dL</span>
+          <input type="checkbox" value="1">
+        </label>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <strong>Total score: <span id="plasmicScore">0</span></strong>
+        <p id="plasmicRisk">Score 0–4 – low risk of severe ADAMTS13 deficiency</p>
+      </div>
+
+      <div class="interpretation">
+        <p><strong>Score 0–4</strong> – low risk of severe ADAMTS13 deficiency</p>
+        <p><strong>Score 5</strong> – intermediate risk of severe ADAMTS13 deficiency</p>
+        <p><strong>Score 6 or 7</strong> – high risk of severe ADAMTS13 deficiency</p>
+      </div>
+
+      <p class="reference">
+        Bendapudi PK, Hurwitz S, Fry A, et al. Derivation and external validation of the PLASMIC score for rapid assessment of adults with thrombotic microangiopathies: a cohort study. <em>Lancet Haematol</em>. 2017;4(4):e157–e164.
+      </p>
+    </section>
+
+    <!-- EDITORIAL & FAQ -->
+    <section class="panel seo-panel">
+      <h2>Clinical Background of ICU Scoring Systems</h2>
+      <p>
+        ICU scoring systems quantify organ dysfunction, estimate cohort mortality risk, and
+        standardize clinical communication. Always interpret results alongside serial patient
+        evaluation, clinical trajectory, and institutional guidelines.
+      </p>
+
+      <h2>Frequently Asked Questions</h2>
+      <dl class="faq-list">
+        <dt><h3>What is the difference between SOFA-1 and SOFA-2?</h3></dt>
+        <dd><p>SOFA-1 is the classic organ dysfunction score, whereas SOFA-2 reflects updated organ support and physiological thresholds used in contemporary critical care evaluation.</p></dd>
+
+        <dt><h3>Do APACHE II or SAPS II replace bedside clinical judgment?</h3></dt>
+        <dd><p>No. Severity scores estimate cohort mortality risk and aid communication, but must never replace individualized clinical evaluation or goals-of-care discussions.</p></dd>
+
+        <dt><h3>How is PESI used in acute pulmonary embolism?</h3></dt>
+        <dd><p>PESI stratifies 30-day mortality risk across classes I to V and is integrated with hemodynamic status, right ventricular function, and cardiac biomarkers to classify overall PE risk.</p></dd>
+      </dl>
+
+      <p>
+        Content authored and reviewed by a physician trained in Critical Care and Intensive
+        Medicine. <time datetime="2026-11">Last updated: November 2026</time>.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="/en/referencias-bibliograficasen/referenciasen.html">References</a>
+        <span aria-hidden="true">·</span>
+        <a href="/en/legalen/legalen.html">Legal Notice</a>
+        <span aria-hidden="true">·</span>
+        <a href="/en/privacidad-cookiesen/privacidaden.html">Privacy &amp; Cookies</a>
+        <span aria-hidden="true">·</span>
+        <a href="/en/indexen.html">Home</a>
+      </nav>
+
+      <p class="footer-copy">
+        © <span id="year">2026</span> Critical Care Tools · Educational and clinical support use only.
+        Does not replace medical judgment or institutional guidelines.
+      </p>
     </div>
+  </footer>
 
-    <label>
-      <span>Platelet count &lt;30 × 10<sup>9</sup>/L</span>
-      <input type="checkbox" value="1">
-    </label>
-
-    <label>
-      <span>
-        Evidence of hemolysis<br>
-        <small>
-          Reticulocyte count &gt;2.5%, undetectable haptoglobin,
-          or indirect bilirubin &gt;2.0 mg/dL
-        </small>
-      </span>
-      <input type="checkbox" value="1">
-    </label>
-
-    <label>
-      <span>No active cancer</span>
-      <input type="checkbox" value="1">
-    </label>
-
-    <label>
-      <span>No history of solid-organ or stem-cell transplant</span>
-      <input type="checkbox" value="1">
-    </label>
-
-    <label>
-      <span>MCV &lt;90 fL</span>
-      <input type="checkbox" value="1">
-    </label>
-
-    <label>
-      <span>INR &lt;1.5</span>
-      <input type="checkbox" value="1">
-    </label>
-
-    <label>
-      <span>Creatinine &lt;2 mg/dL</span>
-      <input type="checkbox" value="1">
-    </label>
-  </div>
-
-  <div class="result">
-    <strong>Total score: <span id="plasmicScore">0</span></strong>
-    <p id="plasmicRisk">Score 0–4 – low risk of severe ADAMTS13 deficiency</p>
-  </div>
-
-  <div class="interpretation">
-    <p><strong>Score 0–4</strong> – low risk of severe ADAMTS13 deficiency</p>
-    <p><strong>Score 5</strong> – intermediate risk of severe ADAMTS13 deficiency</p>
-    <p><strong>Score 6 or 7</strong> – high risk of severe ADAMTS13 deficiency</p>
-  </div>
-
-  <p class="reference">
-    Bendapudi PK, Hurwitz S, Fry A, et al. Derivation and external validation
-    of the PLASMIC score for rapid assessment of adults with thrombotic
-    microangiopathies: a cohort study. Lancet Haematol. 2017;4(4):e157–e164.
-  </p>
-</section>
-
-<details class="seo-toggle" open>
-  <summary>View clinical background of ICU scoring systems</summary>
-
-  <section class="panel seo-panel">
-
-    <h2>Clinical Background of ICU Scoring Systems</h2>
-
-    <p>
-      Scoring systems in the Intensive Care Unit (ICU) are essential tools for assessing
-      the severity of critical illness, estimating mortality risk, and supporting clinical
-      decision-making. They help standardize patient evaluation, improve communication
-      between healthcare teams, and allow comparison of outcomes across institutions.
-    </p>
-
-    <h3>Purpose of ICU Scoring Systems</h3>
-    <p>
-      These scores are designed to quantify organ dysfunction, identify high-risk patients,
-      and monitor clinical evolution over time. They are especially useful in sepsis,
-      multiorgan failure, acute respiratory failure, shock, and other complex critical
-      illness scenarios.
-    </p>
-
-    <h3>SOFA (Sequential Organ Failure Assessment)</h3>
-    <p>
-      The <strong>SOFA score</strong> evaluates six organ systems: respiratory,
-      cardiovascular, hepatic, neurological, renal, and hematologic/coagulation function.
-      Each system is assigned 0 to 4 points, allowing clinicians to identify the degree
-      of organ dysfunction.
-    </p>
-
-    <h3>SOFA Interpretation</h3>
-    <p>
-      An increase in SOFA score of 2 or more points is associated with a higher risk of
-      mortality and is a key element in the clinical definition of sepsis. Serial SOFA
-      assessment can help evaluate response to treatment and progression of organ failure.
-    </p>
-
-    <p>
-      Higher SOFA values reflect greater multiorgan involvement and worse prognosis.
-      However, interpretation should always consider the clinical context, baseline organ
-      function, and the dynamic evolution of the patient.
-    </p>
-
-    <h3>APACHE II</h3>
-    <p>
-      <strong>APACHE II</strong> integrates acute physiological variables, age, and chronic
-      health conditions to estimate hospital mortality. It is based on 12 physiological
-      parameters usually assessed during the first 24 hours of ICU admission.
-    </p>
-
-    <h3>APACHE II Interpretation</h3>
-    <p>
-      Higher APACHE II scores correlate with increased mortality risk. This score is widely
-      used for prognostic assessment, severity adjustment, and comparison of ICU performance
-      across populations.
-    </p>
-
-    <h3>SAPS II</h3>
-    <p>
-      <strong>SAPS II</strong> uses a logistic model based on 17 clinical and laboratory
-      variables. It estimates the probability of hospital mortality in critically ill
-      patients and is frequently used for population-level risk adjustment.
-    </p>
-
-    <h3>Differences Between SOFA, APACHE II, and SAPS II</h3>
-    <p>
-      SOFA is mainly used for sequential monitoring of organ dysfunction, while APACHE II
-      and SAPS II are primarily initial prognostic scores. The most appropriate score
-      depends on the clinical objective: monitoring progression, estimating prognosis,
-      or comparing outcomes.
-    </p>
-
-    <h3>PESI in Pulmonary Embolism</h3>
-    <p>
-      The <strong>Pulmonary Embolism Severity Index (PESI)</strong> stratifies mortality
-      risk in patients with acute pulmonary embolism. It can support decisions regarding
-      outpatient management, hospitalization, monitoring intensity, and escalation of care.
-    </p>
-
-    <h3>Clinical Application of Results</h3>
-    <p>
-      Score results should be integrated with global clinical assessment, including
-      hemodynamic status, organ function, lactate, oxygenation, vasopressor requirement,
-      mechanical ventilation, comorbidities, and response to therapy. Trends over time
-      are often more informative than a single isolated measurement.
-    </p>
-
-    <p>
-      In critically ill patients, factors such as sepsis, mechanical ventilation,
-      vasopressor use, renal replacement therapy, bleeding risk, and baseline comorbidities
-      may significantly modify prognosis.
-    </p>
-
-    <h3>Limitations of Scoring Systems</h3>
-    <p>
-      Although useful, scoring systems do not replace clinical judgment. They may
-      underestimate or overestimate risk in selected populations and should always be
-      interpreted alongside the patient's clinical condition, goals of care, and local
-      protocols.
-    </p>
-
-    <h3>Clinical Disclaimer</h3>
-    <p>
-      These tools are intended for educational and clinical support purposes. They do not
-      replace medical judgment, clinical guidelines, or individualized patient evaluation.
-      Therapeutic decisions must be adapted to each patient and institutional practice.
-    </p>
-
-    <h3>References</h3>
-    <p>
-      Vincent JL et al. The SOFA score to describe organ dysfunction/failure.<br>
-      Knaus WA et al. APACHE II: a severity of disease classification system.<br>
-      Le Gall JR et al. SAPS II: a simplified acute physiology score.<br>
-      International critical care and pulmonary embolism guidelines.
-    </p>
-
-  </section>
-</details>
-  
-</main>
-
-<footer class="site-footer">
-  <nav class="footer-nav" aria-label="Footer">
-    <a href="/en/referencias-bibliograficasen/referenciasen.html">Scientific References</a>
-    <span>·</span>
-    <a href="/en/legalen/legalen.html">Legal Notice</a>
-    <span>·</span>
-    <a href="/en/privacidad-cookiesen/privacidaden.html">Privacy &amp; Cookies</a>
-  </nav>
-
-  <p>
-    © 2026 Critical Care Tools · For educational and clinical support purposes only.
-    This platform does not replace professional medical judgment or institutional guidelines.
-  </p>
-</footer>
-
-<script src="/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.js" defer></script>
-
+  <script src="/en/calculadorasen/variablesen/sistemas-puntuacionen/puntuacionen.js?v=2" defer></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
