@@ -1,398 +1,605 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- =========================
+       BASIC META & PERFORMANCE
+  ========================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<!-- =========================
-     Cookiebot (ALWAYS FIRST)
-========================== -->
-<script
-  id="Cookiebot"
-  src="https://consent.cookiebot.com/uc.js"
-  data-cbid="501a395d-6225-4f22-a958-ac2d84bdbd7a"
-  data-blockingmode="auto"
-  type="text/javascript">
-</script>
+  <title>Driving Pressure &amp; Mechanical Ventilation Calculator | PBW and PCO₂ ICU</title>
 
-<!-- =========================
-     Google Consent Mode v2
-========================== -->
-<script data-cookieconsent="ignore">
-  window.dataLayer = window.dataLayer || [];
-  function gtag() {
-    dataLayer.push(arguments);
+  <meta
+    name="description"
+    content="Evidence-based ICU mechanical ventilation and driving pressure calculators: predicted body weight (PBW), static compliance, PCO₂ adjustment, resistive component, transpulmonary pressure, P0.1, and POCC."
+  />
+
+  <meta
+    name="robots"
+    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  />
+  <meta name="author" content="Critical Care Tools" />
+  <meta name="theme-color" content="#102b40" />
+
+  <!-- Preconnect, DNS-prefetch & Preload -->
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+  <link rel="preload" href="/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.css?v=2" as="style" />
+
+  <!-- =========================
+       CANONICAL & HREFLANG
+  ========================== -->
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <link
+    rel="canonical"
+    href="https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html"
+  />
+  <link
+    rel="alternate"
+    hreflang="en"
+    href="https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html"
+  />
+  <link
+    rel="alternate"
+    hreflang="es"
+    href="https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html"
+  />
+  <link
+    rel="alternate"
+    hreflang="x-default"
+    href="https://criticalcaretools.com/"
+  />
+
+  <!-- =========================
+       CSS
+  ========================== -->
+  <link
+    rel="stylesheet"
+    href="/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.css?v=2"
+  />
+
+  <!-- =========================
+       GOOGLE ANALYTICS GA4
+  ========================== -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQREHQ56Q4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-WQREHQ56Q4', { send_page_view: true, transport_type: 'beacon' });
+  </script>
+
+  <!-- =========================
+       STRUCTURED DATA (JSON-LD)
+  ========================== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://criticalcaretools.com/en/indexen.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Clinical Variables",
+        "item": "https://criticalcaretools.com/en/calculadorasen/variablesen/variablesen.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Mechanical Ventilation",
+        "item": "https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html"
+      }
+    ]
   }
+  </script>
 
-  gtag("consent", "default", {
-    ad_personalization: "denied",
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    analytics_storage: "denied",
-    functionality_storage: "denied",
-    personalization_storage: "denied",
-    security_storage: "granted",
-    wait_for_update: 500
-  });
-
-  gtag("set", "ads_data_redaction", true);
-  gtag("set", "url_passthrough", false);
-</script>
-
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-
-<title>Mechanical Ventilation Calculator | PBW, Driving Pressure and PCO₂ Adjustment ICU</title>
-
-<meta name="description"
-      content="ICU invasive mechanical ventilation calculator. Calculate PBW (predicted body weight), Driving Pressure (ΔP) and PCO₂ adjustment. Free clinical support tool for intensive care." />
-
-<meta name="robots" content="index, follow" />
-<meta name="theme-color" content="#f8fafc" />
-
-<link rel="manifest" href="/manifest.json" />
-
-<!-- Canonical -->
-<link rel="canonical"
-      href="https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html" />
-
-<!-- Hreflang -->
-<link rel="alternate" hreflang="en"
-      href="https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html" />
-<link rel="alternate" hreflang="es"
-      href="https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html" />
-<link rel="alternate" hreflang="x-default"
-      href="https://criticalcaretools.com/" />
-
-<!-- Open Graph -->
-<meta property="og:title" content="ICU Mechanical Ventilation Calculator | PBW and Driving Pressure" />
-<meta property="og:description"
-      content="Calculate PBW, Driving Pressure (ΔP) and PCO₂ adjustment in invasive mechanical ventilation. Clinical support tool for intensive care professionals." />
-<meta property="og:type" content="website" />
-<meta property="og:url"
-      content="https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html" />
-<meta property="og:locale" content="en_US" />
-<meta property="og:locale:alternate" content="es_ES" />
-<meta name="google-adsense-account" content="ca-pub-2985318585101906">
-
-<link rel="stylesheet"
-      href="/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.css?v=1" />
-
-<!-- =========================
-     SCHEMA MEDICAL
-========================== -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "MedicalWebPage",
-  "name": "ICU Mechanical Ventilation Calculator",
-  "description": "Tools for PBW, Driving Pressure and PCO2 adjustment calculations in invasive mechanical ventilation.",
-  "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html",
-  "inLanguage": "en",
-  "about": {
-    "@type": "MedicalProcedure",
-    "name": "Invasive mechanical ventilation"
-  },
-  "audience": {
-    "@type": "MedicalAudience",
-    "audienceType": "HealthcareProfessional"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Critical Care Tools",
-    "url": "https://criticalcaretools.com"
-  }
-}
-</script>
-
-<!-- =========================
-     SCHEMA FAQ
-========================== -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is predicted body weight (PBW) in mechanical ventilation?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "PBW is used to calculate the appropriate tidal volume in protective mechanical ventilation, especially in patients with acute respiratory distress syndrome."
-      }
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    "name": "ICU Mechanical Ventilation Calculator",
+    "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html",
+    "inLanguage": "en",
+    "description": "Evidence-based tools for PBW, driving pressure, respiratory system compliance, PCO2 adjustment, resistive component, and transpulmonary pressure in invasive mechanical ventilation.",
+    "about": {
+      "@type": "MedicalProcedure",
+      "name": "Invasive mechanical ventilation"
     },
-    {
-      "@type": "Question",
-      "name": "What is Driving Pressure (ΔP)?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Driving Pressure is the difference between plateau pressure and PEEP. It is associated with the risk of ventilator-induced lung injury."
-      }
+    "audience": {
+      "@type": "MedicalAudience",
+      "audienceType": "HealthcareProfessional"
     },
-    {
-      "@type": "Question",
-      "name": "Do these calculations replace clinical judgment?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. They are support tools and must be interpreted within the individual clinical context of each patient."
-      }
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Critical Care Tools",
+      "url": "https://criticalcaretools.com/en/indexen.html"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Critical Care Tools",
+      "url": "https://criticalcaretools.com/"
     }
-  ]
-}
-</script>
+  }
+  </script>
 
-<!-- =========================
-     Google Analytics GA4
-========================== -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-WQREHQ56Q4"></script>
-<script>
-  gtag('js', new Date());
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "ICU mechanical ventilation calculators",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Predicted Body Weight (PBW)", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html#predicted-body-weight" },
+      { "@type": "ListItem", "position": 2, "name": "PCO₂ Adjustment", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html#pco2-adjustment" },
+      { "@type": "ListItem", "position": 3, "name": "Driving Pressure and Respiratory System Compliance", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html#driving-pressure" },
+      { "@type": "ListItem", "position": 4, "name": "Resistive Component", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html#resistive-component" },
+      { "@type": "ListItem", "position": 5, "name": "Transpulmonary Pressure and Respiratory Mechanics", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html#transpulmonary-pressure" },
+      { "@type": "ListItem", "position": 6, "name": "P0.1 and POCC in Mechanical Ventilation", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html#respiratory-drive-tables" }
+    ]
+  }
+  </script>
 
-  gtag('config', 'G-WQREHQ56Q4', {
-    anonymize_ip: true,
-    send_page_view: true
-  });
-</script>
-
-<!-- =========================
-     Google AdSense
-========================== -->
-<script async
-  src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2985318585101906"
-  crossorigin="anonymous">
-</script>
-
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What tidal volume is used in lung-protective ventilation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In patients with ARDS, a tidal volume around 6 mL/kg of predicted body weight (PBW) is commonly used, adjusted according to plateau pressure, driving pressure, oxygenation, ventilation, and clinical tolerance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What driving pressure is considered elevated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "There is no single universal cutoff for every patient, but elevated values (commonly > 15 cmH2O in ARDS) should prompt review of tidal volume, PEEP, compliance, and overall ventilatory strategy."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does a low static compliance of the respiratory system mean?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Respiratory system compliance is a static measurement encompassing both the lung and chest wall. Low compliance indicates greater pressure change per unit of delivered volume and may reflect lung pathology (ARDS, edema, atelectasis) or chest wall/abdominal factors (obesity, intra-abdominal hypertension, pleural effusion, or chest wall mechanics)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does high peak pressure always indicate lung injury?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Peak pressure can rise due to airway resistance, secretions, or high inspiratory flow. Plateau pressure and driving pressure are generally more informative for alveolar distending stress."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When should transpulmonary pressure be interpreted as a dynamic measurement?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Transpulmonary pressure (and its dynamic components across the respiratory cycle) is helpful in selected patients with complex mechanics, particularly when pleural pressure or chest wall load strongly influences airway pressures."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does an elevated P0.1 indicate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It suggests increased respiratory drive, which can be associated with pain, anxiety, hypoxemia, acidosis, fever, under-assistance, or increased metabolic demand."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does a markedly negative POCC indicate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It may suggest excessive inspiratory effort and risk of patient self-inflicted lung injury (P-SILI), particularly during assisted mechanical ventilation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do these calculators replace the ventilator or clinical guidelines?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. They are educational and decision-support tools. Clinical decisions must rely on patient status, ventilator waveforms, blood gases, lung mechanics, care goals, and institutional protocols."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
+
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<main class="app container">
-
-  <div class="language-switcher">
-    <a href="/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html" class="active">EN</a> |
-    <a href="/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html">ES</a>
-  </div>
-
-  <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href="/en/indexen.html">Home</a>
-    <span aria-hidden="true">›</span>
-    <a href="/en/calculadorasen/variablesen/variablesen.html">Clinical Variables</a>
-    <span aria-hidden="true">›</span>
-    <span aria-current="page">Mechanical Ventilation</span>
-  </nav>
-
-  <header class="app-header">
-    <h1>Mechanical Ventilation</h1>
-    <p class="subtitle">
-      Guidance tools only. Always interpret results within clinical context.
-    </p>
+  <header class="site-top">
+    <div class="topbar">
+      <a class="brand" href="/en/indexen.html" aria-label="Critical Care Tools, home">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Critical Care <strong>Tools</strong></span>
+      </a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="/en/indexen.html">Home</a>
+        <a href="/en/calculadorasen/variablesen/variablesen.html">Clinical Variables</a>
+        <span class="language-switcher" aria-label="Language">
+          <a href="/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html" lang="en" hreflang="en" class="active" aria-current="page">EN</a>
+          <span aria-hidden="true">/</span>
+          <a href="/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html" lang="es" hreflang="es">ES</a>
+        </span>
+      </nav>
+    </div>
   </header>
 
-  <section class="panel">
-    <h2>🫁 Predicted Body Weight (PBW)</h2>
+  <main id="main-content" class="app container">
 
-    <p class="note">
-      ARDSnet-based calculation. Used to define lung-protective ventilation.
-    </p>
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/en/indexen.html">Home</a>
+      <span aria-hidden="true">›</span>
+      <a href="/en/calculadorasen/variablesen/variablesen.html">Clinical Variables</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Mechanical Ventilation</span>
+    </nav>
 
-    <label for="height">Height (cm)</label>
-    <input type="number" id="height" min="80" max="250" />
+    <!-- Header -->
+    <header class="app-header">
+      <span class="page-eyebrow">EVIDENCE-BASED CLINICAL TOOLS / VENTILATION</span>
+      <h1>Mechanical Ventilation Calculators for ICU Patients</h1>
+      <p class="subtitle">
+        Clinical tools to calculate predicted body weight (PBW), driving pressure and static
+        respiratory system compliance, guiding PCO₂ adjustment, resistive component, and
+        transpulmonary mechanics during invasive mechanical ventilation.
+      </p>
+    </header>
 
-    <label for="sex">Sex</label>
-    <select id="sex">
-      <option value="">Select</option>
-      <option value="male">Male</option>
-      <option value="female">Female</option>
-    </select>
+    <section class="panel seo-panel">
+      <h2>Assessment of Ventilatory Mechanics in Intensive Care</h2>
+      <p>
+        Invasive mechanical ventilation is a central intervention in the Intensive Care Unit to
+        support gas exchange, unload respiratory muscles, and stabilize patients with acute
+        respiratory failure. Safe titration requires integrating oxygenation, minute ventilation,
+        airway pressures, compliance, resistance, patient effort, and ventilator synchrony.
+      </p>
+      <p>
+        These calculators provide guiding estimates for lung-protective ventilation in critically
+        ill adults and do not replace ventilator waveform inspection, arterial blood gases,
+        physical examination, or institutional protocols.
+      </p>
+    </section>
 
-    <button type="button" onclick="calculatePBW()">
-      Calculate PBW
-    </button>
+    <nav class="calculator-nav" aria-label="Jump to a calculator">
+      <a href="#predicted-body-weight">PBW</a>
+      <a href="#pco2-adjustment">PCO₂ Adjustment</a>
+      <a href="#driving-pressure">Driving Pressure</a>
+      <a href="#resistive-component">Resistive Component</a>
+      <a href="#transpulmonary-pressure">Transpulmonary Pressure</a>
+      <a href="#respiratory-drive-tables">P0.1 &amp; POCC</a>
+    </nav>
 
-    <div id="resultadoPeso" class="result"></div>
-  </section>
+    <!-- PBW -->
+    <section id="predicted-body-weight" class="panel">
+      <h2>🫁 Predicted Body Weight (PBW)</h2>
 
-  <section class="panel">
-    <h2>🫁 PCO₂ Adjustment</h2>
+      <p class="note">
+        ARDSnet-based calculation using height and biological sex.
+      </p>
+      <p class="clinical-scope">
+        <strong>Clinical function and application:</strong> Applied in mechanically ventilated adults to estimate expected lung size and titrate lung-protective tidal volumes (e.g., 6 mL/kg PBW in ARDS), avoiding overdistension from using actual body weight in overweight or obese patients.
+      </p>
 
-    <p class="note">
-      Inverse relationship between PCO₂ and minute ventilation.
-      Does not replace blood gas analysis or clinical judgment.
-    </p>
+      <div class="form-group">
+        <label for="height">Height (cm)</label>
+        <input type="number" id="height" min="80" max="250" placeholder="e.g., 175" />
 
-    <label for="pco2Current">Current PCO₂ (mmHg)</label>
-    <input type="number" id="pco2Current" step="0.1" />
-
-    <label for="pco2Target">Target PCO₂ (mmHg)</label>
-    <input type="number" id="pco2Target" step="0.1" />
-
-    <div class="grid-2">
-      <div>
-        <label for="rrCurrent">Current RR (breaths/min)</label>
-        <input type="number" id="rrCurrent" />
+        <label for="sex">Sex</label>
+        <select id="sex">
+          <option value="">Select…</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
       </div>
-      <div>
-        <label for="vtCurrent">Current VT (mL)</label>
-        <input type="number" id="vtCurrent" />
+
+      <button type="button" onclick="calculatePBW()">Calculate PBW</button>
+      <div id="resultadoPeso" class="result" aria-live="polite"></div>
+
+      <p class="score-ref">
+        Reference trial: The Acute Respiratory Distress Syndrome Network. Ventilation with lower tidal volumes as compared with traditional tidal volumes for acute lung injury and the acute respiratory distress syndrome. <em>N Engl J Med</em>. 2000;342(18):1301–1308.
+        <a href="https://pubmed.ncbi.nlm.nih.gov/10793162/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 10793162)</a>.
+      </p>
+    </section>
+
+    <!-- PCO2 ADJUSTMENT -->
+    <section id="pco2-adjustment" class="panel">
+      <h2>🫁 PCO₂ Adjustment</h2>
+
+      <p class="note">
+        Guiding estimate based on the inverse relationship between arterial/alveolar PCO₂ and minute ventilation.
+      </p>
+      <p class="clinical-scope">
+        <strong>Clinical function and application:</strong> Supports minute ventilation adjustment (respiratory rate or tidal volume) in ventilated patients when targeting a PCO₂ change, while prioritizing lung protection, pH, permissive hypercapnia when appropriate, and avoidance of dynamic hyperinflation (auto-PEEP).
+      </p>
+
+      <div class="form-group">
+        <label for="pco2Current">Current PCO₂ (mmHg)</label>
+        <input type="number" id="pco2Current" step="0.1" placeholder="e.g., 50" />
+
+        <label for="pco2Target">Target PCO₂ (mmHg)</label>
+        <input type="number" id="pco2Target" step="0.1" placeholder="e.g., 40" />
+
+        <div class="grid-2">
+          <div>
+            <label for="rrCurrent">Current RR (breaths/min)</label>
+            <input type="number" id="rrCurrent" placeholder="e.g., 20" />
+          </div>
+          <div>
+            <label for="vtCurrent">Current VT (mL)</label>
+            <input type="number" id="vtCurrent" placeholder="e.g., 450" />
+          </div>
+        </div>
+
+        <label for="minuteVentCurrent">Current minute ventilation (L/min)</label>
+        <input type="number" id="minuteVentCurrent" step="0.1" placeholder="e.g., 9.0" />
       </div>
+
+      <button type="button" onclick="adjustPCO2()">Calculate adjustment</button>
+      <div id="resultadoPCO2" class="result" aria-live="polite"></div>
+      <div id="resultadoPCO2Detalle" class="note" aria-live="polite"></div>
+
+      <p class="score-ref">
+        Physiologic basis: Inverse relationship between alveolar ventilation and PCO₂ in respiratory physiology; West JB, Luks AM. <em>West's Respiratory Physiology: The Essentials</em>. Wolters Kluwer.
+      </p>
+    </section>
+
+    <!-- DRIVING PRESSURE -->
+    <section id="driving-pressure" class="panel">
+      <h2>🫁 Driving Pressure (ΔP) and Respiratory System Compliance</h2>
+
+      <p class="note">
+        <strong>Static measurements:</strong> <strong>ΔP = Plateau pressure − PEEP</strong> and <strong>Respiratory system compliance (C<sub>rs</sub>) = VT / ΔP</strong>.<br>
+        Note: <strong>respiratory system compliance</strong> encompasses both <strong>the lung and the chest wall</strong>.
+      </p>
+      <p class="clinical-scope">
+        <strong>Clinical function and application:</strong> Statically evaluates cyclic distending pressure (ΔP) and respiratory system compliance (lung + chest wall) during controlled mechanical ventilation with an adequate inspiratory hold and absence of active muscle effort, helping estimate mechanical stress/strain risk in ARDS and acute hypoxemic respiratory failure.
+      </p>
+
+      <div class="form-group">
+        <label for="pplat">Plateau Pressure (cmH₂O)</label>
+        <input type="number" id="pplat" step="0.1" placeholder="e.g., 22" />
+
+        <label for="peep">PEEP (cmH₂O)</label>
+        <input type="number" id="peep" step="0.1" placeholder="e.g., 10" />
+
+        <label for="vt">Tidal Volume (mL)</label>
+        <input type="number" id="vt" step="1" placeholder="e.g., 420" />
+      </div>
+
+      <button type="button" onclick="calculateDeltaP()">Calculate</button>
+      <div id="resultadoDeltaP" class="result" aria-live="polite"></div>
+      <div id="interpretacionDeltaP" class="note" aria-live="polite"></div>
+
+      <p class="score-ref">
+        Landmark study: Amato MBP, Meade MO, Slutsky AS, et al. Driving pressure and survival in the acute respiratory distress syndrome. <em>N Engl J Med</em>. 2015;372(8):747–755.
+        <a href="https://pubmed.ncbi.nlm.nih.gov/25693014/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 25693014)</a>.
+      </p>
+    </section>
+
+    <!-- RESISTIVE COMPONENT -->
+    <section id="resistive-component" class="panel">
+      <h2>🫁 Resistive Component</h2>
+
+      <p class="note">
+        <strong>Resistive component = Peak pressure − Plateau pressure</strong><br>
+        If inspiratory flow is provided, <strong>airway resistance (Raw)</strong> is also calculated.
+      </p>
+      <p class="clinical-scope">
+        <strong>Clinical function and application:</strong> Separates peak airway pressure elevation due to airflow resistance across the airway or circuit from changes in plateau pressure. Applied when peak pressures are elevated to evaluate secretions, bronchospasm, endotracheal tube obstruction/kinking, or high inspiratory flow.
+      </p>
+
+      <div class="form-group">
+        <label for="ppico">Peak Pressure (cmH₂O)</label>
+        <input type="number" id="ppico" step="0.1" placeholder="e.g., 28" />
+
+        <label for="pplat_res">Plateau Pressure (cmH₂O)</label>
+        <input type="number" id="pplat_res" step="0.1" placeholder="e.g., 20" />
+
+        <label for="flujo_insp">
+          Inspiratory Flow (L/min) <span class="inline-note">(optional)</span>
+        </label>
+        <input type="number" id="flujo_insp" step="0.1" placeholder="e.g., 60" />
+      </div>
+
+      <button type="button" onclick="calculateResistiveComponent()">Calculate resistive component</button>
+      <div id="resultadoResistivo" class="result" aria-live="polite"></div>
+      <div id="interpretacionResistivo" class="note" aria-live="polite"></div>
+
+      <p class="score-ref">
+        Clinical reference: Lucangelo U, Bernabè F, Blanch L. Lung mechanics at the bedside: make it simple. <em>Curr Opin Crit Care</em>. 2007;13(1):64–72.
+        <a href="https://pubmed.ncbi.nlm.nih.gov/17198051/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 17198051)</a>.
+      </p>
+    </section>
+
+    <!-- TRANSPULMONARY PRESSURE -->
+    <section id="transpulmonary-pressure" class="panel">
+      <h2>🫁 Transpulmonary Pressure and Respiratory Mechanics</h2>
+
+      <p class="note">
+        <strong>Dynamic measurements:</strong> Evaluates transpulmonary pressure and its dynamic components across the respiratory cycle using esophageal pressure (P<sub>es</sub>).
+      </p>
+      <p class="clinical-scope">
+        <strong>Clinical function and application:</strong> Applied as a dynamic assessment in selected patients with complex respiratory mechanics (e.g., severe obesity, intra-abdominal hypertension, chest wall disorders, or moderate-to-severe ARDS) to distinguish lung from chest wall contributions and guide PEEP titration or overdistension prevention.
+      </p>
+
+      <p class="note">
+        End-expiratory transpulmonary pressure below 0 cmH₂O suggests alveolar collapse risk; inspiratory transpulmonary pressure &lt; 20 cmH₂O is commonly referenced to limit overdistension, and end-expiratory values around 0–10 cmH₂O to limit atelectasis.
+      </p>
+
+      <p class="score-ref">
+        Clinical reference: Talmor D, Sarge T, Malhotra A, et al. Mechanical ventilation guided by esophageal pressure in acute lung injury. <em>N Engl J Med</em>. 2008;359(20):2095–2104.
+        <a href="https://pubmed.ncbi.nlm.nih.gov/19001507/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 19001507)</a>.
+      </p>
+    </section>
+
+    <!-- P0.1 AND POCC -->
+    <section id="respiratory-drive-tables" class="panel">
+      <h2>🫁 P0.1 and POCC in Mechanical Ventilation</h2>
+
+      <p class="clinical-scope">
+        <strong>Clinical function and application:</strong> Applied during assisted mechanical ventilation in critically ill patients to estimate central respiratory drive (P0.1) and inspiratory effort / respiratory muscle pressure (POCC), supporting detection of over-assistance, under-assistance, asynchrony, or risk of patient self-inflicted lung injury (P-SILI).
+      </p>
+
+      <h3>P0.1 (Airway Occlusion Pressure at 100 ms)</h3>
+      <table class="acid-base-table">
+        <caption>Reference ranges and interpretation for P0.1</caption>
+        <thead>
+          <tr>
+            <th scope="col">P0.1</th>
+            <th scope="col">Interpretation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>&lt; 1 cmH₂O</td>
+            <td>Low drive / possible over-assistance.</td>
+          </tr>
+          <tr>
+            <td>1–3.5 cmH₂O</td>
+            <td>Generally appropriate range.</td>
+          </tr>
+          <tr>
+            <td>&gt; 3.5–4 cmH₂O</td>
+            <td>Elevated respiratory drive.</td>
+          </tr>
+          <tr>
+            <td>&gt; 6 cmH₂O</td>
+            <td>Markedly elevated drive / risk of injurious effort.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>POCC (Expiratory Occlusion Pressure)</h3>
+      <table class="acid-base-table">
+        <caption>Reference ranges and interpretation for POCC</caption>
+        <thead>
+          <tr>
+            <th scope="col">POCC</th>
+            <th scope="col">Interpretation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0 to −5 cmH₂O</td>
+            <td>Low inspiratory effort.</td>
+          </tr>
+          <tr>
+            <td>−5 to −10 cmH₂O</td>
+            <td>Moderate inspiratory effort.</td>
+          </tr>
+          <tr>
+            <td>&lt; −10 to −15 cmH₂O</td>
+            <td>High inspiratory effort.</td>
+          </tr>
+          <tr>
+            <td>&lt; −15 cmH₂O</td>
+            <td>Excessive effort / risk of P-SILI.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="score-ref">
+        Clinical references: Whitelaw WA, Derenne JP, Milic-Emili J. Occlusion pressure as a measure of respiratory center output in conscious man. <em>Respir Physiol</em>. 1975 (<a href="https://pubmed.ncbi.nlm.nih.gov/1138276/" target="_blank" rel="noopener noreferrer">PubMed 1138276</a>); Bertoni M, Telias I, Urrea M, et al. A novel non-invasive method to detect excessively high respiratory effort and dynamic transpulmonary driving pressure during mechanical ventilation. <em>Crit Care</em>. 2019 (<a href="https://pubmed.ncbi.nlm.nih.gov/31661029/" target="_blank" rel="noopener noreferrer">PubMed 31661029</a>).
+      </p>
+    </section>
+
+    <!-- SEO & FAQ -->
+    <section class="panel seo-panel">
+      <h2>Clinical Basis of Mechanical Ventilation in the ICU</h2>
+      <p>
+        Invasive mechanical ventilation supports gas exchange and reduces work of breathing in
+        acute respiratory failure, shock, impaired consciousness, complex postoperative care, and
+        multiorgan failure while aiming to prevent ventilator-induced lung injury (VILI).
+      </p>
+
+      <h2>Frequently Asked Questions</h2>
+      <dl class="faq-list">
+        <dt><h3>What tidal volume is used in lung-protective ventilation?</h3></dt>
+        <dd><p>In patients with ARDS, a tidal volume around 6 mL/kg of predicted body weight (PBW) is commonly used, adjusted according to plateau pressure, driving pressure, oxygenation, ventilation, and clinical tolerance.</p></dd>
+
+        <dt><h3>What driving pressure is considered elevated?</h3></dt>
+        <dd><p>There is no single universal cutoff for every patient, but elevated values (commonly &gt; 15 cmH₂O in ARDS) should prompt review of tidal volume, PEEP, compliance, and overall ventilatory strategy.</p></dd>
+
+        <dt><h3>What does a low static compliance of the respiratory system mean?</h3></dt>
+        <dd><p>Respiratory system compliance is a static measurement encompassing both the lung and chest wall. Low compliance indicates greater pressure change per unit of delivered volume and may reflect lung pathology (ARDS, edema, atelectasis) or chest wall/abdominal factors (obesity, intra-abdominal hypertension, pleural effusion, or chest wall mechanics).</p></dd>
+
+        <dt><h3>Does high peak pressure always indicate lung injury?</h3></dt>
+        <dd><p>No. Peak pressure can rise due to airway resistance, secretions, or high inspiratory flow. Plateau pressure and driving pressure are generally more informative for alveolar distending stress.</p></dd>
+
+        <dt><h3>When should transpulmonary pressure be interpreted as a dynamic measurement?</h3></dt>
+        <dd><p>Transpulmonary pressure (and its dynamic components across the respiratory cycle) is helpful in selected patients with complex mechanics, particularly when pleural pressure or chest wall load strongly influences airway pressures.</p></dd>
+
+        <dt><h3>What does an elevated P0.1 indicate?</h3></dt>
+        <dd><p>It suggests increased respiratory drive, which can be associated with pain, anxiety, hypoxemia, acidosis, fever, under-assistance, or increased metabolic demand.</p></dd>
+
+        <dt><h3>What does a markedly negative POCC indicate?</h3></dt>
+        <dd><p>It may suggest excessive inspiratory effort and risk of patient self-inflicted lung injury (P-SILI), particularly during assisted mechanical ventilation.</p></dd>
+
+        <dt><h3>Do these calculators replace the ventilator or clinical guidelines?</h3></dt>
+        <dd><p>No. They are educational and decision-support tools. Clinical decisions must rely on patient status, ventilator waveforms, blood gases, lung mechanics, care goals, and institutional protocols.</p></dd>
+      </dl>
+    </section>
+
+    <aside class="panel seo-panel" aria-label="Editorial responsibility">
+      <h2>Editorial Responsibility</h2>
+      <p>
+        Content authored and reviewed by a physician trained in Critical Care and Intensive
+        Medicine. Critical Care Tools develops evidence-informed educational resources for
+        critically ill patient care.
+      </p>
+      <p>
+        <time datetime="2026-11">Last updated: November 2026</time>.
+      </p>
+    </aside>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="/en/referencias-bibliograficasen/referenciasen.html">References</a>
+        <span aria-hidden="true">·</span>
+        <a href="/en/legalen/legalen.html">Legal Notice</a>
+        <span aria-hidden="true">·</span>
+        <a href="/en/privacidad-cookiesen/privacidaden.html">Privacy &amp; Cookies</a>
+        <span aria-hidden="true">·</span>
+        <a href="/en/indexen.html">Home</a>
+      </nav>
+
+      <p class="footer-copy">
+        © <span id="year">2026</span> Critical Care Tools · Educational and clinical support use only.
+        Does not replace medical judgment or institutional guidelines.
+      </p>
     </div>
+  </footer>
 
-    <label for="minuteVentCurrent">Current minute ventilation (L/min)</label>
-    <input type="number" id="minuteVentCurrent" step="0.1" />
-
-    <button type="button" onclick="adjustPCO2()">
-      Calculate adjustment
-    </button>
-
-    <div id="resultadoPCO2" class="result"></div>
-    <div id="resultadoPCO2Detalle" class="note"></div>
-  </section>
-
-  <section class="panel">
-    <h2>🫁 Driving Pressure (ΔP) and Lung Compliance</h2>
-
-    <p class="note">
-      <strong>ΔP = Plateau pressure − PEEP</strong><br>
-      <strong>Compliance (Crs) = VT / ΔP</strong><br>
-      Assessment of lung stress and respiratory mechanics.
-    </p>
-
-    <label for="pplat">Plateau Pressure (cmH₂O)</label>
-    <input type="number" id="pplat" step="0.1" />
-
-    <label for="peep">PEEP (cmH₂O)</label>
-    <input type="number" id="peep" step="0.1" />
-
-    <label for="vt">Tidal Volume (mL)</label>
-    <input type="number" id="vt" step="1" />
-
-    <button type="button" onclick="calculateDeltaP()">
-      Calculate
-    </button>
-
-    <div id="resultadoDeltaP" class="result"></div>
-    <div id="interpretacionDeltaP" class="note"></div>
-  </section>
-
-  <section class="panel">
-    <h2>🫁 Resistive Component</h2>
-
-    <p class="note">
-      <strong>Resistive component = Peak pressure − Plateau pressure</strong><br>
-      If inspiratory flow is entered, <strong>airway resistance (Raw)</strong> is also calculated.
-    </p>
-
-    <label for="ppico">Peak Pressure (cmH₂O)</label>
-    <input type="number" id="ppico" step="0.1" />
-
-    <label for="pplat_res">Plateau Pressure (cmH₂O)</label>
-    <input type="number" id="pplat_res" step="0.1" />
-
-    <label for="flujo_insp">
-      Inspiratory Flow (L/min) <span class="inline-note">(optional)</span>
-    </label>
-    <input type="number" id="flujo_insp" step="0.1" />
-
-    <button type="button" onclick="calculateResistiveComponent()">
-      Calculate resistive component
-    </button>
-
-    <div id="resultadoResistivo" class="result"></div>
-    <div id="interpretacionResistivo" class="note"></div>
-  </section>
-
-</main>
-
-<section class="panel seo-panel">
-  <h2>Clinical basis of mechanical ventilation in the ICU</h2>
-
-  <p>
-    Invasive mechanical ventilation is a fundamental intervention in the Intensive Care Unit (ICU), used to optimize gas exchange, reduce the work of breathing, and maintain adequate oxygenation in critically ill patients. Its use requires balancing ventilatory support with prevention of ventilator-induced lung injury (VILI).
-  </p>
-
-  <h3>Goal of mechanical ventilation</h3>
-  <p>
-    The main goal is to ensure adequate oxygenation and CO₂ elimination while maintaining hemodynamic stability and minimizing the risk of lung injury. Protective ventilation is the current standard in patients with pulmonary impairment.
-  </p>
-
-  <h3>Predicted body weight (PBW)</h3>
-  <p>
-    Calculation of <strong>predicted body weight (PBW)</strong> is essential to determine the appropriate tidal volume. Unlike actual body weight, PBW is based on height and sex, allowing safer and more physiological ventilation.
-  </p>
-
-  <p>
-    In patients with acute respiratory distress syndrome (ARDS), a tidal volume of approximately <strong>6 mL/kg PBW</strong> is recommended, reducing the risk of volutrauma and improving clinical outcomes.
-  </p>
-
-  <h3>Driving Pressure (ΔP)</h3>
-  <p>
-    <strong>Driving Pressure (ΔP)</strong>, defined as the difference between plateau pressure and PEEP, is an indicator of lung stress. Higher values have been associated with increased mortality in ventilated patients.
-  </p>
-
-  <p>
-    Keeping ΔP low is a key protective ventilation strategy, as it reflects better matching between tidal volume and lung compliance.
-  </p>
-
-  <h3>PCO₂ adjustment</h3>
-  <p>
-    CO₂ elimination depends on minute ventilation, which is the product of tidal volume and respiratory rate. There is an inverse relationship between minute ventilation and PCO₂, which allows ventilatory adjustment to correct acid-base disturbances.
-  </p>
-
-  <p>
-    However, adjustments must be made carefully to avoid complications such as hyperventilation, increased intrathoracic pressure, or lung injury.
-  </p>
-
-  <h3>Clinical application of results</h3>
-  <p>
-    Values obtained with these tools must be interpreted together with arterial blood gases, lung mechanics, and the overall clinical condition of the patient. Mechanical ventilation is a dynamic process that requires continuous reassessment.
-  </p>
-
-  <h3>Factors affecting ventilation</h3>
-  <p>
-    Factors such as lung compliance, airway resistance, sedation, spontaneous breathing, and hemodynamic status can significantly modify the response to mechanical ventilation.
-  </p>
-
-  <h3>Importance of protective ventilation</h3>
-  <p>
-    Protective ventilation aims to reduce lung injury by using low tidal volumes, limited plateau pressure, and appropriate PEEP. This strategy has been shown to improve survival in patients with ARDS.
-  </p>
-
-  <h3>Clinical warning</h3>
-  <p>
-    These tools are intended for educational and clinical support purposes only. They do not replace medical judgment or clinical guidelines. Decisions must be individualized according to the patient’s condition.
-  </p>
-
-  <h3>References</h3>
-  <p>
-    ARDSnet Ventilation Protocol.<br>
-    Amato MB et al. Driving pressure and survival in ARDS.<br>
-    International guidelines for mechanical ventilation in intensive care.
-  </p>
-</section>
-
-<footer class="site-footer">
-  <nav class="footer-nav" aria-label="Footer">
-    <a href="/en/referencias-bibliograficasen/referenciasen.html">References</a>
-    <span aria-hidden="true">·</span>
-    <a href="/en/legalen/legalen.html">Legal Notice</a>
-    <span aria-hidden="true">·</span>
-    <a href="/en/privacidad-cookiesen/privacidaden.html">Privacy & Cookies</a>
-  </nav>
-
-  <p>
-    © 2026 Critical Care Tools · Educational and clinical support use.
-    Does not replace medical judgment or institutional guidelines.
-  </p>
-</footer>
-
-<script src="/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.js?v=1" defer></script>
-<script src="/en/calculadorasen/variablesen/ventilacion-mecanicaen/driving-pressureen.js?v=1" defer></script>
-<script src="/assets/js/analytics-clinical.js" defer></script>
-
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('/sw.js');
-  });
-}
-</script>
-
+  <script src="/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.js?v=2" defer></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
