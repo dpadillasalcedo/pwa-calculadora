@@ -27,7 +27,7 @@ function calcularGCEco() {
   if ([d, vti, fc].includes(null)) return;
 
   const gc = ((Math.PI * (d / 2) ** 2) * vti * fc) / 1000;
-  const gc15 = gc * 1.15;
+  const gc10 = gc * 1.10;
   const normal = "Normal: 4–6 L/min";
 
   const interp =
@@ -39,7 +39,7 @@ function calcularGCEco() {
     "resultadoGCEco",
     `
     <strong>GC:</strong> ${gc.toFixed(2)} L/min<br>
-    <strong>GC +10% (respondedor):</strong> ${gc15.toFixed(2)} L/min
+    <strong>GC +10% (respondedor):</strong> ${gc10.toFixed(2)} L/min
     `
   );
 
