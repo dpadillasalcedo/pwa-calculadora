@@ -1,256 +1,748 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- =========================
+       BASIC META & PERFORMANCE
+  ========================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Cookiebot -->
-  <script
-    id="Cookiebot"
-    src="https://consent.cookiebot.com/uc.js"
-    data-cbid="501a395d-6225-4f22-a958-ac2d84bdbd7a"
-    data-blockingmode="auto"
-    type="text/javascript">
-  </script>
+  <title>Vancomycin Calculator (Renal Dosing &amp; Continuous Infusion) &amp; Beta-Lactams | ICU</title>
 
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    name="description"
+    content="Continuous infusion vancomycin calculator with renal adjustment (MDRD) and extended/continuous infusion guide for beta-lactams in the intensive care unit."
+  />
 
-  <title>Drug Dosing | ICU Calculators | Critical Care Tools</title>
+  <meta
+    name="robots"
+    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  />
+  <meta name="author" content="Critical Care Tools" />
+  <meta name="theme-color" content="#102b40" />
 
-  <meta name="description"
-        content="ICU drug dosing calculator. Continuous infusion vancomycin dosing based on renal function. Educational clinical support tool.">
+  <!-- Preconnect, DNS-prefetch & Preload -->
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+  <link rel="preload" href="/en/calculadorasen/infusion-farmacosen/farmacosen.css?v=2" as="style" />
 
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#020617">
+  <!-- =========================
+       CANONICAL & HREFLANG
+  ========================== -->
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
-  <link rel="manifest" href="/manifest.json">
+  <link
+    rel="canonical"
+    href="https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacosen.html"
+  />
+  <link
+    rel="alternate"
+    hreflang="en"
+    href="https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacosen.html"
+  />
+  <link
+    rel="alternate"
+    hreflang="es"
+    href="https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacos.html"
+  />
+  <link
+    rel="alternate"
+    hreflang="x-default"
+    href="https://criticalcaretools.com/"
+  />
 
-  <!-- Canonical -->
-  <link rel="canonical"
-        href="https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacosen.html">
+  <!-- =========================
+       CSS
+  ========================== -->
+  <link
+    rel="stylesheet"
+    href="/en/calculadorasen/infusion-farmacosen/farmacosen.css?v=2"
+  />
 
-  <!-- Hreflang -->
-  <link rel="alternate" hreflang="en"
-        href="https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacosen.html">
-  <link rel="alternate" hreflang="es"
-        href="https://criticalcaretools.com/calculadoras/infusion-farmacos/farmacos.html">
-  <link rel="alternate" hreflang="x-default"
-        href="https://criticalcaretools.com/">
-
-  <!-- Open Graph -->
-  <meta property="og:title"
-        content="Drug Dosing | ICU Calculators">
-  <meta property="og:description"
-        content="Continuous infusion vancomycin dosing calculator for ICU.">
-  <meta property="og:type" content="website">
-  <meta property="og:url"
-        content="https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacosen.html">
-
-  <meta name="google-adsense-account" content="ca-pub-2985318585101906">
-
-  <!-- CSS -->
-  <link rel="stylesheet"
-        href="/en/calculadorasen/infusion-farmacosen/farmacosen.css">
-
-  <!-- Performance -->
-  <link rel="preconnect" href="https://www.googletagmanager.com">
-  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
-
-  <!-- GA4 compatible with Cookiebot -->
-  <script async
-    src="https://www.googletagmanager.com/gtag/js?id=G-WQREHQ56Q4"
-    data-cookieconsent="statistics">
-  </script>
-
-  <script data-cookieconsent="statistics">
+  <!-- =========================
+       GOOGLE ANALYTICS GA4
+  ========================== -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQREHQ56Q4"></script>
+  <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    function gtag(){ dataLayer.push(arguments); }
     gtag('js', new Date());
-    gtag('config', 'G-WQREHQ56Q4', { anonymize_ip: true });
+    gtag('config', 'G-WQREHQ56Q4', { send_page_view: true, transport_type: 'beacon' });
+  </script>
+
+  <!-- =========================
+       STRUCTURED DATA (JSON-LD)
+  ========================== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://criticalcaretools.com/en/indexen.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Drug Infusions",
+        "item": "https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacosen.html"
+      }
+    ]
+  }
   </script>
 
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://criticalcaretools.com/#organization",
-      "name": "Critical Care Tools",
-      "url": "https://criticalcaretools.com/",
-      "description": "Educational platform providing clinical scoring calculators and decision-support tools for intensive care medicine.",
-      "logo": "https://criticalcaretools.com/assets/logo.png"
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    "name": "Continuous Infusion Vancomycin Calculator and Beta-Lactams ICU",
+    "url": "https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacosen.html",
+    "inLanguage": "en",
+    "description": "Evidence-based clinical tool to estimate continuous infusion vancomycin dosing and consult extended or continuous infusion parameters for beta-lactams in critically ill adults.",
+    "about": {
+      "@type": "Drug",
+      "name": "Vancomycin and beta-lactams"
     },
-    {
+    "audience": {
+      "@type": "MedicalAudience",
+      "audienceType": "HealthcareProfessional"
+    },
+    "isPartOf": {
       "@type": "WebSite",
-      "@id": "https://criticalcaretools.com/#website",
-      "url": "https://criticalcaretools.com/",
       "name": "Critical Care Tools",
-      "inLanguage": ["es", "en"],
-      "publisher": {
-        "@id": "https://criticalcaretools.com/#organization"
-      }
+      "url": "https://criticalcaretools.com/en/indexen.html"
     },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://criticalcaretools.com/#app",
-      "name": "Critical Care Tools Clinical Calculators",
-      "applicationCategory": "MedicalApplication",
-      "operatingSystem": "All",
-      "browserRequirements": "Requires JavaScript",
-      "audience": {
-        "@type": "MedicalAudience",
-        "audienceType": "MedicalProfessional"
-      },
-      "about": [
-        {
-          "@type": "MedicalEntity",
-          "name": "Clinical scoring systems in intensive care"
-        },
-        {
-          "@type": "MedicalEntity",
-          "name": "Severity of illness scores"
-        },
-        {
-          "@type": "MedicalEntity",
-          "name": "Neurological assessment scales"
-        }
-      ],
-      "publisher": {
-        "@id": "https://criticalcaretools.com/#organization"
-      }
+    "publisher": {
+      "@type": "Organization",
+      "name": "Critical Care Tools",
+      "url": "https://criticalcaretools.com/"
     }
-  ]
-}
-</script>
+  }
+  </script>
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Continuous Infusion Vancomycin Calculator",
+    "url": "https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacosen.html",
+    "applicationCategory": "MedicalApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "description": "Web tool to estimate continuous infusion vancomycin dosing in critically ill patients.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Critical Care Tools",
+      "url": "https://criticalcaretools.com/"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "ICU antimicrobial infusion tools",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Continuous Infusion Vancomycin Calculator",
+        "url": "https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacosen.html#vancomycin"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Extended and Continuous Infusion Beta-Lactams Guide",
+        "url": "https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacosen.html#beta-lactams"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "ICU Drug Formulary",
+        "url": "https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacotecaen.html"
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does this calculator replace therapeutic drug monitoring of vancomycin?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The calculator only provides an initial or guiding estimate. Plasma concentration monitoring and individualized adjustment remain essential."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can it be used in patients on renal replacement therapy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Those patients require dedicated regimens based on dialysis modality, effluent/dialysis dose, filter characteristics, and measured drug levels. This estimate may not apply."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which clinical data matter most when interpreting results?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Current creatinine, renal function trajectory, body weight, hemodynamic status, source of infection, pathogen MIC, measured concentrations, and clinical response."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should the calculated dose be adjusted during the ICU stay?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Pharmacokinetics in the ICU can shift within hours. Reassess dosing with renal function changes, fluid balance, vasopressor support, sepsis progression, or new vancomycin levels."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<main class="container">
-
-  <div class="language-switcher">
-  <a href="/en/calculadorasen/infusion-farmacosen/farmacosen.html" class="active">EN</a> |
-  <a href="/calculadoras/infusion-farmacos/farmacos.html">ES</a>
-</div>
-
-
-  <!-- Breadcrumb -->
-<nav class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/en/indexen.html">Home</a>
-  <span aria-hidden="true">›</span>
-  <span>Drug Dosing</span>
-</nav>
-
-
-  <!-- HEADER -->
-  <header class="app-header">
-    <h1>Drug Dosing</h1>
-    <p class="subtitle">
-      Educational calculators. Always interpret results within clinical context.
-    </p>
+  <header class="site-top">
+    <div class="topbar">
+      <a class="brand" href="/en/indexen.html" aria-label="Critical Care Tools, home">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Critical Care <strong>Tools</strong></span>
+      </a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="/en/indexen.html">Home</a>
+        <a href="#vancomycin">Vancomycin</a>
+        <a href="#beta-lactams">Beta-Lactams</a>
+        <span class="language-switcher" aria-label="Language">
+          <a href="/en/calculadorasen/infusion-farmacosen/farmacosen.html" lang="en" hreflang="en" class="active" aria-current="page">EN</a>
+          <span aria-hidden="true">/</span>
+          <a href="/calculadoras/infusion-farmacos/farmacos.html" lang="es" hreflang="es">ES</a>
+        </span>
+      </nav>
+    </div>
   </header>
 
-  <!-- =========================
-       VANCOMYCIN BLOCK
-  ========================= -->
-  <section class="panel" aria-labelledby="vanco-title">
+  <main id="main-content" class="app container">
 
-    <h2 id="vanco-title">
-      CONTINUOUS INFUSION VANCOMYCIN DOSING CALCULATOR
-    </h2>
-
-    <p class="note">
-      Based on estimated renal function (MDRD) and target vancomycin concentration.
-      Educational use only. Does not replace therapeutic drug monitoring,
-      institutional guidelines, or clinical judgment.
-    </p>
-
-    <div class="grid-2">
-
-      <div class="field">
-        <label for="cr">Serum Creatinine (mg/dL)</label>
-        <input type="number" id="cr" step="0.01" min="0" placeholder="e.g. 1.2" />
-      </div>
-
-      <div class="field">
-        <label for="edad">Age (years)</label>
-        <input type="number" id="edad" step="1" min="0" placeholder="e.g. 65" />
-      </div>
-
-      <div class="field">
-        <label for="sexo">Sex</label>
-        <select id="sexo">
-          <option value="">Select</option>
-          <option value="v">Male</option>
-          <option value="m">Female</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="meta">Target Vancomycin Level (mg/L)</label>
-        <input type="number" id="meta" step="0.1" min="0" placeholder="e.g. 20" />
-      </div>
-
-      <div class="field">
-        <label for="peso">Actual Body Weight (kg)</label>
-        <input type="number" id="peso" step="0.1" min="0" placeholder="e.g. 70" />
-      </div>
-
-    </div>
-
-    <div class="actions">
-      <button type="button" id="btnCalcular">Calculate</button>
-      <button type="button" class="btn-secondary" id="btnLimpiar">Reset</button>
-    </div>
-
-    <div id="errores" class="callout hidden" role="alert"></div>
-
-    <div class="results">
-      <div id="res-egfr" class="resultado"></div>
-      <div id="res-cl" class="resultado"></div>
-      <div id="res-mant" class="resultado"></div>
-      <div id="res-carga" class="resultado"></div>
-      <div id="res-notas" class="note"></div>
-    </div>
-
-  </section>
-
-  <!-- =========================
-       ICU PHARMACOPEDIA CTA
-  ========================= -->
-  <section>
-    <nav class="cta-nav" aria-label="ICU Pharmacopoeia Access">
-      <div class="nav-links">
-        <a class="nav-link nav-primary"
-           href="https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacotecaen.html"
-           target="_blank" rel="noopener">
-          💊 ACCESS ICU PHARMACOPEDIA 💊
-        </a>
-      </div>
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/en/indexen.html">Home</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Drug Infusions</span>
     </nav>
-  </section>
 
-</main>
+    <header class="app-header">
+      <span class="page-eyebrow">EVIDENCE-BASED CLINICAL TOOLS / PHARMACOLOGY</span>
+      <h1>Continuous Infusion Vancomycin Calculator &amp; Beta-Lactams</h1>
+      <p class="subtitle">
+        Clinical tools to estimate guiding continuous infusion vancomycin dosing and review
+        reconstitution, dilution, stability, and extended or continuous infusion parameters for
+        beta-lactams in critically ill adults.
+      </p>
+    </header>
 
-<!-- FOOTER -->
-<footer>
+    <section class="panel seo-panel">
+      <h2>Pharmacokinetics and Antimicrobial Optimization in the ICU</h2>
+      <p>
+        In critically ill patients, vancomycin and beta-lactam pharmacokinetics can shift markedly
+        due to sepsis, shock, expanded volume of distribution, hypoalbuminemia, augmented renal
+        clearance, or acute kidney injury. Optimizing antimicrobial exposure early is essential to
+        reach PK/PD targets while limiting toxicity.
+      </p>
+      <p>
+        These tools are for educational and clinical support purposes only and must be interpreted
+        alongside therapeutic drug monitoring (TDM), dynamic renal function, infection source,
+        microbiology, and institutional protocols.
+      </p>
+    </section>
 
-  <nav class="footer-nav">
-    <a href="/en/referencias-bibliograficasen/referenciasen.html">Scientific References</a> ·
-    <a href="/en/legalen/legalen.html">Legal Notice</a> ·
-    <a href="/en/privacidad-cookiesen/privacidaden.html">Privacy & Cookies</a>
-  </nav>
+    <section>
+      <nav class="cta-nav" aria-label="ICU Formulary Access">
+        <div class="nav-links">
+          <a class="nav-link nav-primary"
+             href="https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacotecaen.html">
+            Explore the ICU Drug Formulary ↗
+          </a>
+        </div>
+      </nav>
+    </section>
 
-  <p>
-    © 2026 Critical Care Tools · Educational and clinical support use only.
-    Does not replace medical judgment or institutional guidelines.
-  </p>
+    <!-- VANCOMYCIN CALCULATOR -->
+    <section id="vancomycin" class="panel" aria-labelledby="vanco-title">
+      <h2 id="vanco-title">Continuous Infusion Vancomycin Dosing Calculator</h2>
 
-</footer>
+      <p class="note">
+        Based on estimated glomerular filtration rate (MDRD) and target steady-state concentration.
+        Educational use only. Does not replace therapeutic drug monitoring, clinical guidelines, or
+        medical judgment.
+      </p>
 
-<script src="/en/calculadorasen/infusion-farmacosen/farmacosen.js" defer></script>
+      <p class="clinical-scope">
+        <strong>Clinical function and application:</strong> Applied in critically ill adults with suspected or confirmed serious Gram-positive infections (such as methicillin-resistant <em>Staphylococcus aureus</em>) to estimate an initial loading dose (25 mg/kg, maximum 2 g) and a guiding 24-hour continuous infusion maintenance dose from MDRD eGFR and target concentration. Requires level monitoring and reassessment with renal changes or renal replacement therapy.
+      </p>
 
+      <div class="grid-2">
+        <div class="field">
+          <label for="cr">Serum Creatinine (mg/dL)</label>
+          <input type="number" id="cr" step="0.01" min="0" placeholder="e.g., 1.2" />
+        </div>
+
+        <div class="field">
+          <label for="edad">Age (years)</label>
+          <input type="number" id="edad" step="1" min="0" placeholder="e.g., 65" />
+        </div>
+
+        <div class="field">
+          <label for="sexo">Sex</label>
+          <select id="sexo">
+            <option value="">Select…</option>
+            <option value="v">Male</option>
+            <option value="m">Female</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="meta">Target Vancomycin Level (mg/L)</label>
+          <input type="number" id="meta" step="0.1" min="0" placeholder="e.g., 20" />
+        </div>
+
+        <div class="field">
+          <label for="peso">Actual Body Weight (kg)</label>
+          <input type="number" id="peso" step="0.1" min="0" placeholder="e.g., 70" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="btnCalcular">Calculate</button>
+        <button type="button" class="btn-secondary" id="btnLimpiar">Reset</button>
+      </div>
+
+      <div id="errores" class="callout hidden" role="alert"></div>
+
+      <div class="results">
+        <div id="res-egfr" class="resultado" aria-live="polite"></div>
+        <div id="res-cl" class="resultado" aria-live="polite"></div>
+        <div id="res-mant" class="resultado" aria-live="polite"></div>
+        <div id="res-carga" class="resultado" aria-live="polite"></div>
+        <div id="res-notas" class="note" aria-live="polite"></div>
+      </div>
+
+      <p class="score-ref">
+        Clinical guideline: Rybak MJ, Le J, Lodise TP, et al. Therapeutic monitoring of vancomycin for serious methicillin-resistant <em>Staphylococcus aureus</em> infections: a revised consensus guideline and review by ASHP, IDSA, PIDS, and SIDP. <em>Am J Health Syst Pharm</em>. 2020;77(11):835–864 (<a href="https://pubmed.ncbi.nlm.nih.gov/32191793/" target="_blank" rel="noopener noreferrer">PubMed 32191793</a>).
+      </p>
+    </section>
+
+    <!-- BETA-LACTAMS TABLE -->
+    <section id="beta-lactams" class="betalactamicos-section">
+      <div class="tabla-header">
+        <div>
+          <h2>Extended &amp; Continuous Infusion Beta-Lactams</h2>
+          <p>
+            Reconstitution, dilution, stability, loading dose, and infusion time guidance.
+          </p>
+        </div>
+      </div>
+
+      <p class="clinical-scope">
+        <strong>Clinical function and application:</strong> Consulted in the ICU or inpatient wards to verify diluents, maximum concentrations, room-temperature stability, suitability for extended or continuous infusion (optimizing free time above MIC, <em>f</em>T &gt; MIC), and loading dose infusion times. Always verify local prescribing information and dilution stability.
+      </p>
+
+      <div class="tabla-controles">
+        <input
+          type="search"
+          id="buscarAntibiotico"
+          placeholder="Search antibiotic..."
+          aria-label="Search antibiotic"
+        />
+
+        <div class="tabla-filtros">
+          <button
+            type="button"
+            class="filtro-btn active"
+            id="btnTodos"
+            aria-pressed="true"
+          >
+            All
+          </button>
+
+          <button
+            type="button"
+            class="filtro-btn"
+            id="btnIC"
+            aria-pressed="false"
+          >
+            CI Eligible
+          </button>
+        </div>
+      </div>
+
+      <p id="contadorResultados" class="contador-resultados" aria-live="polite"></p>
+
+      <div class="tabla-scroll">
+        <table class="tabla-betalactamicos" id="tablaBetalactamicos">
+          <caption>Guide to reconstitution, dilution, stability, and extended/continuous infusion of beta-lactams</caption>
+          <thead>
+            <tr>
+              <th scope="col">Antibiotic</th>
+              <th scope="col">Vial</th>
+              <th scope="col">Reconstitution</th>
+              <th scope="col">Dilution</th>
+              <th scope="col">Diluents</th>
+              <th scope="col">Stability</th>
+              <th scope="col">Extended Infusion</th>
+              <th scope="col">Loading Dose</th>
+              <th scope="col">Loading Infusion</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr data-antibiotico="ampicillin" data-ic="no">
+              <th scope="row">Ampicillin</th>
+              <td>Vial / 1 g</td>
+              <td>10 mL WFI per vial</td>
+              <td>
+                100 mL
+                <span class="dato-secundario">Max concentration 30 mg/mL</span>
+              </td>
+              <td>NS</td>
+              <td>8 h at RT</td>
+              <td>
+                <span class="badge-tiempo">3 hours</span>
+                <span class="dato-secundario">Assess clinical need</span>
+              </td>
+              <td>
+                1 g or 2 g
+                <span class="dato-secundario">Full dose per indication</span>
+              </td>
+              <td>
+                30 min ideal
+                <span class="dato-secundario">Max 60 min</span>
+              </td>
+            </tr>
+
+            <tr data-antibiotico="ampicillin sulbactam" data-ic="no">
+              <th scope="row">Ampicillin-sulbactam</th>
+              <td>Vial / 1.5 g</td>
+              <td>10 mL WFI per vial</td>
+              <td>
+                100 mL
+                <span class="dato-secundario">Max concentration 30 mg/mL</span>
+              </td>
+              <td>NS</td>
+              <td>8 h at RT</td>
+              <td>
+                <span class="badge-tiempo">3 hours</span>
+                <span class="dato-secundario">Assess clinical need</span>
+              </td>
+              <td>
+                1.5 g or 3 g
+                <span class="dato-secundario">Full dose per indication</span>
+              </td>
+              <td>
+                30 min ideal
+                <span class="dato-secundario">Max 60 min</span>
+              </td>
+            </tr>
+
+            <tr data-antibiotico="cefazolin" data-ic="no">
+              <th scope="row">Cefazolin</th>
+              <td>Vial / 1 g</td>
+              <td>10 mL WFI or NS per vial</td>
+              <td>
+                100 mL
+                <span class="dato-secundario">Max concentration 20 mg/mL</span>
+              </td>
+              <td>NS / D5W</td>
+              <td>24 h at RT</td>
+              <td>
+                <span class="badge-tiempo">3 hours</span>
+              </td>
+              <td>
+                1 g or 2 g
+                <span class="dato-secundario">Full dose per indication</span>
+              </td>
+              <td>
+                30 min ideal
+                <span class="dato-secundario">Max 60 min</span>
+              </td>
+            </tr>
+
+            <tr data-antibiotico="cefepime" data-ic="si">
+              <th scope="row">
+                Cefepime
+                <span class="badge-ic">CI Eligible</span>
+              </th>
+              <td>Vial / 2 g</td>
+              <td>20 mL WFI, NS, or D5W</td>
+              <td>
+                100 mL
+                <span class="dato-secundario">Max concentration 40 mg/mL</span>
+              </td>
+              <td>NS / D5W</td>
+              <td>24 h at RT</td>
+              <td>
+                <span class="badge-tiempo">3 hours</span>
+                <span class="dato-secundario ic-text">Admits continuous infusion</span>
+              </td>
+              <td>
+                1 g or 2 g
+                <span class="dato-secundario">Full dose per indication</span>
+              </td>
+              <td>
+                30 min ideal
+                <span class="dato-secundario">Max 60 min</span>
+              </td>
+            </tr>
+
+            <tr data-antibiotico="ceftazidime" data-ic="si">
+              <th scope="row">
+                Ceftazidime
+                <span class="badge-ic">CI Eligible</span>
+              </th>
+              <td>Vial / 1 g</td>
+              <td>10 mL WFI, NS, or D5W per vial</td>
+              <td>
+                100 mL
+                <span class="dato-secundario">Max concentration 40 mg/mL</span>
+              </td>
+              <td>NS / D5W</td>
+              <td>24 h at RT</td>
+              <td>
+                <span class="badge-tiempo">3 hours</span>
+                <span class="dato-secundario ic-text">Admits continuous infusion</span>
+              </td>
+              <td>
+                1 g or 2 g
+                <span class="dato-secundario">Full dose per indication</span>
+              </td>
+              <td>30 minutes</td>
+            </tr>
+
+            <tr data-antibiotico="ceftazidime avibactam caz avi" data-ic="no">
+              <th scope="row">
+                Ceftazidime-avibactam
+                <span class="abreviatura">CAZ-AVI</span>
+              </th>
+              <td>Vial / 2.5 g</td>
+              <td>
+                10 mL WFI, NS, or D5W
+                <span class="dato-secundario">Final volume ~12 mL due to displacement</span>
+              </td>
+              <td>
+                100 mL
+                <span class="dato-secundario">Max concentration 40 mg/mL</span>
+              </td>
+              <td>NS, D5W, LR</td>
+              <td>12 h at RT</td>
+              <td>
+                <span class="badge-tiempo">3 hours</span>
+              </td>
+              <td>2.5 g</td>
+              <td>
+                Septic shock/sepsis: 1 h
+                <span class="dato-secundario">Otherwise start extended infusion directly.</span>
+              </td>
+            </tr>
+
+            <tr data-antibiotico="aztreonam atm" data-ic="no">
+              <th scope="row">
+                Aztreonam
+                <span class="abreviatura">ATM</span>
+                <span class="dato-secundario alerta">Infuse via Y-site with CAZ-AVI concurrently.</span>
+              </th>
+              <td>Vial / 1 g</td>
+              <td>3 mL WFI</td>
+              <td>
+                100 mL
+                <span class="dato-secundario">Max concentration 20 mg/mL</span>
+              </td>
+              <td>NS, LR, D5W</td>
+              <td>24 h at RT</td>
+              <td>
+                <span class="badge-tiempo">3 hours</span>
+              </td>
+              <td>2 g</td>
+              <td>
+                Septic shock/sepsis: 1 h
+                <span class="dato-secundario">Otherwise start extended infusion directly.</span>
+              </td>
+            </tr>
+
+            <tr data-antibiotico="ceftriaxone" data-ic="no">
+              <th scope="row">Ceftriaxone</th>
+              <td>Vial / 1 g</td>
+              <td>10 mL WFI per vial</td>
+              <td>
+                100 mL
+                <span class="dato-secundario">Max concentration 40 mg/mL</span>
+              </td>
+              <td>NS / D5W</td>
+              <td>24 h at RT</td>
+              <td>
+                Not applicable
+                <span class="dato-secundario">Long half-life; infuse over 30 min.</span>
+              </td>
+              <td>Not applicable</td>
+              <td>Not applicable</td>
+            </tr>
+
+            <tr data-antibiotico="imipenem" data-ic="no">
+              <th scope="row">Imipenem</th>
+              <td>Vial / 500 mg</td>
+              <td>10 mL NS</td>
+              <td>
+                100 mL
+                <span class="dato-secundario">Max concentration 5 mg/mL</span>
+              </td>
+              <td>NS</td>
+              <td>4 h at RT</td>
+              <td>
+                <span class="badge-tiempo">3 hours</span>
+              </td>
+              <td>500 mg</td>
+              <td>30 min</td>
+            </tr>
+
+            <tr data-antibiotico="meropenem" data-ic="no">
+              <th scope="row">Meropenem</th>
+              <td>Vial / 1 g or 500 mg</td>
+              <td>
+                500 mg = 10 mL WFI
+                <span class="dato-secundario">1 g = 20 mL WFI</span>
+              </td>
+              <td>
+                100 mL
+                <span class="dato-secundario">Max concentration 5 mg/mL</span>
+              </td>
+              <td>NS</td>
+              <td>4 h at RT</td>
+              <td>
+                <span class="badge-tiempo">3 hours</span>
+              </td>
+              <td>
+                1 g or 2 g
+                <span class="dato-secundario">Full dose per indication</span>
+              </td>
+              <td>30 min</td>
+            </tr>
+
+            <tr data-antibiotico="piperacillin tazobactam" data-ic="si">
+              <th scope="row">
+                Piperacillin-tazobactam
+                <span class="badge-ic">CI Eligible</span>
+              </th>
+              <td>Vial / 4.5 g</td>
+              <td>20 mL WFI or NS</td>
+              <td>
+                100 mL
+                <span class="dato-secundario">Max concentration 40 mg/mL</span>
+              </td>
+              <td>NS or D5W</td>
+              <td>24 h at RT</td>
+              <td>
+                <span class="badge-tiempo">4 hours</span>
+                <span class="dato-secundario ic-text">Admits continuous infusion</span>
+              </td>
+              <td>4.5 g</td>
+              <td>30 min</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="score-ref">
+        Clinical references: Abdul-Aziz MH, Alffenaar JC, Bassetti M, et al. Antimicrobial therapeutic drug monitoring in critically ill adult patients: a position paper. <em>Intensive Care Med</em>. 2020 (<a href="https://pubmed.ncbi.nlm.nih.gov/32383061/" target="_blank" rel="noopener noreferrer">PubMed 32383061</a>); Dulhunty JM, et al. Continuous vs intermittent beta-lactam infusion in critically ill patients (BLING III). <em>JAMA</em>. 2024 (<a href="https://pubmed.ncbi.nlm.nih.gov/38832693/" target="_blank" rel="noopener noreferrer">PubMed 38832693</a>).
+      </p>
+    </section>
+
+    <!-- CLINICAL BACKGROUND & FAQ -->
+    <section class="panel seo-panel">
+      <h2>Clinical Basis of Dosing in the ICU</h2>
+      <p>
+        Vancomycin dosing aims to achieve adequate antimicrobial exposure for serious infections
+        while minimizing toxicity, particularly nephrotoxicity. In the ICU, pharmacokinetics can
+        shift substantially due to sepsis, shock, fluid resuscitation, hypoalbuminemia,
+        vasopressors, acute kidney injury, or renal replacement therapy.
+      </p>
+
+      <h3>Continuous Infusion &amp; Renal Adjustment</h3>
+      <p>
+        Continuous infusion provides more predictable steady-state concentrations and facilitates
+        dose titration when paired with therapeutic drug monitoring and frequent reassessment of
+        renal function.
+      </p>
+
+      <h2>Frequently Asked Questions</h2>
+      <dl class="faq-list">
+        <dt><h3>Does this calculator replace therapeutic drug monitoring of vancomycin?</h3></dt>
+        <dd><p>No. The calculator only provides an initial or guiding estimate. Plasma concentration monitoring and individualized adjustment remain essential.</p></dd>
+
+        <dt><h3>Can it be used in patients on renal replacement therapy?</h3></dt>
+        <dd><p>Those patients require dedicated regimens based on dialysis modality, effluent/dialysis dose, filter characteristics, and measured drug levels. This estimate may not apply.</p></dd>
+
+        <dt><h3>Which clinical data matter most when interpreting results?</h3></dt>
+        <dd><p>Current creatinine, renal function trajectory, body weight, hemodynamic status, source of infection, pathogen MIC, measured concentrations, and clinical response.</p></dd>
+
+        <dt><h3>Should the calculated dose be adjusted during the ICU stay?</h3></dt>
+        <dd><p>Yes. Pharmacokinetics in the ICU can shift within hours. Reassess dosing with renal function changes, fluid balance, vasopressor support, sepsis progression, or new vancomycin levels.</p></dd>
+      </dl>
+    </section>
+
+    <aside class="panel seo-panel" aria-label="Editorial responsibility">
+      <h2>Editorial Responsibility</h2>
+      <p>
+        Content authored and reviewed by a physician trained in Critical Care and Intensive
+        Medicine. Critical Care Tools develops evidence-informed educational resources for
+        critically ill patient care.
+      </p>
+      <p>
+        <time datetime="2026-11">Last updated: November 2026</time>.
+      </p>
+    </aside>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="/en/referencias-bibliograficasen/referenciasen.html">References</a>
+        <span aria-hidden="true">·</span>
+        <a href="/en/legalen/legalen.html">Legal Notice</a>
+        <span aria-hidden="true">·</span>
+        <a href="/en/privacidad-cookiesen/privacidaden.html">Privacy &amp; Cookies</a>
+        <span aria-hidden="true">·</span>
+        <a href="/en/indexen.html">Home</a>
+      </nav>
+
+      <p class="footer-copy">
+        © <span id="year">2026</span> Critical Care Tools · Educational and clinical support use only.
+        Does not replace medical judgment or institutional guidelines.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/en/calculadorasen/infusion-farmacosen/farmacosen.js?v=2" defer></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
-
