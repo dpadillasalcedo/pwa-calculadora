@@ -287,43 +287,44 @@
       </nav>
     </section>
 
-    <!-- =========================
-         ECHOCARDIOGRAPHY (CO BY VTI)
-    ========================== -->
-    <section id="eco" class="panel">
-      <h2><span aria-hidden="true">🫀</span> Echocardiography · Cardiac Output by VTI</h2>
+ <!-- =========================
+     ECHOCARDIOGRAPHY (CO BY VTI)
+========================== -->
+<section id="eco" class="panel">
+  <h2><span aria-hidden="true">🫀</span> Echocardiography · Cardiac output by VTI</h2>
 
-      <p class="clinical-scope">
-        <strong>Clinical function and application:</strong> Estimates stroke volume and cardiac output from left ventricular outflow tract (LVOT) diameter, velocity-time integral (VTI), and heart rate in critically ill patients to evaluate low output, hyperdynamic states, or dynamic changes (such as a ≥10% increase threshold after a Passive Leg Raising maneuver or fluid challenge .
-      </p>
+  <p class="clinical-scope">
+    <strong>Clinical function and application:</strong> Estimates stroke volume and cardiac output using left ventricular outflow tract (LVOT) diameter, velocity-time integral (VTI), and heart rate in critically ill patients, allowing evaluation of low output, hyperdynamic states, or dynamic changes (for example, a ≥10% increase threshold after a passive leg raise maneuver or fluid mini-challenge).
+  </p>
 
-      <fieldset>
-        <legend><h3>Cardiac output by VTI</h3></legend>
-        <div class="grid-3">
-          <div>
-            <label for="eco_dtsvi">LVOT diameter (cm)</label>
-            <input type="number" id="eco_dtsvi" step="0.1" placeholder="e.g., 2.0">
-          </div>
-          <div>
-            <label for="eco_vti">LVOT VTI (cm)</label>
-            <input type="number" id="eco_vti" step="0.1" placeholder="e.g., 20.0">
-          </div>
-          <div>
-            <label for="eco_fc">Heart rate (bpm)</label>
-            <input type="number" id="eco_fc" placeholder="e.g., 85">
-          </div>
-        </div>
+  <fieldset>
+    <legend><h3>Cardiac output by VTI</h3></legend>
+    <div class="grid-3">
+      <div>
+        <label for="eco_dtsvi">LVOT diameter (cm)</label>
+        <input type="number" id="eco_dtsvi" step="0.1" placeholder="e.g., 2.0">
+      </div>
+      <div>
+        <label for="eco_vti">LVOT VTI (cm)</label>
+        <input type="number" id="eco_vti" step="0.1" placeholder="e.g., 20.0">
+      </div>
+      <div>
+        <label for="eco_fc">Heart rate (bpm)</label>
+        <input type="number" id="eco_fc" placeholder="e.g., 85">
+      </div>
+    </div>
 
-        <button type="button" onclick="calculateEchoCO()">Calculate CO</button>
-        <div id="resultadoGCEco" class="result" aria-live="polite"></div>
-        <div id="interpretacionGCEco" class="note" aria-live="polite"></div>
-      </fieldset>
+    <button type="button" onclick="calculateEchoCO()">Calculate CO</button>
+    <div id="resultadoGCEco" class="result" aria-live="polite"></div>
+    <div id="interpretacionGCEco" class="note" aria-live="polite"></div>
+  </fieldset>
 
-      <p class="score-ref">
-        Clinical reference: Porter TR, Shillcutt SK, Adams MS, et al. Guidelines for the use of echocardiography as a monitor for therapeutic intervention in patients with shock. <em>J Am Soc Echocardiogr</em>. 2015;28(1):40–56.
-        <a href="https://pubmed.ncbi.nlm.nih.gov/25559474/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 25559474)</a>.
-      </p>
-    </section>
+  <p class="score-ref">
+    Study / clinical reference: Porter TR, Shillcutt SK, Adams MS, et al. Guidelines for the use of echocardiography as a monitor for therapeutic intervention in patients with shock. <em>J Am Soc Echocardiogr</em>. 2015;28(1):40–56.
+    <a href="https://pubmed.ncbi.nlm.nih.gov/25559474/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 25559474)</a>.
+  </p>
+</section>
+
 
     <!-- =========================
          TAPSE & MAPSE
