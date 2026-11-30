@@ -1,50 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
   <!-- =========================
-       Cookiebot (ALWAYS FIRST)
+       BASIC META & PERFORMANCE
   ========================== -->
-  <script
-    id="Cookiebot"
-    src="https://consent.cookiebot.com/uc.js"
-    data-cbid="501a395d-6225-4f22-a958-ac2d84bdbd7a"
-    data-blockingmode="auto"
-    type="text/javascript">
-  </script>
-
-  <!-- =========================
-       Google Consent Mode v2
-  ========================== -->
-  <script data-cookieconsent="ignore">
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-
-    gtag("consent", "default", {
-      ad_personalization: "denied",
-      ad_storage: "denied",
-      ad_user_data: "denied",
-      analytics_storage: "denied",
-      functionality_storage: "denied",
-      personalization_storage: "denied",
-      security_storage: "granted",
-      wait_for_update: 500
-    });
-
-    gtag("set", "ads_data_redaction", true);
-    gtag("set", "url_passthrough", false);
-  </script>
-
   <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="google-adsense-account" content="ca-pub-2985318585101906" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Anion Gap and Delta–Delta Calculator | ICU Acid–Base Assessment</title>
+  <title>Anion Gap &amp; Delta–Delta Calculator | ICU Acid–Base Assessment</title>
 
   <meta
     name="description"
-    content="Anion gap, delta-delta and corrected electrolyte calculators for ICU acid-base assessment. Evaluate metabolic acidosis and internal milieu disorders in critically ill patients."
+    content="Evidence-based ICU acid-base and electrolyte calculators: albumin-corrected anion gap, delta-delta ratio, corrected sodium and calcium, compensations, and metabolic alkalosis &amp; hypotonic hyponatremia algorithms."
   />
 
   <meta
@@ -52,13 +19,20 @@
     content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
   />
   <meta name="author" content="Critical Care Tools" />
-  <meta name="theme-color" content="#f8fafc" />
+  <meta name="theme-color" content="#102b40" />
 
+  <!-- Preconnect, DNS-prefetch & Preload -->
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+  <link rel="preload" href="/en/calculadorasen/estado-acido-baseen/acido-baseen.css?v=2" as="style" />
+
+  <!-- =========================
+       CANONICAL & HREFLANG
+  ========================== -->
   <link
     rel="canonical"
     href="https://criticalcaretools.com/en/calculadorasen/estado-acido-baseen/acido-baseen.html"
   />
-
   <link
     rel="alternate"
     hreflang="en"
@@ -75,262 +49,552 @@
     href="https://criticalcaretools.com/"
   />
 
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="en_US" />
-  <meta property="og:locale:alternate" content="es_ES" />
-  <meta property="og:site_name" content="Critical Care Tools" />
-  <meta
-    property="og:title"
-    content="Anion Gap and Delta–Delta Calculator | ICU Acid–Base Assessment"
-  />
-  <meta
-    property="og:description"
-    content="Calculate anion gap, delta-delta and corrected electrolytes for acid-base assessment in critically ill patients."
-  />
-  <meta
-    property="og:url"
-    content="https://criticalcaretools.com/en/calculadorasen/estado-acido-baseen/acido-baseen.html"
-  />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta
-    name="twitter:title"
-    content="Anion Gap and Delta–Delta Calculator | ICU Acid–Base Assessment"
-  />
-  <meta
-    name="twitter:description"
-    content="Clinical tool to calculate anion gap, delta-delta and corrected electrolytes in ICU acid-base evaluation."
-  />
-
-  <link rel="preconnect" href="https://www.googletagmanager.com" />
-  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-  <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
-  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
-  <link rel="preconnect" href="https://consent.cookiebot.com" />
-  <link rel="dns-prefetch" href="https://consent.cookiebot.com" />
-
+  <!-- =========================
+       PWA & RESOURCES
+  ========================== -->
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-
   <link
     rel="stylesheet"
-    href="/en/calculadorasen/estado-acido-baseen/acido-baseen.css?v=1"
+    href="/en/calculadorasen/estado-acido-baseen/acido-baseen.css?v=2"
   />
 
+  <!-- =========================
+       GOOGLE ANALYTICS GA4
+  ========================== -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQREHQ56Q4"></script>
-  <script data-cookieconsent="ignore">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
     gtag('js', new Date());
-    gtag('config', 'G-WQREHQ56Q4', {
-      anonymize_ip: true,
-      send_page_view: true,
-      transport_type: 'beacon'
-    });
+    gtag('config', 'G-WQREHQ56Q4', { send_page_view: true, transport_type: 'beacon' });
   </script>
 
-  <script async
-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2985318585101906"
-    crossorigin="anonymous">
+  <!-- =========================
+       STRUCTURED DATA (JSON-LD)
+  ========================== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://criticalcaretools.com/en/indexen.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Clinical Variables",
+        "item": "https://criticalcaretools.com/en/calculadorasen/variablesen/variablesen.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Acid–Base and Electrolytes",
+        "item": "https://criticalcaretools.com/en/calculadorasen/estado-acido-baseen/acido-baseen.html"
+      }
+    ]
+  }
   </script>
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    "name": "Anion Gap and Delta–Delta Calculator | ICU Acid–Base Assessment",
+    "url": "https://criticalcaretools.com/en/calculadorasen/estado-acido-baseen/acido-baseen.html",
+    "inLanguage": "en",
+    "description": "Evidence-based tools for albumin-corrected anion gap, delta-delta ratio, electrolyte corrections, acid-base compensations, and metabolic alkalosis & hypotonic hyponatremia algorithms in the ICU.",
+    "about": {
+      "@type": "MedicalCondition",
+      "name": "Acid-base disorders and metabolic acidosis"
+    },
+    "audience": {
+      "@type": "MedicalAudience",
+      "audienceType": "HealthcareProfessional"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Critical Care Tools",
+      "url": "https://criticalcaretools.com/en/indexen.html"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Critical Care Tools",
+      "url": "https://criticalcaretools.com/"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "ICU acid-base and electrolyte calculators and algorithms",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Albumin-Corrected Anion Gap", "url": "https://criticalcaretools.com/en/calculadorasen/estado-acido-baseen/acido-baseen.html#anion-gap" },
+      { "@type": "ListItem", "position": 2, "name": "Delta–Delta Ratio (Δ/Δ)", "url": "https://criticalcaretools.com/en/calculadorasen/estado-acido-baseen/acido-baseen.html#delta-delta" },
+      { "@type": "ListItem", "position": 3, "name": "Corrected Electrolytes", "url": "https://criticalcaretools.com/en/calculadorasen/estado-acido-baseen/acido-baseen.html#electrolytes" },
+      { "@type": "ListItem", "position": 4, "name": "Expected Acid–Base Compensations", "url": "https://criticalcaretools.com/en/calculadorasen/estado-acido-baseen/acido-baseen.html#compensations" },
+      { "@type": "ListItem", "position": 5, "name": "Metabolic Alkalosis Algorithm", "url": "https://criticalcaretools.com/en/calculadorasen/estado-acido-baseen/acido-baseen.html#metabolic-alkalosis" },
+      { "@type": "ListItem", "position": 6, "name": "Hypotonic Hyponatremia Algorithm", "url": "https://criticalcaretools.com/en/calculadorasen/estado-acido-baseen/acido-baseen.html#hypotonic-hyponatremia" }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Should the anion gap always be corrected for albumin?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. In critically ill patients, hypoalbuminemia can mask an elevated anion gap unless albumin correction is applied."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does a Delta–Delta greater than 2 suggest?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It suggests coexisting metabolic alkalosis or an elevated baseline bicarbonate concentration prior to the development of metabolic acidosis."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can metabolic acidosis occur with a normal anion gap?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Hyperchloremic metabolic acidosis due to diarrhea, renal tubular acidosis, or chloride-rich fluid administration commonly presents with a normal anion gap."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does corrected sodium replace direct measurement?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It is a helpful estimate in significant hyperglycemia, but must always be interpreted within the clinical context."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<main class="container">
-
-  <div class="language-switcher">
-    <a href="https://criticalcaretools.com/en/calculadorasen/estado-acido-baseen/acido-baseen.html" class="active">EN</a>
-    <span aria-hidden="true">|</span>
-    <a href="https://criticalcaretools.com/calculadoras/variables-clinicas/estado-acido-base/acido-base.html">ES</a>
-  </div>
-
-  <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href="https://criticalcaretools.com/en/indexen.html">Home</a>
-    <span aria-hidden="true">›</span>
-    <a href="https://criticalcaretools.com/en/calculadorasen/variablesen/variablesen.html">
-      Clinical Variables
-    </a>
-    <span aria-hidden="true">›</span>
-    <span aria-current="page">Acid–Base and Electrolytes</span>
-  </nav>
-
-  <header class="app-header">
-    <h1>Acid–Base and Electrolytes</h1>
-    <p class="subtitle">
-      Acid–base assessment and biochemical corrections in critically ill patients.
-    </p>
+  <header class="site-top">
+    <div class="topbar">
+      <a class="brand" href="/en/indexen.html" aria-label="Critical Care Tools, home">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Critical Care <strong>Tools</strong></span>
+      </a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="/en/indexen.html">Home</a>
+        <a href="/en/calculadorasen/variablesen/variablesen.html">Clinical Variables</a>
+        <span class="language-switcher" aria-label="Language">
+          <a href="/en/calculadorasen/estado-acido-baseen/acido-baseen.html" lang="en" hreflang="en" class="active" aria-current="page">EN</a>
+          <span aria-hidden="true">/</span>
+          <a href="/calculadoras/variables-clinicas/estado-acido-base/acido-base.html" lang="es" hreflang="es">ES</a>
+        </span>
+      </nav>
+    </div>
   </header>
 
-  <section id="anion-gap" class="panel">
-    <h2>🧪 Corrected Anion Gap</h2>
+  <main id="main-content" class="container">
 
-    <label for="ab_na">Na⁺ (mEq/L)</label>
-    <input id="ab_na" type="number">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/en/indexen.html">Home</a>
+      <span aria-hidden="true">›</span>
+      <a href="/en/calculadorasen/variablesen/variablesen.html">Clinical Variables</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Acid–Base and Electrolytes</span>
+    </nav>
 
-    <label for="ab_k">K⁺ (mEq/L)</label>
-    <input id="ab_k" type="number">
+    <!-- Header -->
+    <header class="app-header">
+      <span class="page-eyebrow">EVIDENCE-BASED CLINICAL TOOLS / INTERNAL MILIEU</span>
+      <h1>Acid–Base and Electrolyte Calculators in Critically Ill Patients</h1>
+      <p class="subtitle">
+        Clinical tools to calculate albumin-corrected anion gap, delta-delta ratio, sodium and
+        calcium corrections, expected acid-base compensations, and algorithms for metabolic
+        alkalosis and hypotonic hyponatremia in critically ill adults.
+      </p>
+    </header>
 
-    <label for="ab_cl">Cl⁻ (mEq/L)</label>
-    <input id="ab_cl" type="number">
+    <nav class="calculator-nav" aria-label="Jump to a tool">
+      <a href="#anion-gap">Corrected Anion Gap</a>
+      <a href="#delta-delta">Delta–Delta (Δ/Δ)</a>
+      <a href="#electrolytes">Corrected Electrolytes</a>
+      <a href="#compensations">Compensations</a>
+      <a href="#metabolic-alkalosis">Metabolic Alkalosis</a>
+      <a href="#hypotonic-hyponatremia">Hypotonic Hyponatremia</a>
+    </nav>
 
-    <label for="ab_hco3">HCO₃⁻</label>
-    <input id="ab_hco3" type="number">
+    <!-- ANION GAP -->
+    <section id="anion-gap" class="panel">
+      <h2>🧪 Corrected Anion Gap</h2>
 
-    <label for="ab_alb">Albumin (g/dL)</label>
-    <input id="ab_alb" type="number" step="0.1">
+      <p class="clinical-scope">
+        <strong>Clinical function and application:</strong> Applied in patients with metabolic acidosis or suspected acid-base disorders in the ED or ICU to calculate serum anion gap and correct for albumin (Corrected AG = AG + 2.5 × [4 − albumin]), preventing underestimation of unmeasured anions in hypoalbuminemia.
+      </p>
 
-    <button type="button" onclick="calculateCorrectedAnionGap()">Calculate AG</button>
-    <div id="resultadoAnionGap" class="result" aria-live="polite"></div>
-  </section>
+      <div class="form-group">
+        <label for="ab_na">Na⁺ (mEq/L)</label>
+        <input id="ab_na" type="number" placeholder="e.g., 140">
 
-  <hr />
+        <label for="ab_k">K⁺ (mEq/L)</label>
+        <input id="ab_k" type="number" placeholder="e.g., 4.0">
 
-  <section id="delta-delta" class="panel">
-    <h2>Δ/Δ (Delta–Delta)</h2>
+        <label for="ab_cl">Cl⁻ (mEq/L)</label>
+        <input id="ab_cl" type="number" placeholder="e.g., 104">
 
-    <label for="dd_ag">Anion Gap</label>
-    <input id="dd_ag" type="number">
+        <label for="ab_hco3">HCO₃⁻ (mEq/L)</label>
+        <input id="ab_hco3" type="number" placeholder="e.g., 24">
 
-    <label for="dd_hco3">HCO₃⁻</label>
-    <input id="dd_hco3" type="number">
+        <label for="ab_alb">Albumin (g/dL)</label>
+        <input id="ab_alb" type="number" step="0.1" placeholder="e.g., 4.0">
+      </div>
 
-    <button type="button" onclick="calculateDeltaGap()">Calculate Δ/Δ</button>
-    <div id="resultadoDeltaGap" class="result" aria-live="polite"></div>
-    <div id="interpretacionDeltaGap" class="note" aria-live="polite"></div>
-  </section>
+      <button type="button" onclick="calculateCorrectedAnionGap()">Calculate AG</button>
+      <div id="resultadoAnionGap" class="result" aria-live="polite"></div>
 
-  <hr />
+      <p class="score-ref">
+        Clinical reference: Figge J, Jabor A, Kazda A, Fencl V. Anion gap and hypoalbuminemia. <em>Crit Care Med</em>. 1998;26(11):1807–1810.
+        <a href="https://pubmed.ncbi.nlm.nih.gov/9824066/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 9824066)</a>.
+      </p>
+    </section>
 
-  <section id="electrolytes" class="panel">
-    <h2>🧂 Corrected Electrolytes</h2>
+    <hr />
 
-    <h3>Corrected Sodium</h3>
-    <label for="na_meas">Measured Na⁺</label>
-    <input id="na_meas" type="number">
+    <!-- DELTA / DELTA -->
+    <section id="delta-delta" class="panel">
+      <h2>Δ/Δ (Delta–Delta)</h2>
 
-    <label for="glu">Glucose</label>
-    <input id="glu" type="number">
+      <p class="clinical-scope">
+        <strong>Clinical function and application:</strong> Applied in high anion gap metabolic acidosis to compare the rise in anion gap against the fall in bicarbonate and detect mixed acid-base disorders (coexisting hyperchloremic acidosis or metabolic alkalosis).
+      </p>
 
-    <button type="button" onclick="calculateCorrectedSodium()">Calculate corrected Na</button>
-    <div id="resultadoNaCorregido" class="result" aria-live="polite"></div>
+      <div class="formula-box">
+        <h3>Formula</h3>
+        <p><strong>Δ/Δ = (AG − 16) ÷ (24 − HCO₃⁻)</strong></p>
+        <p>Where:</p>
+        <ul>
+          <li><strong>AG</strong> = Measured Anion Gap</li>
+          <li><strong>16 mEq/L</strong> = Reference normal Anion Gap in this formula</li>
+          <li><strong>24 mEq/L</strong> = Reference normal HCO₃⁻</li>
+        </ul>
 
-    <h3>Corrected Calcium</h3>
-    <label for="ca_meas">Measured calcium</label>
-    <input id="ca_meas" type="number" step="0.1">
+        <p><strong>Interpretation:</strong></p>
+        <ul>
+          <li><strong>&lt; 1:</strong> Suggests an additional non-anion-gap (hyperchloremic) metabolic acidosis.</li>
+          <li><strong>1 to 2:</strong> Compatible with pure high anion gap metabolic acidosis.</li>
+          <li><strong>&gt; 2:</strong> Suggests associated metabolic alkalosis or elevated baseline HCO₃⁻.</li>
+        </ul>
+      </div>
 
-    <label for="alb_meas">Albumin</label>
-    <input id="alb_meas" type="number" step="0.1">
+      <div class="form-group">
+        <label for="dd_ag">Anion Gap (mEq/L)</label>
+        <input id="dd_ag" type="number" step="0.1" min="0" placeholder="e.g., 24">
 
-    <button type="button" onclick="calculateCorrectedCalcium()">Calculate corrected Ca</button>
-    <div id="resultadoCaCorregido" class="result" aria-live="polite"></div>
-  </section>
+        <label for="dd_hco3">HCO₃⁻ (mEq/L)</label>
+        <input id="dd_hco3" type="number" step="0.1" min="0" placeholder="e.g., 12">
+      </div>
 
-  <section class="table-wrapper">
-    <h2>Table 2: Expected compensation in acid–base disorders</h2>
+      <button type="button" onclick="calculateDeltaGap()">Calculate Δ/Δ</button>
+      <div id="resultadoDeltaGap" class="result" aria-live="polite"></div>
+      <div id="interpretacionDeltaGap" class="note" aria-live="polite"></div>
 
-    <table class="acid-base-table">
-      <tbody>
-        <tr class="section">
-          <th colspan="2">Metabolic acidosis</th>
-        </tr>
-        <tr class="content">
-          <td colspan="2">
-            For every decrease of <strong>1 mEq/L</strong> in
-            <strong>[HCO<sub>3</sub><sup>-</sup>]</strong> (from 25 mEq/L),
-            <strong>pCO<sub>2</sub></strong> should decrease by
-            <strong>0.85–1.2 mmHg</strong> (from 40 mmHg).
-          </td>
-        </tr>
+      <p class="score-ref">
+        Clinical reference: Kraut JA, Madias NE. Serum anion gap: its uses and limitations in clinical medicine. <em>Clin J Am Soc Nephrol</em>. 2007;2(1):162–174.
+        <a href="https://pubmed.ncbi.nlm.nih.gov/17699395/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 17699395)</a>.
+      </p>
+    </section>
 
-        <tr class="section">
-          <th colspan="2">Metabolic alkalosis</th>
-        </tr>
-        <tr class="content">
-          <td colspan="2">
-            For every increase of <strong>1 mEq/L</strong> in
-            <strong>[HCO<sub>3</sub><sup>-</sup>]</strong> (from 25 mEq/L),
-            <strong>pCO<sub>2</sub></strong> should increase by
-            <strong>0.7 mmHg</strong> (from 40 mmHg).
-          </td>
-        </tr>
+    <hr />
 
-        <tr class="section">
-          <th colspan="2">Respiratory acidosis</th>
-        </tr>
-        <tr class="content">
-          <td colspan="2">
-            For every increase of <strong>10 mmHg</strong> in
-            <strong>pCO<sub>2</sub></strong> (from 40 mmHg),
-            <strong>[HCO<sub>3</sub><sup>-</sup>]</strong> increases by
-            <strong>1 mEq/L</strong> (from 25 mEq/L) if acute,
-            or <strong>3 mEq/L</strong> if chronic.
-          </td>
-        </tr>
+    <!-- ELECTROLYTES -->
+    <section id="electrolytes" class="panel">
+      <h2>🧂 Corrected Electrolytes</h2>
 
-        <tr class="section">
-          <th colspan="2">Respiratory alkalosis</th>
-        </tr>
-        <tr class="content">
-          <td colspan="2">
-            For every decrease of <strong>10 mmHg</strong> in
-            <strong>pCO<sub>2</sub></strong> (from 40 mmHg),
-            <strong>[HCO<sub>3</sub><sup>-</sup>]</strong> decreases by
-            <strong>2–2.5 mEq/L</strong> (from 25 mEq/L) if acute,
-            or <strong>5 mEq/L</strong> if chronic.
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
+      <p class="clinical-scope">
+        <strong>Clinical function and application:</strong> Applied in critically ill patients to estimate serum sodium in significant hyperglycemia (osmotic dilution) and total serum calcium adjusted for albumin in hypoalbuminemia. Always interpret alongside clinical context and ionized calcium when needed.
+      </p>
 
-  <section class="panel seo-panel">
-    <h2>Clinical basis of acid–base assessment in the ICU</h2>
+      <fieldset>
+        <legend><h3>Corrected Sodium</h3></legend>
+        <label for="na_meas">Measured Na⁺ (mEq/L)</label>
+        <input id="na_meas" type="number" placeholder="e.g., 130">
 
-    <p>
-      Acid–base evaluation is a fundamental tool in the Intensive Care Unit (ICU), allowing identification of metabolic and respiratory disorders, assessment of compensatory mechanisms and detection of potentially severe mixed disturbances.
-    </p>
+        <label for="glu">Glucose (mg/dL)</label>
+        <input id="glu" type="number" placeholder="e.g., 450">
 
-    <h3>Corrected anion gap</h3>
-    <p>
-      The <strong>anion gap (AG)</strong> helps estimate the presence of unmeasured plasma anions and is central to the evaluation of metabolic acidosis. Correction for <strong>albumin</strong> is essential because hypoalbuminemia, common in critically ill patients, may mask an elevated anion gap.
-    </p>
+        <button type="button" onclick="calculateCorrectedSodium()">Calculate corrected Na</button>
+        <div id="resultadoNaCorregido" class="result" aria-live="polite"></div>
+      </fieldset>
 
-    <h3>Delta–delta (Δ/Δ)</h3>
-    <p>
-      The <strong>Δ/Δ</strong> analysis compares the change in anion gap with the fall in bicarbonate, helping identify mixed metabolic disorders. It is especially useful to detect concomitant metabolic alkalosis or an additional metabolic acidosis.
-    </p>
+      <fieldset>
+        <legend><h3>Corrected Calcium</h3></legend>
+        <label for="ca_meas">Measured calcium (mg/dL)</label>
+        <input id="ca_meas" type="number" step="0.1" placeholder="e.g., 7.5">
 
-    <h3>Corrected sodium and calcium</h3>
-    <p>
-      Correction of <strong>sodium in hyperglycemia</strong> prevents underestimation of true natremia. Likewise, <strong>albumin-corrected calcium</strong> offers a better estimate of ionized calcium when protein abnormalities are present.
-    </p>
+        <label for="alb_meas">Albumin (g/dL)</label>
+        <input id="alb_meas" type="number" step="0.1" placeholder="e.g., 2.5">
 
-    <h3>Clinical warning</h3>
-    <p>
-      This tool is intended for educational and clinical support purposes only. It does not replace medical judgment, clinical guidelines or institutional protocols.
-    </p>
-  </section>
+        <button type="button" onclick="calculateCorrectedCalcium()">Calculate corrected Ca</button>
+        <div id="resultadoCaCorregido" class="result" aria-live="polite"></div>
+      </fieldset>
 
-</main>
+      <p class="score-ref">
+        Clinical references: Katz MA. Hyperglycemia-induced hyponatremia—calculation of expected serum sodium depression. <em>N Engl J Med</em>. 1973 (<a href="https://pubmed.ncbi.nlm.nih.gov/4700060/" target="_blank" rel="noopener noreferrer">PubMed 4700060</a>); Payne RB, Little AJ, Williams RB, Milner JR. Interpretation of serum calcium in patients with abnormal serum proteins. <em>Br Med J</em>. 1973 (<a href="https://pubmed.ncbi.nlm.nih.gov/4725841/" target="_blank" rel="noopener noreferrer">PubMed 4725841</a>).
+      </p>
+    </section>
 
-<footer class="site-footer">
-  <nav class="footer-nav" aria-label="Footer">
-    <a href="https://criticalcaretools.com/en/referencias-bibliograficasen/referenciasen.html">References</a>
-    <span aria-hidden="true">·</span>
-    <a href="https://criticalcaretools.com/en/legalen/legalen.html">Legal Notice</a>
-    <span aria-hidden="true">·</span>
-    <a href="/en/privacidad-cookiesen/privacidaden.html">Privacy &amp; Cookies</a>
-  </nav>
+    <!-- COMPENSATIONS -->
+    <section id="compensations" class="table-wrapper">
+      <h2>Expected Compensation in Acid–Base Disorders</h2>
 
-  <p>
-    © 2026 Critical Care Tools · Educational and clinical support use.
-    Does not replace medical judgment or institutional guidelines.
-  </p>
-</footer>
+      <p class="clinical-scope">
+        <strong>Clinical function and application:</strong> Used during systematic blood gas and electrolyte interpretation to assess whether ventilatory or metabolic compensation matches the primary disorder or points toward a mixed disturbance.
+      </p>
 
-<script src="/en/calculadorasen/estado-acido-baseen/acido-basen.js" defer></script>
+      <table class="acid-base-table">
+        <caption>Quick guide to expected acid-base compensatory responses</caption>
+        <thead>
+          <tr>
+            <th scope="col">Disorder</th>
+            <th scope="col">Expected Compensatory Response</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Metabolic acidosis</th>
+            <td>For every ↓ <strong>[HCO₃⁻]</strong> of <strong>1 mEq/L</strong> (from 25 mEq/L), <strong>pCO₂</strong> should ↓ <strong>0.85–1.2 mmHg</strong> (from 40 mmHg).</td>
+          </tr>
+          <tr>
+            <th scope="row">Metabolic alkalosis</th>
+            <td>For every ↑ <strong>[HCO₃⁻]</strong> of <strong>1 mEq/L</strong> (from 25 mEq/L), <strong>pCO₂</strong> should ↑ <strong>0.7 mmHg</strong> (from 40 mmHg).</td>
+          </tr>
+          <tr>
+            <th scope="row">Respiratory acidosis</th>
+            <td>For every ↑ <strong>pCO₂</strong> of <strong>10 mmHg</strong> (from 40 mmHg), <strong>[HCO₃⁻]</strong> ↑ <strong>1 mEq/L</strong> (acute) or <strong>3 mEq/L</strong> (chronic).</td>
+          </tr>
+          <tr>
+            <th scope="row">Respiratory alkalosis</th>
+            <td>For every ↓ <strong>pCO₂</strong> of <strong>10 mmHg</strong> (from 40 mmHg), <strong>[HCO₃⁻]</strong> ↓ <strong>2–2.5 mEq/L</strong> (acute) or <strong>5 mEq/L</strong> (chronic).</td>
+          </tr>
+        </tbody>
+      </table>
 
+      <p class="score-ref">
+        Clinical reference: Berend K, de Vries AP, Gans RO. Physiological approach to assessment of acid-base disturbances. <em>N Engl J Med</em>. 2014;371(15):1434–1445.
+        <a href="https://pubmed.ncbi.nlm.nih.gov/25295562/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 25295562)</a>.
+      </p>
+    </section>
+
+    <!-- METABOLIC ALKALOSIS ALGORITHM -->
+    <section id="metabolic-alkalosis" class="panel">
+      <div class="algorithm-content">
+        <h2>🧪 Metabolic Alkalosis Algorithm</h2>
+
+        <p class="clinical-scope">
+          <strong>Clinical function and application:</strong> Guides diagnostic and management evaluation of metabolic alkalosis in critically ill or ward patients, integrating respiratory compensation, urine chloride (chloride-responsive vs. chloride-resistant), volume status, potassium, and blood pressure.
+        </p>
+
+        <h3>1. Confirm Metabolic Alkalosis</h3>
+        <p>Suspect metabolic alkalosis when elevated pH (typically &gt; 7.45) is accompanied by elevated bicarbonate.</p>
+        <p>Assess respiratory compensation: PaCO₂ should rise by roughly 0.7 mmHg for each 1 mEq/L increase in HCO₃⁻.</p>
+
+        <h3>2. Identify Pathophysiologic Mechanisms</h3>
+        <ul>
+          <li>Hydrogen ion loss (e.g., vomiting or nasogastric suction).</li>
+          <li>Volume contraction increasing proximal bicarbonate reabsorption.</li>
+          <li>Hypokalemia perpetuating alkalosis.</li>
+          <li>Mineralocorticoid excess.</li>
+          <li>Exogenous alkali or citrate load.</li>
+        </ul>
+
+        <h3>3. Measure Urine Chloride</h3>
+        <h4>Urine Chloride &lt; 20 mEq/L (Chloride-Responsive)</h4>
+        <p><strong>Common etiologies:</strong> Vomiting, nasogastric drainage, prior diuretic use, post-hypercapnic alkalosis.</p>
+        <p><strong>General approach:</strong> 0.9% sodium chloride, KCl repletion, and treatment of underlying cause.</p>
+
+        <h4>Urine Chloride &gt; 20 mEq/L (Chloride-Resistant)</h4>
+        <p>Suggests ongoing renal H⁺/K⁺ loss or mineralocorticoid excess.</p>
+
+        <h3>4. Blood Pressure Evaluation When Urine Chloride &gt; 20 mEq/L</h3>
+        <table class="acid-base-table">
+          <caption>Diagnostic orientation with hypertension by hormonal profile</caption>
+          <thead>
+            <tr>
+              <th scope="col">Renin</th>
+              <th scope="col">Aldosterone</th>
+              <th scope="col">Diagnostic Orientation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Low</td>
+              <td>High</td>
+              <td>Primary hyperaldosteronism</td>
+            </tr>
+            <tr>
+              <td>High</td>
+              <td>High</td>
+              <td>Secondary hyperaldosteronism</td>
+            </tr>
+            <tr>
+              <td>Low</td>
+              <td>Low</td>
+              <td>Liddle syndrome, licorice, or non-aldosterone mineralocorticoid excess</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p><strong>Without hypertension:</strong> Consider active diuretic therapy, Bartter syndrome, or Gitelman syndrome.</p>
+
+        <p class="score-ref">
+          Clinical references: Khanna A, Kurtzman NA. Metabolic alkalosis. <em>J Nephrol</em>. 2006 (<a href="https://pubmed.ncbi.nlm.nih.gov/16736446/" target="_blank" rel="noopener noreferrer">PubMed 16736446</a>); Berend K, et al. <em>N Engl J Med</em>. 2014 (<a href="https://pubmed.ncbi.nlm.nih.gov/25295562/" target="_blank" rel="noopener noreferrer">PubMed 25295562</a>).
+        </p>
+      </div>
+    </section>
+
+    <!-- HYPOTONIC HYPONATREMIA ALGORITHM -->
+    <section id="hypotonic-hyponatremia" class="panel">
+      <div class="algorithm-content">
+        <h2>💧 Hypotonic Hyponatremia Algorithm</h2>
+
+        <p class="clinical-scope">
+          <strong>Clinical function and application:</strong> Applied in confirmed hypotonic hyponatremia in the ED or ICU to prioritize severe neurologic symptoms, guide etiologic workup (urine osmolality, urine sodium, volume status), and respect safe correction limits to prevent osmotic demyelination syndrome.
+        </p>
+
+        <h3>1. Confirm Hypotonic Hyponatremia</h3>
+        <p>Serum sodium &lt; 135 mEq/L with effective plasma osmolality &lt; 275 mOsm/kg.</p>
+
+        <h3>2. Assess Clinical Severity</h3>
+        <p>If severe neurologic symptoms are present (seizures, coma, raised intracranial pressure), administer 3% hypertonic saline promptly targeting a 4–6 mEq/L increase in the first hours.</p>
+
+        <h3>3. Classification by Urine Studies and Effective Volume</h3>
+        <table class="acid-base-table">
+          <caption>Integrative table for hypotonic hyponatremia</caption>
+          <thead>
+            <tr>
+              <th scope="col">Urine Osm</th>
+              <th scope="col">Urine Na</th>
+              <th scope="col">Mechanism</th>
+              <th scope="col">Likely Etiology</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>&lt; 100 mOsm/kg</td>
+              <td>Variable</td>
+              <td>Suppressed ADH</td>
+              <td>Primary polydipsia, low solute intake (beer potomania)</td>
+            </tr>
+            <tr>
+              <td>&gt; 100 mOsm/kg</td>
+              <td>&lt; 20–30 mEq/L</td>
+              <td>Reduced effective arterial volume</td>
+              <td>Extrarenal volume loss, heart failure, cirrhosis</td>
+            </tr>
+            <tr>
+              <td>&gt; 100 mOsm/kg</td>
+              <td>&gt; 30 mEq/L</td>
+              <td>Active ADH with renal natriuresis</td>
+              <td>SIADH, diuretics, adrenal insufficiency, cerebral salt wasting</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>4. Safe Correction Rate</h3>
+        <ul>
+          <li><strong>General rule:</strong> Maximum 8 mEq/L in 24 hours.</li>
+          <li><strong>High risk (alcohol use disorder, malnutrition, liver disease):</strong> Maximum 6 mEq/L in 24 hours to prevent osmotic demyelination.</li>
+        </ul>
+
+        <p class="score-ref">
+          Clinical guideline: Spasovski G, Vanholder R, Allolio B, et al. Clinical practice guideline on diagnosis and treatment of hyponatraemia. <em>Intensive Care Med</em>. 2014;40(3):320–331.
+          <a href="https://pubmed.ncbi.nlm.nih.gov/24569931/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 24569931)</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- SEO & FAQ -->
+    <section class="panel seo-panel">
+      <h2>Clinical Basis of Acid–Base Assessment in the ICU</h2>
+      <p>
+        Acid-base disorders are common in critically ill patients and reflect respiratory,
+        metabolic, or mixed disturbances. Systematic evaluation helps identify pathophysiologic
+        mechanisms, narrow differential diagnoses, and guide therapy.
+      </p>
+
+      <h2>Frequently Asked Questions</h2>
+      <dl class="faq-list">
+        <dt><h3>Should the anion gap always be corrected for albumin?</h3></dt>
+        <dd><p>Yes. In critically ill patients, hypoalbuminemia can mask an elevated anion gap unless albumin correction is applied.</p></dd>
+
+        <dt><h3>What does a Delta–Delta greater than 2 suggest?</h3></dt>
+        <dd><p>It suggests coexisting metabolic alkalosis or an elevated baseline bicarbonate concentration prior to the development of metabolic acidosis.</p></dd>
+
+        <dt><h3>Can metabolic acidosis occur with a normal anion gap?</h3></dt>
+        <dd><p>Yes. Hyperchloremic metabolic acidosis due to diarrhea, renal tubular acidosis, or chloride-rich fluid administration commonly presents with a normal anion gap.</p></dd>
+
+        <dt><h3>Does corrected sodium replace direct measurement?</h3></dt>
+        <dd><p>No. It is a helpful estimate in significant hyperglycemia, but must always be interpreted within the clinical context.</p></dd>
+      </dl>
+    </section>
+
+    <aside class="panel seo-panel" aria-label="Editorial responsibility">
+      <h2>Editorial Responsibility</h2>
+      <p>
+        Content authored and reviewed by a physician trained in Critical Care and Intensive
+        Medicine. Critical Care Tools develops evidence-informed educational resources for
+        critically ill patient care.
+      </p>
+      <p>
+        <time datetime="2026-11">Last updated: November 2026</time>.
+      </p>
+    </aside>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="/en/referencias-bibliograficasen/referenciasen.html">References</a>
+        <span aria-hidden="true">·</span>
+        <a href="/en/legalen/legalen.html">Legal Notice</a>
+        <span aria-hidden="true">·</span>
+        <a href="/en/privacidad-cookiesen/privacidaden.html">Privacy &amp; Cookies</a>
+        <span aria-hidden="true">·</span>
+        <a href="/en/indexen.html">Home</a>
+      </nav>
+
+      <p class="footer-copy">
+        © <span id="year">2026</span> Critical Care Tools · Educational and clinical support use only.
+        Does not replace medical judgment or institutional guidelines.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/en/calculadorasen/estado-acido-baseen/acido-baseen.js?v=2" defer></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
