@@ -1,38 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-
-  <!-- Cookiebot (ALWAYS FIRST) -->
-  <script
-    id="Cookiebot"
-    src="https://consent.cookiebot.com/uc.js"
-    data-cbid="501a395d-6225-4f22-a958-ac2d84bdbd7a"
-    data-blockingmode="auto"
-    type="text/javascript">
-  </script>
-
+  <!-- =========================
+       BASIC META & PERFORMANCE
+  ========================== -->
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>ICU Pharmacopoeia | Critical Care Tools</title>
+  <title>ICU Drug Formulary | Doses, Dilutions &amp; Infusions in Critical Care</title>
 
   <meta
     name="description"
-    content="ICU drug infusion reference and dose calculator. Educational and clinical support tool."
+    content="Evidence-based ICU drug formulary: dilutions, concentrations, infusion rates, osmotic solutions (3% hypertonic saline, mannitol), and thrombolytics (alteplase, tenecteplase)."
   />
 
-  <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#020617" />
+  <meta
+    name="robots"
+    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  />
+  <meta name="author" content="Critical Care Tools" />
+  <meta name="theme-color" content="#102b40" />
 
+  <!-- Preconnect, DNS-prefetch & Preload -->
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+  <link rel="preload" href="/en/calculadorasen/infusion-farmacosen/farmacotecaen.css?v=2" as="style" />
+
+  <!-- =========================
+       CANONICAL & HREFLANG
+  ========================== -->
   <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
-  <!-- Canonical -->
   <link
     rel="canonical"
     href="https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacotecaen.html"
   />
-
-  <!-- Hreflang -->
   <link
     rel="alternate"
     hreflang="en"
@@ -49,1114 +54,1353 @@
     href="https://criticalcaretools.com/"
   />
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="ICU Pharmacopoeia | Critical Care Tools" />
-  <meta
-    property="og:description"
-    content="ICU drug infusion reference and dosing guide."
-  />
-  <meta property="og:type" content="website" />
-  <meta
-    property="og:url"
-    content="https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacotecaen.html"
-  />
-
-  <meta name="google-adsense-account" content="ca-pub-2985318585101906">
-  
-  <!-- CSS -->
+  <!-- =========================
+       CSS
+  ========================== -->
   <link
     rel="stylesheet"
-    href="/en/calculadorasen/infusion-farmacosen/farmacotecaen.css"
+    href="/en/calculadorasen/infusion-farmacosen/farmacotecaen.css?v=2"
   />
 
-  <!-- GA4 (managed by Cookiebot) -->
+  <!-- =========================
+       GOOGLE ANALYTICS GA4
+  ========================== -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQREHQ56Q4"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    function gtag(){ dataLayer.push(arguments); }
     gtag('js', new Date());
-    gtag('config', 'G-WQREHQ56Q4', { anonymize_ip: true });
+    gtag('config', 'G-WQREHQ56Q4', { send_page_view: true, transport_type: 'beacon' });
+  </script>
+
+  <!-- =========================
+       STRUCTURED DATA (JSON-LD)
+  ========================== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://criticalcaretools.com/en/indexen.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "ICU Drug Formulary",
+        "item": "https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacotecaen.html"
+      }
+    ]
+  }
   </script>
 
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://criticalcaretools.com/#organization",
-      "name": "Critical Care Tools",
-      "url": "https://criticalcaretools.com/",
-      "description": "Educational platform providing clinical scoring calculators and decision-support tools for intensive care medicine.",
-      "logo": "https://criticalcaretools.com/assets/logo.png"
-    },
-    {
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    "name": "ICU Drug Formulary",
+    "url": "https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacotecaen.html",
+    "inLanguage": "en",
+    "description": "Evidence-based ICU drug reference covering dilutions, concentrations, continuous infusions, hyperosmolar therapy, and thrombolytics.",
+    "isPartOf": {
       "@type": "WebSite",
-      "@id": "https://criticalcaretools.com/#website",
-      "url": "https://criticalcaretools.com/",
       "name": "Critical Care Tools",
-      "inLanguage": ["es", "en"],
-      "publisher": {
-        "@id": "https://criticalcaretools.com/#organization"
-      }
+      "url": "https://criticalcaretools.com/en/indexen.html"
     },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://criticalcaretools.com/#app",
-      "name": "Critical Care Tools Clinical Calculators",
-      "applicationCategory": "MedicalApplication",
-      "operatingSystem": "All",
-      "browserRequirements": "Requires JavaScript",
-      "audience": {
-        "@type": "MedicalAudience",
-        "audienceType": "MedicalProfessional"
-      },
-      "about": [
-        {
-          "@type": "MedicalEntity",
-          "name": "Clinical scoring systems in intensive care"
-        },
-        {
-          "@type": "MedicalEntity",
-          "name": "Severity of illness scores"
-        },
-        {
-          "@type": "MedicalEntity",
-          "name": "Neurological assessment scales"
-        }
-      ],
-      "publisher": {
-        "@id": "https://criticalcaretools.com/#organization"
-      }
+    "about": {
+      "@type": "MedicalTherapy",
+      "name": "Pharmacologic therapy in intensive care"
+    },
+    "audience": {
+      "@type": "MedicalAudience",
+      "audienceType": "HealthcareProfessional"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Critical Care Tools",
+      "url": "https://criticalcaretools.com/"
     }
-  ]
-}
-</script>
+  }
+  </script>
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Pharmacologic groups in the ICU Drug Formulary",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Vasopressors", "url": "https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacotecaen.html#vasopressors" },
+      { "@type": "ListItem", "position": 2, "name": "Vasodilators", "url": "https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacotecaen.html#vasodilators" },
+      { "@type": "ListItem", "position": 3, "name": "Inodilators", "url": "https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacotecaen.html#inodilators" },
+      { "@type": "ListItem", "position": 4, "name": "Sedatives", "url": "https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacotecaen.html#sedatives" },
+      { "@type": "ListItem", "position": 5, "name": "Analgesics and Opioids", "url": "https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacotecaen.html#analgesics" },
+      { "@type": "ListItem", "position": 6, "name": "Neuromuscular Blockers", "url": "https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacotecaen.html#neuromuscular" },
+      { "@type": "ListItem", "position": 7, "name": "Osmotic Gradient Solutions", "url": "https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacotecaen.html#osmotic" },
+      { "@type": "ListItem", "position": 8, "name": "Thrombolytics", "url": "https://criticalcaretools.com/en/calculadorasen/infusion-farmacosen/farmacotecaen.html#thrombolytics" }
+    ]
+  }
+  </script>
 </head>
 
-
 <body class="app-root">
-<main class="container">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Language Switcher -->
-<div class="language-switcher">
-  <a href="/en/calculadorasen/infusion-farmacosen/farmacotecaen.html" class="active">EN</a> |
-  <a href="/calculadoras/infusion-farmacos/farmacoteca.html">ES</a>
-</div>
-
-<!-- Breadcrumb -->
-<nav class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/en/indexen.html">Home</a>
-  <span aria-hidden="true">›</span>
-  <a href="/en/calculadorasen/infusion-farmacosen/farmacosen.html">
-    Drug Dosing
-  </a>
-  <span aria-hidden="true">›</span>
-  <span>ICU Pharmacopoeia</span>
-</nav>
-
-
- <!-- =========================
-       NAVIGATION CONTROLS
-========================== -->
-<section class="card controls">
-  <div class="controls-grid">
-
-    <div>
-      <label for="q">Search drug</label>
-      <input
-        id="q"
-        type="search"
-        placeholder="e.g., Norepinephrine, Epinephrine…"
-        autocomplete="off"
-      />
+  <header class="site-top">
+    <div class="topbar">
+      <a class="brand" href="/en/indexen.html" aria-label="Critical Care Tools, home">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Critical Care <strong>Tools</strong></span>
+      </a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="/en/indexen.html">Home</a>
+        <a href="/en/calculadorasen/infusion-farmacosen/farmacosen.html">Drug Infusions</a>
+        <span class="language-switcher" aria-label="Language">
+          <a href="/en/calculadorasen/infusion-farmacosen/farmacotecaen.html" lang="en" hreflang="en" class="active" aria-current="page">EN</a>
+          <span aria-hidden="true">/</span>
+          <a href="/calculadoras/infusion-farmacos/farmacoteca.html" lang="es" hreflang="es">ES</a>
+        </span>
+      </nav>
     </div>
-
-    <div>
-      <label for="grupo">Group</label>
-      <select id="grupo">
-        <option value="all">All</option>
-        <option value="vasopresores">Vasopressors</option>
-        <option value="inotropicos">Inotropes</option>
-        <option value="sedantes">Sedatives</option>
-        <option value="analgesicos">Analgesics</option>
-        <option value="relajantes">Neuromuscular Blockers</option>
-        <option value="vasodilatadores">Vasodilators</option>
-      </select>
-    </div>
-
-    <div class="controls-actions">
-      <button type="button" class="btn secondary" id="btnReset">
-        Reset
-      </button>
-    </div>
-
-  </div>
-
-  <div class="hint">
-    Tip: search by drug name or filter by pharmacologic group.
-  </div>
-</section>
-
-
-   <h2>Vasopressors / Inotropes</h2>
-
-<!-- ================= NOREPINEPHRINE ================= -->
-<article class="drug-card" data-group="vasopresores" data-calc="mcg-kg-min">
-<header class="drug-head">
-<h3>Norepinephrine</h3>
-<button class="btn toggle-sheet">View sheet</button>
-</header>
-<section class="drug-sheet hidden">
-<select class="dilucion">
-<option value="">Dilution</option>
-<option data-mcg-per-ml="16">4 mg in 250 ml D5W or NS</option>
-<option data-mcg-per-ml="80">8 mg in 100 ml D5W or NS</option>
-<option data-mcg-per-ml="80">20 mg in 250 ml D5W or NS</option>
-</select>
-<div>Concentration: <b class="concentracion">—</b></div>
-<input class="peso" placeholder="Weight (kg)">
-<input class="velocidad" placeholder="Rate (ml/h)">
-<div>Dose: <b class="resultado">—</b></div>
-</section>
-</article>
-
-<!-- ================= EPINEPHRINE ================= -->
-<article class="drug-card" data-group="vasopresores" data-calc="mcg-kg-min">
-<header class="drug-head">
-<h3>Epinephrine</h3>
-<button class="btn toggle-sheet">View sheet</button>
-</header>
-<section class="drug-sheet hidden">
-<select class="dilucion">
-<option value="">Dilution</option>
-<option data-mcg-per-ml="16">4 mg in 250 ml D5W or NS</option>
-<option data-mcg-per-ml="32">8 mg in 250 ml D5W or NS</option>
-<option data-mcg-per-ml="10">1 mg in 100 ml D5W or NS</option>
-</select>
-<div>Concentration: <b class="concentracion">—</b></div>
-<input class="peso" placeholder="Weight (kg)">
-<input class="velocidad" placeholder="Rate (ml/h)">
-<div>Dose: <b class="resultado">—</b></div>
-</section>
-</article>
-
-<!-- ================= DOPAMINE ================= -->
-<article class="drug-card" data-group="vasopresores" data-calc="mcg-kg-min">
-<header class="drug-head">
-<h3>Dopamine</h3>
-<button class="btn toggle-sheet">View sheet</button>
-</header>
-<section class="drug-sheet hidden">
-<select class="dilucion">
-<option value="">Dilution</option>
-<option data-mcg-per-ml="400">200 mg in 500 ml D5W or NS</option>
-<option data-mcg-per-ml="800">200 mg in 250 ml D5W or NS</option>
-<option data-mcg-per-ml="1600">400 mg in 250 ml D5W or NS</option>
-</select>
-<div>Concentration: <b class="concentracion">—</b></div>
-<input class="peso" placeholder="Weight (kg)">
-<input class="velocidad" placeholder="Rate (ml/h)">
-<div>Dose: <b class="resultado">—</b></div>
-
-<div class="clinical-note">
-<b>Clinical note:</b> 1–3 mcg/kg/min (dopaminergic renal effect, no proven clinical benefit), 
-3–10 mcg/kg/min (β1 inotropic effect with ↑ cardiac output and risk of tachycardia), 
->10–20 mcg/kg/min (α1 vasopressor effect with ↑ SVR and MAP, higher risk of arrhythmias and ischemia).
-</div>
-</section>
-</article>
-
-<!-- ================= VASOPRESSIN ================= -->
-<article class="drug-card" data-group="vasopresores" data-calc="ui-min">
-<header class="drug-head">
-<h3>Vasopressin</h3>
-<button class="btn toggle-sheet">View sheet</button>
-</header>
-<section class="drug-sheet hidden">
-<select class="dilucion">
-<option value="">Dilution</option>
-<option data-ui-per-ml="0.4">20 units in 50 ml D5W or NS</option>
-<option data-ui-per-ml="0.4">40 units in 100 ml D5W or NS</option>
-</select>
-<div>Concentration: <b class="concentracion">—</b></div>
-<input class="velocidad" placeholder="Rate (ml/h)">
-<div>Dose: <b class="resultado">—</b></div>
-</section>
-</article>
-
-<!-- ================= METHYLENE BLUE ================= -->
-<article class="drug-card" data-group="vasopresores" data-calc="mg-kg-h">
-<header class="drug-head">
-<h3>Methylene Blue</h3>
-<button class="btn toggle-sheet">View sheet</button>
-</header>
-<section class="drug-sheet hidden">
-<select class="dilucion">
-<option value="">Dilution</option>
-<option data-mg-per-ml="0.5">50 mg in 100 ml D5W or NS</option>
-<option data-mg-per-ml="1">100 mg in 100 ml D5W or NS</option>
-<option data-mg-per-ml="0.4">100 mg in 250 ml D5W or NS</option>
-</select>
-<div>Concentration: <b class="concentracion">—</b></div>
-<input class="peso" placeholder="Weight (kg)">
-<input class="velocidad" placeholder="Rate (ml/h)">
-<div>Dose: <b class="resultado">—</b></div>
-
-<div class="hint">
-Tip: IV bolus over 20 minutes at 2 mg/kg, followed by 0.5 mg/kg/hr for up to 48 hours (refractory septic shock).
-</div>
-</section>
-</article>
-
-  <h2>Vasodilators</h2>
-
-<!-- ================= NITROGLYCERIN ================= -->
-<article class="drug-card" data-group="vasodilatadores" data-calc="mcg-min">
-<header class="drug-head">
-<h3>Nitroglycerin</h3>
-<p class="muted small">Venous vasodilator</p>
-<button class="btn toggle-sheet">View sheet</button>
-</header>
-
-<section class="drug-sheet hidden">
-<div class="sheet-grid">
-<div><span>Presentation</span><b>50 mg / 10 ml</b></div>
-
-<div>
-<span>Common dilution</span>
-<select class="dilucion">
-<option value="">Select</option>
-<option data-mcg-per-ml="200">50 mg in 250 ml D5W or NS</option>
-<option data-mcg-per-ml="500">50 mg in 100 ml D5W or NS</option>
-</select>
-</div>
-
-<div><span>Concentration</span><b class="concentracion">—</b></div>
-<div><span>Unit</span><b>mcg/min</b></div>
-</div>
-
-<div class="calc-block">
-<label>Rate (ml/h)
-<input type="number" class="velocidad" step="0.1" min="0">
-</label>
-
-<div class="calc-result">
-<span>Delivered dose</span>
-<b class="resultado">—</b>
-</div>
-</div>
-
-<div class="clinical-note">
-<b>Clinical note:</b> Start at 5–10 mcg/min. Titrate according to blood pressure and symptoms. 
-Maximum dose: 200 mcg/min.
-</div>
-</section>
-</article>
-
-
-<!-- ================= SODIUM NITROPRUSSIDE ================= -->
-<article class="drug-card" data-group="vasodilatadores" data-calc="mcg-kg-min">
-<header class="drug-head">
-<h3>Sodium Nitroprusside</h3>
-<p class="muted small">Arterial and venous vasodilator</p>
-<button class="btn toggle-sheet">View sheet</button>
-</header>
-
-<section class="drug-sheet hidden">
-<div class="sheet-grid">
-<div><span>Presentation</span><b>50 mg / 2 ml</b></div>
-
-<div>
-<span>Common dilution</span>
-<select class="dilucion">
-<option value="">Select</option>
-<option data-mcg-per-ml="200">50 mg in 250 ml D5W or NS</option>
-<option data-mcg-per-ml="500">50 mg in 100 ml D5W or NS</option>
-</select>
-</div>
-
-<div><span>Concentration</span><b class="concentracion">—</b></div>
-<div><span>Unit</span><b>mcg/kg/min</b></div>
-</div>
-
-<div class="calc-block">
-<label>Weight (kg)
-<input type="number" class="peso" step="0.1" min="0">
-</label>
-
-<label>Rate (ml/h)
-<input type="number" class="velocidad" step="0.1" min="0">
-</label>
-
-<div class="calc-result">
-<span>Delivered dose</span>
-<b class="resultado">—</b>
-</div>
-</div>
-
-<div class="clinical-note">
-<b>Clinical note:</b> 0.3–10 mcg/kg/min. Protect from light. 
-Risk of cyanide and thiocyanate toxicity.
-</div>
-</section>
-</article>
-
-
-<!-- ================= LABETALOL ================= -->
-<article class="drug-card" data-group="vasodilatadores" data-calc="mg-min">
-<header class="drug-head">
-<h3>Labetalol</h3>
-<p class="muted small">α/β blocker</p>
-<button class="btn toggle-sheet">View sheet</button>
-</header>
-
-<section class="drug-sheet hidden">
-<div class="sheet-grid">
-<div><span>Presentation</span><b>100 mg / 20 ml</b></div>
-
-<div>
-<span>Common dilution</span>
-<select class="dilucion">
-<option value="">Select</option>
-<option data-mg-per-ml="2">200 mg in 60 ml D5W or NS</option>
-<option data-mg-per-ml="2">400 mg in 120 ml D5W or NS</option>
-</select>
-</div>
-
-<div><span>Concentration</span><b class="concentracion">—</b></div>
-<div><span>Unit</span><b>mg/min</b></div>
-</div>
-
-<div class="calc-block">
-<label>Rate (ml/h)
-<input type="number" class="velocidad" step="0.1" min="0">
-</label>
-
-<div class="calc-result">
-<span>Delivered dose</span>
-<b class="resultado">—</b>
-</div>
-</div>
-
-<div class="clinical-note">
-<b>Clinical note:</b> Maximum dose: 2 mg/min. 
-Monitor heart rate, blood pressure, and bronchospasm.
-</div>
-</section>
-</article>
-
-
-  <h2>Inodilators</h2>
-
-<!-- ================= DOBUTAMINE ================= -->
-<article class="drug-card" data-group="inotropicos" data-calc="mcg-kg-min">
-  <header class="drug-head">
-    <div>
-      <h3>Dobutamine</h3>
-      <p class="muted small">Inodilator</p>
-    </div>
-    <button type="button" class="btn toggle-sheet">View sheet</button>
   </header>
 
-  <section class="drug-sheet hidden">
-    <div class="sheet-grid">
-      <div><span>Presentation</span><b>250 mg / 20 ml</b></div>
+  <main id="main-content" class="container">
 
-      <div>
-        <span>Common dilution</span>
-        <select class="dilucion">
-          <option value="">Select</option>
-          <!-- 500,000 mcg / 250 ml = 2000 mcg/ml -->
-          <option data-mcg-per-ml="2000">500 mg in 250 ml D5W or NS</option>
-        </select>
-      </div>
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/en/indexen.html">Home</a>
+      <span aria-hidden="true">›</span>
+      <a href="/en/calculadorasen/infusion-farmacosen/farmacosen.html">Drug Infusions</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">ICU Drug Formulary</span>
+    </nav>
 
-      <div><span>Concentration</span><b class="concentracion">—</b></div>
-      <div><span>Unit</span><b>mcg/kg/min</b></div>
-    </div>
+    <header class="page-header">
+      <span class="page-eyebrow">EVIDENCE-BASED CLINICAL TOOLS / PHARMACOLOGY</span>
+      <h1>ICU Drug Formulary</h1>
+      <p class="subtitle">
+        Quick reference for doses, dilutions, concentrations, and infusions of critical care
+        medications, osmotic gradient solutions, and thrombolytics.
+      </p>
+    </header>
 
-    <div class="calc-block">
-      <h4>Dose calculation</h4>
-      <div class="calc-grid">
-        <label>Weight (kg)
-          <input type="number" class="peso" step="0.1" min="0">
-        </label>
-        <label>Rate (ml/h)
-          <input type="number" class="velocidad" step="0.1" min="0">
-        </label>
-        <div class="calc-result">
-          <span>Delivered dose</span>
-          <b class="resultado">—</b>
+    <section class="intro-card">
+      <h2>Pharmacological Reference for Critical Care Medicine</h2>
+      <p>
+        Evidence-based educational reference to review dilutions, concentrations, and infusion
+        rates for vasopressors, vasodilators, inodilators, sedatives, analgesics, neuromuscular
+        blockers, hypertonic/osmotic solutions, and thrombolytics. Always verify calculations
+        against institutional protocols and local product formulations.
+      </p>
+    </section>
+
+    <nav class="drug-index" aria-label="Pharmacologic groups index">
+      <a href="#vasopressors">Vasopressors</a>
+      <a href="#vasodilators">Vasodilators</a>
+      <a href="#inodilators">Inodilators</a>
+      <a href="#sedatives">Sedatives</a>
+      <a href="#analgesics">Analgesics</a>
+      <a href="#neuromuscular">Neuromuscular</a>
+      <a href="#osmotic">Osmotic Solutions</a>
+      <a href="#thrombolytics">Thrombolytics</a>
+    </nav>
+
+    <!-- CONTROLS -->
+    <section class="card controls" aria-label="Search and filter medications">
+      <div class="controls-grid">
+        <div>
+          <label for="q">Search medication</label>
+          <input
+            id="q"
+            type="search"
+            placeholder="e.g., Norepinephrine, Hypertonic saline, Alteplase…"
+            autocomplete="off"
+          />
+        </div>
+
+        <div>
+          <label for="grupo">Group</label>
+          <select id="grupo">
+            <option value="all">All</option>
+            <option value="vasopresores">Vasopressors</option>
+            <option value="inotropicos">Inodilators / Inotropes</option>
+            <option value="sedantes">Sedatives</option>
+            <option value="analgesicos">Analgesics</option>
+            <option value="relajantes">Neuromuscular Blockers</option>
+            <option value="vasodilatadores">Vasodilators</option>
+            <option value="osmoticos">Osmotic Gradient Solutions</option>
+            <option value="tromboliticos">Thrombolytics</option>
+          </select>
+        </div>
+
+        <div class="controls-actions">
+          <button type="button" class="btn secondary" id="btnReset">Reset</button>
         </div>
       </div>
-    </div>
 
-    <div class="clinical-note">
-      <b>Clinical note:</b> 2–20 mcg/kg/min. Monitor heart rate and arrhythmias.
-    </div>
-  </section>
-</article>
-
-
-<!-- ================= MILRINONE ================= -->
-<article class="drug-card" data-group="inotropicos" data-calc="mcg-kg-min">
-  <header class="drug-head">
-    <div>
-      <h3>Milrinone</h3>
-      <p class="muted small">Inodilator (PDE-3 inhibitor)</p>
-    </div>
-    <button type="button" class="btn toggle-sheet">View sheet</button>
-  </header>
-
-  <section class="drug-sheet hidden">
-    <div class="sheet-grid">
-      <div><span>Presentation</span><b>10 mg / 10 ml</b></div>
-
-      <div>
-        <span>Common dilution</span>
-        <select class="dilucion">
-          <option value="">Select</option>
-          <!-- 10,000 mcg / 100 ml = 100 mcg/ml -->
-          <option data-mcg-per-ml="100">10 mg in 100 ml D5W or NS</option>
-          <!-- 20,000 mcg / 250 ml = 80 mcg/ml -->
-          <option data-mcg-per-ml="80">20 mg in 250 ml D5W or NS</option>
-        </select>
+      <div class="hint" aria-live="polite">
+        Tip: search by drug name or filter by pharmacologic group.
       </div>
+    </section>
 
-      <div><span>Concentration</span><b class="concentracion">—</b></div>
-      <div><span>Unit</span><b>mcg/kg/min</b></div>
-    </div>
+    <!-- VASOPRESSORS -->
+    <h2 id="vasopressors">Vasopressors</h2>
 
-    <div class="calc-block">
-      <h4>Dose calculation</h4>
-      <div class="calc-grid">
-        <label>Weight (kg)
-          <input type="number" class="peso" step="0.1" min="0">
-        </label>
-        <label>Rate (ml/h)
-          <input type="number" class="velocidad" step="0.1" min="0">
-        </label>
-        <div class="calc-result">
-          <span>Delivered dose</span>
-          <b class="resultado">—</b>
+    <!-- NOREPINEPHRINE -->
+    <article class="drug-card" data-group="vasopresores" data-calc="mcg-kg-min">
+      <header class="drug-head">
+        <h3>Norepinephrine</h3>
+        <button type="button" class="btn toggle-sheet" aria-expanded="false">View sheet</button>
+      </header>
+
+      <section class="drug-sheet hidden">
+        <div class="form-group">
+          <label for="nora_dil">Dilution</label>
+          <select id="nora_dil" class="dilucion">
+            <option value="">Select…</option>
+            <option data-mcg-per-ml="16">4 mg in 250 ml D5W or 0.9% NS</option>
+            <option data-mcg-per-ml="80">8 mg in 100 ml D5W or 0.9% NS</option>
+            <option data-mcg-per-ml="80">20 mg in 250 ml D5W or 0.9% NS</option>
+          </select>
         </div>
-      </div>
-    </div>
 
-    <div class="clinical-note">
-      <b>Clinical note:</b> 0.125–0.75 mcg/kg/min. Adjust dose in renal impairment.
-    </div>
-  </section>
-</article>
+        <div>Concentration: <b class="concentracion">—</b></div>
 
-
-<!-- ================= LEVOSIMENDAN ================= -->
-<article class="drug-card" data-group="inotropicos" data-calc="mcg-kg-min">
-  <header class="drug-head">
-    <div>
-      <h3>Levosimendan</h3>
-      <p class="muted small">Calcium sensitizer inodilator</p>
-    </div>
-    <button type="button" class="btn toggle-sheet">View sheet</button>
-  </header>
-
-  <section class="drug-sheet hidden">
-    <div class="sheet-grid">
-      <div><span>Presentation</span><b>12.5 mg / 5 ml</b></div>
-
-      <div>
-        <span>Common dilution</span>
-        <select class="dilucion">
-          <option value="">Select</option>
-          <!-- 12,500 mcg / 250 ml = 50 mcg/ml -->
-          <option data-mcg-per-ml="50">12.5 mg in 250 ml D5W or NS</option>
-        </select>
-      </div>
-
-      <div><span>Concentration</span><b class="concentracion">—</b></div>
-      <div><span>Unit</span><b>mcg/kg/min</b></div>
-    </div>
-
-    <div class="calc-block">
-      <h4>Dose calculation</h4>
-      <div class="calc-grid">
-        <label>Weight (kg)
-          <input type="number" class="peso" step="0.1" min="0">
-        </label>
-        <label>Rate (ml/h)
-          <input type="number" class="velocidad" step="0.1" min="0">
-        </label>
-        <div class="calc-result">
-          <span>Delivered dose</span>
-          <b class="resultado">—</b>
+        <div class="form-group">
+          <label for="nora_peso">Weight (kg)</label>
+          <input id="nora_peso" class="peso" type="number" step="0.1" placeholder="e.g., 70">
         </div>
-      </div>
-    </div>
 
-    <div class="clinical-note">
-      <b>Clinical note:</b> Typical infusion range 0.05–0.2 mcg/kg/min. 
-      Avoid bolus in hypotensive patients.
-    </div>
-  </section>
-</article>
-
-  <h2>Sedatives</h2>
-
-<!-- ================= PROPOFOL ================= -->
-<article class="drug-card" data-group="sedantes" data-calc="mg-kg-h">
-  <header class="drug-head">
-    <div>
-      <h3>Propofol</h3>
-      <p class="muted small">Hypnotic sedative</p>
-    </div>
-    <button type="button" class="btn toggle-sheet">View sheet</button>
-  </header>
-
-  <section class="drug-sheet hidden">
-    <div class="sheet-grid">
-      <div><span>Presentation</span><b>20 mg/ml (2%)</b></div>
-
-      <div>
-        <span>Common dilution</span>
-        <select class="dilucion">
-          <option value="">Select</option>
-          <option data-mg-per-ml="20">Undiluted (2%)</option>
-          <option data-mg-per-ml="4">200 mg in 50 ml</option>
-        </select>
-      </div>
-
-      <div><span>Concentration</span><b class="concentracion">—</b></div>
-      <div><span>Unit</span><b>mg/kg/h</b></div>
-    </div>
-
-    <div class="calc-block">
-      <div class="calc-grid">
-        <label>Weight (kg)
-          <input type="number" class="peso" step="0.1" min="0">
-        </label>
-        <label>Rate (ml/h)
-          <input type="number" class="velocidad" step="0.1" min="0">
-        </label>
-        <div class="calc-result">
-          <span>Delivered dose</span>
-          <b class="resultado">—</b>
+        <div class="form-group">
+          <label for="nora_vel">Rate (ml/h)</label>
+          <input id="nora_vel" class="velocidad" type="number" step="0.1" placeholder="e.g., 10">
         </div>
-      </div>
-    </div>
 
-    <div class="clinical-note">
-      <b>Clinical note:</b> 0.5–5 mg/kg/h. 
-      Monitor for hypotension, hypertriglyceridemia, and PRIS (Propofol Infusion Syndrome).
-    </div>
-  </section>
-</article>
+        <div>Dose: <b class="resultado" aria-live="polite">—</b></div>
 
-
-<!-- ================= KETAMINE ================= -->
-<article class="drug-card" data-group="sedantes" data-calc="mg-kg-hr">
-  <header class="drug-head">
-    <div>
-      <h3>Ketamine</h3>
-      <p class="muted small">Dissociative sedative</p>
-    </div>
-    <button type="button" class="btn toggle-sheet">View sheet</button>
-  </header>
-
-  <section class="drug-sheet hidden">
-    <div class="sheet-grid">
-      <div><span>Presentation</span><b>50 mg / 5 ml</b></div>
-
-      <div>
-        <span>Common dilution</span>
-        <select class="dilucion">
-          <option value="">Select</option>
-          <option data-mg-per-ml="1">
-            250 mg in 250 ml (D5W or NS)
-          </option>
-        </select>
-      </div>
-
-      <div><span>Concentration</span><b class="concentracion">—</b></div>
-      <div><span>Unit</span><b>mg/kg/h</b></div>
-    </div>
-
-    <div class="calc-block">
-      <div class="calc-grid">
-        <label>Weight (kg)
-          <input type="number" class="peso" step="0.1" min="0">
-        </label>
-        <label>Rate (ml/h)
-          <input type="number" class="velocidad" step="0.1" min="0">
-        </label>
-        <div class="calc-result">
-          <span>Delivered dose</span>
-          <b class="resultado">—</b>
+        <div class="clinical-note">
+          <b>Clinical note:</b> First-line vasopressor in septic and distributive shock. Acts predominantly on α1 receptors, increasing systemic vascular resistance and mean arterial pressure.
         </div>
-      </div>
-    </div>
 
-    <div class="clinical-note">
-      <b>Clinical note:</b> 
-      0.1–0.5 mg/kg/h (analgesia), 
-      0.5–2.5 mg/kg/h (sedation).
-    </div>
-  </section>
-</article>
+        <div class="drug-info">
+          <h4>Main Indications</h4>
+          <p>Septic shock, vasodilatory shock, fluid-refractory hypotension, and hemodynamic support in critically ill patients.</p>
 
+          <h4>Typical Range</h4>
+          <p>Typically initiated around 0.01–0.05 mcg/kg/min and titrated progressively to target mean arterial pressure.</p>
 
-<!-- ================= DEXMEDETOMIDINE ================= -->
-<article class="drug-card" data-group="sedantes" data-calc="mcg-kg-hr">
-  <header class="drug-head">
-    <div>
-      <h3>Dexmedetomidine</h3>
-      <p class="muted small">α2 agonist</p>
-    </div>
-    <button type="button" class="btn toggle-sheet">View sheet</button>
-  </header>
-
-  <section class="drug-sheet hidden">
-    <div class="sheet-grid">
-      <div><span>Presentation</span><b>200 mcg / 2 ml</b></div>
-
-      <div>
-        <span>Common dilution</span>
-        <select class="dilucion">
-          <option value="">Select</option>
-          <option data-mcg-per-ml="4">
-            400 mcg in 100 ml (NS)
-          </option>
-        </select>
-      </div>
-
-      <div><span>Concentration</span><b class="concentracion">—</b></div>
-      <div><span>Unit</span><b>mcg/kg/h</b></div>
-    </div>
-
-    <div class="calc-block">
-      <div class="calc-grid">
-        <label>Weight (kg)
-          <input type="number" class="peso" step="0.1" min="0">
-        </label>
-        <label>Rate (ml/h)
-          <input type="number" class="velocidad" step="0.1" min="0">
-        </label>
-        <div class="calc-result">
-          <span>Delivered dose</span>
-          <b class="resultado">—</b>
+          <h4>Monitoring &amp; Precautions</h4>
+          <p>Monitor MAP, lactate, peripheral perfusion, urine output, arrhythmias, and digital ischemia. Central venous administration is preferred whenever feasible.</p>
         </div>
-      </div>
-    </div>
 
-    <div class="clinical-note">
-      <b>Clinical note:</b> 0.2–1.5 mcg/kg/h. 
-      Monitor for bradycardia and hypotension.
-    </div>
-  </section>
-</article>
+        <p class="score-ref">
+          Clinical reference: Evans L, Rhodes A, Alhazzani W, et al. Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021. <em>Intensive Care Med</em>. 2021 (<a href="https://pubmed.ncbi.nlm.nih.gov/34599691/" target="_blank" rel="noopener noreferrer">PubMed 34599691</a>).
+        </p>
+      </section>
+    </article>
 
-  <h2>Analgesics</h2>
+    <!-- EPINEPHRINE -->
+    <article class="drug-card" data-group="vasopresores" data-calc="mcg-kg-min">
+      <header class="drug-head">
+        <h3>Epinephrine</h3>
+        <button type="button" class="btn toggle-sheet" aria-expanded="false">View sheet</button>
+      </header>
 
-<!-- ================= FENTANYL ================= -->
-<article class="drug-card" data-group="analgesicos" data-calc="mcg-kg-h">
-<header class="drug-head">
-  <div>
-    <h3>Fentanyl</h3>
-    <p class="muted small">Opioid</p>
-  </div>
-  <button class="btn toggle-sheet">View sheet</button>
-</header>
+      <section class="drug-sheet hidden">
+        <div class="form-group">
+          <label for="adre_dil">Dilution</label>
+          <select id="adre_dil" class="dilucion">
+            <option value="">Select…</option>
+            <option data-mcg-per-ml="16">4 mg in 250 ml D5W or 0.9% NS</option>
+            <option data-mcg-per-ml="32">8 mg in 250 ml D5W or 0.9% NS</option>
+            <option data-mcg-per-ml="10">1 mg in 100 ml D5W or 0.9% NS</option>
+          </select>
+        </div>
 
-<section class="drug-sheet hidden">
-<div class="sheet-grid">
-  <div><span>Presentation</span><b>500 mcg / 10 ml</b></div>
+        <div>Concentration: <b class="concentracion">—</b></div>
 
-  <div>
-    <span>Common dilution</span>
-    <select class="dilucion">
-      <option value="">Select</option>
-      <option data-mcg-per-ml="10">1000 mcg in 100 ml (D5W or NS)</option>
-      <option data-mcg-per-ml="3">750 mcg in 250 ml (D5W or NS)</option>
-      <option data-mcg-per-ml="2">500 mcg in 250 ml (D5W or NS)</option>
-    </select>
-  </div>
+        <div class="form-group">
+          <label for="adre_peso">Weight (kg)</label>
+          <input id="adre_peso" class="peso" type="number" step="0.1" placeholder="e.g., 70">
+        </div>
 
-  <div><span>Concentration</span><b class="concentracion">—</b></div>
-  <div><span>Unit</span><b>mcg/kg/h</b></div>
-</div>
+        <div class="form-group">
+          <label for="adre_vel">Rate (ml/h)</label>
+          <input id="adre_vel" class="velocidad" type="number" step="0.1" placeholder="e.g., 5">
+        </div>
 
-<div class="calc-block">
-  <label>Weight (kg)
-    <input type="number" class="peso" step="0.1" min="0">
-  </label>
+        <div>Dose: <b class="resultado" aria-live="polite">—</b></div>
 
-  <label>Rate (ml/h)
-    <input type="number" class="velocidad" step="0.1" min="0">
-  </label>
+        <div class="clinical-note">
+          <b>Clinical note:</b> Mixed α and β catecholamine increasing blood pressure, heart rate, contractility, and myocardial oxygen demand.
+        </div>
 
-  <div class="calc-result">
-    <span>Delivered dose</span>
-    <b class="resultado">—</b>
-  </div>
-</div>
+        <div class="drug-info">
+          <h4>Main Indications</h4>
+          <p>Anaphylactic shock, cardiac arrest, refractory shock, severe bradycardia, and combined inotropic/vasopressor support in selected patients.</p>
 
-<div class="clinical-note">
-  <b>Clinical note:</b> 0.5–5 mcg/kg/h. 
-  Monitor for respiratory depression and chest wall rigidity.
-</div>
-</section>
-</article>
+          <h4>Monitoring &amp; Precautions</h4>
+          <p>Monitor heart rate, blood pressure, tachyarrhythmias, lactate, blood glucose, serum potassium, and myocardial or peripheral ischemia.</p>
+        </div>
 
+        <p class="score-ref">
+          Clinical reference: Myburgh JA, Higgins A, Jovanovska A, et al. A comparison of epinephrine and norepinephrine in critically ill patients (CAT study). <em>Intensive Care Med</em>. 2008 (<a href="https://pubmed.ncbi.nlm.nih.gov/18654759/" target="_blank" rel="noopener noreferrer">PubMed 18654759</a>).
+        </p>
+      </section>
+    </article>
 
+    <!-- DOPAMINE -->
+    <article class="drug-card" data-group="vasopresores" data-calc="mcg-kg-min">
+      <header class="drug-head">
+        <h3>Dopamine</h3>
+        <button type="button" class="btn toggle-sheet" aria-expanded="false">View sheet</button>
+      </header>
 
-<!-- ================= MORPHINE ================= -->
-<article class="drug-card" data-group="analgesicos" data-calc="mg-kg-h">
-<header class="drug-head">
-  <div>
-    <h3>Morphine</h3>
-    <p class="muted small">Opioid</p>
-  </div>
-  <button class="btn toggle-sheet">View sheet</button>
-</header>
+      <section class="drug-sheet hidden">
+        <div class="form-group">
+          <label for="dopa_dil">Dilution</label>
+          <select id="dopa_dil" class="dilucion">
+            <option value="">Select…</option>
+            <option data-mcg-per-ml="400">200 mg in 500 ml D5W or 0.9% NS</option>
+            <option data-mcg-per-ml="800">200 mg in 250 ml D5W or 0.9% NS</option>
+            <option data-mcg-per-ml="1600">400 mg in 250 ml D5W or 0.9% NS</option>
+          </select>
+        </div>
 
-<section class="drug-sheet hidden">
-<div class="sheet-grid">
-  <div><span>Presentation</span><b>10 mg / 1 ml</b></div>
+        <div>Concentration: <b class="concentracion">—</b></div>
 
-  <div>
-    <span>Common dilution</span>
-    <select class="dilucion">
-      <option value="">Select</option>
-      <option data-mg-per-ml="0.5">50 mg in 100 ml</option>
-      <option data-mg-per-ml="1">100 mg in 100 ml</option>
-    </select>
-  </div>
+        <div class="form-group">
+          <label for="dopa_peso">Weight (kg)</label>
+          <input id="dopa_peso" class="peso" type="number" step="0.1" placeholder="e.g., 70">
+        </div>
 
-  <div><span>Concentration</span><b class="concentracion">—</b></div>
-  <div><span>Unit</span><b>mg/kg/h</b></div>
-</div>
+        <div class="form-group">
+          <label for="dopa_vel">Rate (ml/h)</label>
+          <input id="dopa_vel" class="velocidad" type="number" step="0.1" placeholder="e.g., 15">
+        </div>
 
-<div class="calc-block">
-  <label>Weight (kg)
-    <input type="number" class="peso" step="0.1" min="0">
-  </label>
+        <div>Dose: <b class="resultado" aria-live="polite">—</b></div>
 
-  <label>Rate (ml/h)
-    <input type="number" class="velocidad" step="0.1" min="0">
-  </label>
+        <div class="clinical-note">
+          <b>Clinical note:</b> 1–3 mcg/kg/min dopaminergic effect (no proven renal protection); 3–10 mcg/kg/min β1 inotropic effect; &gt;10–20 mcg/kg/min α1 vasopressor effect with higher arrhythmia risk.
+        </div>
 
-  <div class="calc-result">
-    <span>Delivered dose</span>
-    <b class="resultado">—</b>
-  </div>
-</div>
+        <p class="score-ref">
+          Clinical reference: De Backer D, Biston P, Devriendt J, et al. Comparison of dopamine and norepinephrine in the treatment of shock (SOAP II). <em>N Engl J Med</em>. 2010 (<a href="https://pubmed.ncbi.nlm.nih.gov/20200382/" target="_blank" rel="noopener noreferrer">PubMed 20200382</a>).
+        </p>
+      </section>
+    </article>
 
-<div class="clinical-note">
-  <b>Clinical note:</b> Dose range 0.01–0.1 mg/kg/h. 
-  Use caution or avoid in renal failure due to active metabolite accumulation.
-</div>
-</section>
-</article>
+    <!-- VASOPRESSIN -->
+    <article class="drug-card" data-group="vasopresores" data-calc="ui-min">
+      <header class="drug-head">
+        <h3>Vasopressin</h3>
+        <button type="button" class="btn toggle-sheet" aria-expanded="false">View sheet</button>
+      </header>
 
+      <section class="drug-sheet hidden">
+        <div class="form-group">
+          <label for="vaso_dil">Dilution</label>
+          <select id="vaso_dil" class="dilucion">
+            <option value="">Select…</option>
+            <option data-ui-per-ml="0.4">20 IU in 50 ml D5W or 0.9% NS</option>
+            <option data-ui-per-ml="0.4">40 IU in 100 ml D5W or 0.9% NS</option>
+          </select>
+        </div>
 
+        <div>Concentration: <b class="concentracion">—</b></div>
 
-<!-- ================= REMIFENTANIL ================= -->
-<article class="drug-card" data-group="analgesicos" data-calc="mcg-kg-min">
-<header class="drug-head">
-  <div>
-    <h3>Remifentanil</h3>
-    <p class="muted small">Ultra–short acting opioid</p>
-  </div>
-  <button class="btn toggle-sheet">View sheet</button>
-</header>
+        <div class="form-group">
+          <label for="vaso_vel">Rate (ml/h)</label>
+          <input id="vaso_vel" class="velocidad" type="number" step="0.1" placeholder="e.g., 4.5">
+        </div>
 
-<section class="drug-sheet hidden">
-<div class="sheet-grid">
-  <div><span>Presentation</span><b>5 mg / vial</b></div>
+        <div>Dose: <b class="resultado" aria-live="polite">—</b></div>
 
-  <div>
-    <span>Common dilution</span>
-    <select class="dilucion">
-      <option value="">Select</option>
-      <option data-mcg-per-ml="20">5 mg in 250 ml</option>
-      <option data-mcg-per-ml="50">5 mg in 100 ml</option>
-    </select>
-  </div>
+        <div class="clinical-note">
+          <b>Clinical note:</b> Non-catecholamine vasopressor commonly infused at 0.03 IU/min as an adjunct in septic shock to reduce norepinephrine requirements. Monitor for digital or mesenteric ischemia and hyponatremia.
+        </div>
 
-  <div><span>Concentration</span><b class="concentracion">—</b></div>
-  <div><span>Unit</span><b>mcg/kg/min</b></div>
-</div>
+        <p class="score-ref">
+          Clinical reference: Russell JA, Walley KR, Singer J, et al. Vasopressin versus norepinephrine infusion in patients with septic shock (VASST). <em>N Engl J Med</em>. 2008 (<a href="https://pubmed.ncbi.nlm.nih.gov/18305265/" target="_blank" rel="noopener noreferrer">PubMed 18305265</a>).
+        </p>
+      </section>
+    </article>
 
-<div class="calc-block">
-  <label>Weight (kg)
-    <input type="number" class="peso" step="0.1" min="0">
-  </label>
+    <!-- METHYLENE BLUE -->
+    <article class="drug-card" data-group="vasopresores" data-calc="mg-kg-h">
+      <header class="drug-head">
+        <h3>Methylene Blue</h3>
+        <button type="button" class="btn toggle-sheet" aria-expanded="false">View sheet</button>
+      </header>
 
-  <label>Rate (ml/h)
-    <input type="number" class="velocidad" step="0.1" min="0">
-  </label>
+      <section class="drug-sheet hidden">
+        <div class="form-group">
+          <label for="azul_dil">Dilution</label>
+          <select id="azul_dil" class="dilucion">
+            <option value="">Select…</option>
+            <option data-mg-per-ml="0.5">50 mg in 100 ml D5W or 0.9% NS</option>
+            <option data-mg-per-ml="1">100 mg in 100 ml D5W or 0.9% NS</option>
+            <option data-mg-per-ml="0.4">100 mg in 250 ml D5W or 0.9% NS</option>
+          </select>
+        </div>
 
-  <div class="calc-result">
-    <span>Delivered dose</span>
-    <b class="resultado">—</b>
-  </div>
-</div>
+        <div>Concentration: <b class="concentracion">—</b></div>
 
-<div class="clinical-note">
-  <b>Clinical note:</b> 0.05–2 mcg/kg/min. 
-  Rapid onset and ultra–short context-sensitive half-life.
-</div>
-</section>
-</article>
+        <div class="form-group">
+          <label for="azul_peso">Weight (kg)</label>
+          <input id="azul_peso" class="peso" type="number" step="0.1" placeholder="e.g., 70">
+        </div>
 
-  <h2>Neuromuscular Blockers</h2>
+        <div class="form-group">
+          <label for="azul_vel">Rate (ml/h)</label>
+          <input id="azul_vel" class="velocidad" type="number" step="0.1" placeholder="e.g., 35">
+        </div>
 
-<!-- ================= ATRACURIUM ================= -->
-<article class="drug-card" data-group="relajantes" data-calc="mcg-kg-min">
-<header class="drug-head">
-  <div>
-    <h3>Atracurium</h3>
-    <p class="muted small">Non-depolarizing neuromuscular blocker</p>
-  </div>
-  <button class="btn toggle-sheet">View sheet</button>
-</header>
+        <div>Dose: <b class="resultado" aria-live="polite">—</b></div>
 
-<section class="drug-sheet hidden">
-<div class="sheet-grid">
-  <div><span>Presentation</span><b>50 mg / 5 ml</b></div>
+        <div class="hint">
+          Tip: 2 mg/kg IV bolus over 20 minutes followed by 0.5 mg/kg/h for up to 48 hours in selected refractory vasoplegic/septic shock. Contraindicated in G6PD deficiency; avoid with serotonergic agents.
+        </div>
 
-  <div>
-    <span>Common dilution</span>
-    <select class="dilucion">
-      <option value="">Select</option>
-      <option data-mcg-per-ml="500">
-        100,000 mcg in 200 ml (D5W or NS) — final total volume
-      </option>
-    </select>
-  </div>
+        <p class="score-ref">
+          Clinical reference: Ibarra-Estrada M, Kattan E, Aguilera-González P, et al. Early adjunctive methylene blue in patients with septic shock: a randomized controlled trial. <em>Crit Care</em>. 2023 (<a href="https://pubmed.ncbi.nlm.nih.gov/36915146/" target="_blank" rel="noopener noreferrer">PubMed 36915146</a>).
+        </p>
+      </section>
+    </article>
 
-  <div><span>Concentration</span><b class="concentracion">—</b></div>
-  <div><span>Unit</span><b>mcg/kg/min</b></div>
-</div>
+    <!-- VASODILATORS -->
+    <h2 id="vasodilators">Vasodilators</h2>
 
-<div class="calc-block">
-  <label>Weight (kg)
-    <input type="number" class="peso" step="0.1" min="0">
-  </label>
+    <!-- NITROGLYCERIN -->
+    <article class="drug-card" data-group="vasodilatadores" data-calc="mcg-min">
+      <header class="drug-head">
+        <div>
+          <h3>Nitroglycerin</h3>
+          <p class="muted small">Predominantly venous vasodilator</p>
+        </div>
+        <button type="button" class="btn toggle-sheet" aria-expanded="false">View sheet</button>
+      </header>
 
-  <label>Rate (ml/h)
-    <input type="number" class="velocidad" step="0.1" min="0">
-  </label>
+      <section class="drug-sheet hidden">
+        <div class="sheet-grid">
+          <div><span>Presentation</span><b>50 mg / 10 ml</b></div>
+          <div>
+            <span>Common dilution</span>
+            <select class="dilucion">
+              <option value="">Select…</option>
+              <option data-mcg-per-ml="200">50 mg in 250 ml D5W or 0.9% NS</option>
+              <option data-mcg-per-ml="500">50 mg in 100 ml D5W or 0.9% NS</option>
+            </select>
+          </div>
+          <div><span>Concentration</span><b class="concentracion">—</b></div>
+          <div><span>Unit</span><b>mcg/min</b></div>
+        </div>
 
-  <div class="calc-result">
-    <span>Delivered dose</span>
-    <b class="resultado">—</b>
-  </div>
-</div>
+        <div class="calc-block">
+          <div class="calc-grid">
+            <label for="ntg_vel">Rate (ml/h)
+              <input id="ntg_vel" type="number" class="velocidad" step="0.1" min="0" placeholder="e.g., 6">
+            </label>
+            <div class="calc-result">
+              <span>Delivered dose</span>
+              <b class="resultado" aria-live="polite">—</b>
+            </div>
+          </div>
+        </div>
 
-<div class="clinical-note">
-  <b>Clinical note:</b> Continuous infusion range 2–20 mcg/kg/min.
-</div>
-</section>
-</article>
+        <div class="clinical-note">
+          <b>Clinical note:</b> Start at 5–10 mcg/min and titrate to blood pressure, chest pain, and pulmonary congestion (typical max 200 mcg/min). Avoid with recent PDE-5 inhibitors, hypotension, or RV infarction.
+        </div>
 
+        <p class="score-ref">
+          Clinical reference: McDonagh TA, Metra M, Adamo M, et al. ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure. <em>Eur Heart J</em>. 2021 (<a href="https://pubmed.ncbi.nlm.nih.gov/34447992/" target="_blank" rel="noopener noreferrer">PubMed 34447992</a>).
+        </p>
+      </section>
+    </article>
 
-</main>
+    <!-- SODIUM NITROPRUSSIDE -->
+    <article class="drug-card" data-group="vasodilatadores" data-calc="mcg-kg-min">
+      <header class="drug-head">
+        <div>
+          <h3>Sodium Nitroprusside</h3>
+          <p class="muted small">Balanced arterial and venous vasodilator</p>
+        </div>
+        <button type="button" class="btn toggle-sheet" aria-expanded="false">View sheet</button>
+      </header>
 
-<footer class="site-footer">
-  <nav class="footer-nav">
-    <a href="/en/referencias-bibliograficasen/referenciasen.html">Scientific References</a>
-    ·
-    <a href="/en/legalen/legalen.html">Legal Notice</a>
-    ·
-    <a href="/en/privacidad-cookiesen/privacidaden.html">Privacy & Cookies</a>
-  </nav>
+      <section class="drug-sheet hidden">
+        <div class="sheet-grid">
+          <div><span>Presentation</span><b>50 mg / 2 ml</b></div>
+          <div>
+            <span>Common dilution</span>
+            <select class="dilucion">
+              <option value="">Select…</option>
+              <option data-mcg-per-ml="200">50 mg in 250 ml D5W or 0.9% NS</option>
+              <option data-mcg-per-ml="500">50 mg in 100 ml D5W or 0.9% NS</option>
+            </select>
+          </div>
+          <div><span>Concentration</span><b class="concentracion">—</b></div>
+          <div><span>Unit</span><b>mcg/kg/min</b></div>
+        </div>
 
-  <p class="footer-copy">
-    © 2026 Critical Care Tools · Educational and clinical support use.
-    Does not replace medical judgment or institutional guidelines.
-  </p>
-</footer>
+        <div class="calc-block">
+          <div class="calc-grid">
+            <label for="nipride_peso">Weight (kg)
+              <input id="nipride_peso" type="number" class="peso" step="0.1" min="0" placeholder="e.g., 70">
+            </label>
+            <label for="nipride_vel">Rate (ml/h)
+              <input id="nipride_vel" type="number" class="velocidad" step="0.1" min="0" placeholder="e.g., 10">
+            </label>
+            <div class="calc-result">
+              <span>Delivered dose</span>
+              <b class="resultado" aria-live="polite">—</b>
+            </div>
+          </div>
+        </div>
 
+        <div class="clinical-note">
+          <b>Clinical note:</b> 0.3–10 mcg/kg/min. Protect from light. Requires continuous arterial BP monitoring; watch for cyanide/thiocyanate toxicity with high doses or prolonged infusions.
+        </div>
 
-<!-- ================= JS ÚNICO ================= -->
-<script>
-document.addEventListener("click", e => {
-  const btn = e.target.closest(".toggle-sheet");
-  if (!btn) return;
+        <p class="score-ref">
+          Clinical reference: Whelton PK, Carey RM, Aronow WS, et al. ACC/AHA High Blood Pressure Guideline. <em>Hypertension</em>. 2018 (<a href="https://pubmed.ncbi.nlm.nih.gov/29133356/" target="_blank" rel="noopener noreferrer">PubMed 29133356</a>).
+        </p>
+      </section>
+    </article>
 
-  const card = btn.closest(".drug-card");
-  const sheet = card?.querySelector(".drug-sheet");
-  if (!sheet) return;
+    <!-- LABETALOL -->
+    <article class="drug-card" data-group="vasodilatadores" data-calc="mg-min">
+      <header class="drug-head">
+        <div>
+          <h3>Labetalol</h3>
+          <p class="muted small">Combined α/β adrenergic blocker</p>
+        </div>
+        <button type="button" class="btn toggle-sheet" aria-expanded="false">View sheet</button>
+      </header>
 
-  sheet.classList.toggle("hidden");
-  btn.textContent = sheet.classList.contains("hidden")
-    ? "View sheet"
-    : "Hide sheet";
-});
+      <section class="drug-sheet hidden">
+        <div class="sheet-grid">
+          <div><span>Presentation</span><b>100 mg / 20 ml</b></div>
+          <div>
+            <span>Common dilution</span>
+            <select class="dilucion">
+              <option value="">Select…</option>
+              <option data-mg-per-ml="2">200 mg in 60 ml D5W or 0.9% NS</option>
+              <option data-mg-per-ml="2">400 mg in 120 ml D5W or 0.9% NS</option>
+            </select>
+          </div>
+          <div><span>Concentration</span><b class="concentracion">—</b></div>
+          <div><span>Unit</span><b>mg/min</b></div>
+        </div>
 
-document.addEventListener("input", e => {
-  const card = e.target.closest(".drug-card");
-  if (card) calc(card);
-});
+        <div class="calc-block">
+          <div class="calc-grid">
+            <label for="labe_vel">Rate (ml/h)
+              <input id="labe_vel" type="number" class="velocidad" step="0.1" min="0" placeholder="e.g., 15">
+            </label>
+            <div class="calc-result">
+              <span>Delivered dose</span>
+              <b class="resultado" aria-live="polite">—</b>
+            </div>
+          </div>
+        </div>
 
-document.addEventListener("change", e => {
-  const card = e.target.closest(".drug-card");
-  if (card) calc(card);
-});
+        <div class="clinical-note">
+          <b>Clinical note:</b> Typical max infusion 2 mg/min. Monitor heart rate, AV conduction, blood pressure, and bronchospasm.
+        </div>
 
-function calc(card) {
+        <p class="score-ref">
+          Clinical reference: van den Born BH, Lip GYH, Brguljan-Hitij J, et al. ESC Council on hypertension position document on hypertensive emergencies. <em>Eur Heart J Cardiovasc Pharmacother</em>. 2019 (<a href="https://pubmed.ncbi.nlm.nih.gov/30165588/" target="_blank" rel="noopener noreferrer">PubMed 30165588</a>).
+        </p>
+      </section>
+    </article>
 
-  const type = card.dataset.calc;
-  const dil = card.querySelector(".dilucion")?.selectedOptions[0];
-  if (!type || !dil) return;
+    <!-- INODILATORS -->
+    <h2 id="inodilators">Inodilators</h2>
 
-  const vel = parseFloat(card.querySelector(".velocidad")?.value);
-  const peso = parseFloat(card.querySelector(".peso")?.value);
+    <!-- DOBUTAMINE -->
+    <article class="drug-card" data-group="inotropicos" data-calc="mcg-kg-min">
+      <header class="drug-head">
+        <div>
+          <h3>Dobutamine</h3>
+          <p class="muted small">β1-predominant inodilator</p>
+        </div>
+        <button type="button" class="btn toggle-sheet" aria-expanded="false">View sheet</button>
+      </header>
 
-  const outConc = card.querySelector(".concentracion");
-  const outRes = card.querySelector(".resultado");
-  if (!outRes) return;
+      <section class="drug-sheet hidden">
+        <div class="sheet-grid">
+          <div><span>Presentation</span><b>250 mg / 20 ml</b></div>
+          <div>
+            <span>Common dilution</span>
+            <select class="dilucion">
+              <option value="">Select…</option>
+              <option data-mcg-per-ml="2000">500 mg in 250 ml D5W or 0.9% NS</option>
+            </select>
+          </div>
+          <div><span>Concentration</span><b class="concentracion">—</b></div>
+          <div><span>Unit</span><b>mcg/kg/min</b></div>
+        </div>
 
-  let conc = 0;
-  let res;
-  let unit = "";
+        <div class="calc-block">
+          <h4>Dose calculation</h4>
+          <div class="calc-grid">
+            <label for="dobuta_peso">Weight (kg)
+              <input id="dobuta_peso" type="number" class="peso" step="0.1" min="0" placeholder="e.g., 70">
+            </label>
+            <label for="dobuta_vel">Rate (ml/h)
+              <input id="dobuta_vel" type="number" class="velocidad" step="0.1" min="0" placeholder="e.g., 10">
+            </label>
+            <div class="calc-result">
+              <span>Delivered dose</span>
+              <b class="resultado" aria-live="polite">—</b>
+            </div>
+          </div>
+        </div>
 
-  /* ================= mcg/kg/min ================= */
-  if (type === "mcg-kg-min") {
-    conc = +dil.dataset.mcgPerMl || 0;
-    unit = "mcg/kg/min";
-    if (vel > 0 && peso > 0) {
-      res = (vel * conc) / (peso * 60);
+        <div class="clinical-note">
+          <b>Clinical note:</b> 2–20 mcg/kg/min. Monitor heart rate, arrhythmias, blood pressure, lactate, and cardiac output response.
+        </div>
+
+        <p class="score-ref">
+          Clinical reference: Mathew R, Di Santo P, Jung RG, et al. Milrinone as Compared with Dobutamine in the Treatment of Cardiogenic Shock (DOREMI). <em>N Engl J Med</em>. 2021 (<a href="https://pubmed.ncbi.nlm.nih.gov/34347952/" target="_blank" rel="noopener noreferrer">PubMed 34347952</a>).
+        </p>
+      </section>
+    </article>
+
+    <!-- MILRINONE -->
+    <article class="drug-card" data-group="inotropicos" data-calc="mcg-kg-min">
+      <header class="drug-head">
+        <div>
+          <h3>Milrinone</h3>
+          <p class="muted small">PDE-3 inhibitor inodilator</p>
+        </div>
+        <button type="button" class="btn toggle-sheet" aria-expanded="false">View sheet</button>
+      </header>
+
+      <section class="drug-sheet hidden">
+        <div class="sheet-grid">
+          <div><span>Presentation</span><b>10 mg / 10 ml</b></div>
+          <div>
+            <span>Common dilution</span>
+            <select class="dilucion">
+              <option value="">Select…</option>
+              <option data-mcg-per-ml="100">10 mg in 100 ml D5W or 0.9% NS</option>
+              <option data-mcg-per-ml="80">20 mg in 250 ml D5W or 0.9% NS</option>
+            </select>
+          </div>
+          <div><span>Concentration</span><b class="concentracion">—</b></div>
+          <div><span>Unit</span><b>mcg/kg/min</b></div>
+        </div>
+
+        <div class="calc-block">
+          <h4>Dose calculation</h4>
+          <div class="calc-grid">
+            <label for="milri_peso">Weight (kg)
+              <input id="milri_peso" type="number" class="peso" step="0.1" min="0" placeholder="e.g., 70">
+            </label>
+            <label for="milri_vel">Rate (ml/h)
+              <input id="milri_vel" type="number" class="velocidad" step="0.1" min="0" placeholder="e.g., 15">
+            </label>
+            <div class="calc-result">
+              <span>Delivered dose</span>
+              <b class="resultado" aria-live="polite">—</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="clinical-note">
+          <b>Clinical note:</b> 0.125–0.75 mcg/kg/min. Adjust in renal impairment; monitor for systemic hypotension and ventricular/supraventricular arrhythmias.
+        </div>
+
+        <p class="score-ref">
+          Clinical reference: Mathew R, Di Santo P, Jung RG, et al. DOREMI Trial. <em>N Engl J Med</em>. 2021 (<a href="https://pubmed.ncbi.nlm.nih.gov/34347952/" target="_blank" rel="noopener noreferrer">PubMed 34347952</a>).
+        </p>
+      </section>
+    </article>
+
+    <!-- LEVOSIMENDAN -->
+    <article class="drug-card" data-group="inotropicos" data-calc="mcg-kg-min">
+      <header class="drug-head">
+        <div>
+          <h3>Levosimendan</h3>
+          <p class="muted small">Calcium-sensitizing inodilator</p>
+        </div>
+        <button type="button" class="btn toggle-sheet" aria-expanded="false">View sheet</button>
+      </header>
+
+      <section class="drug-sheet hidden">
+        <div class="sheet-grid">
+          <div><span>Presentation</span><b>12.5 mg / 5 ml</b></div>
+          <div>
+            <span>Common dilution</span>
+            <select class="dilucion">
+              <option value="">Select…</option>
+              <option data-mcg-per-ml="50">12.5 mg in 250 ml D5W or 0.9% NS</option>
+            </select>
+          </div>
+          <div><span>Concentration</span><b class="concentracion">—</b></div>
+          <div><span>Unit</span><b>mcg/kg/min</b></div>
+        </div>
+
+        <div class="calc-block">
+          <h4>Dose calculation</h4>
+          <div class="calc-grid">
+            <label for="levo_peso">Weight (kg)
+              <input id="levo_peso" type="number" class="peso" step="0.1" min="0" placeholder="e.g., 70">
+            </label>
+            <label for="levo_vel">Rate (ml/h)
+              <input id="levo_vel" type="number" class="velocidad" step="0.1" min="0" placeholder="e.g., 8">
+            </label>
+            <div class="calc-result">
+              <span>Delivered dose</span>
+              <b class="resultado" aria-live="polite">—</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="clinical-note">
+          <b>Clinical note:</b> Typical infusion 0.05–0.2 mcg/kg/min. Avoid loading bolus in hypotensive patients; active metabolites prolong hemodynamic effects.
+        </div>
+
+        <p class="score-ref">
+          Clinical reference: Mebazaa A, Nieminen MS, Packer M, et al. Levosimendan vs dobutamine for patients with acute decompensated heart failure (SURVIVE). <em>JAMA</em>. 2007 (<a href="https://pubmed.ncbi.nlm.nih.gov/17473298/" target="_blank" rel="noopener noreferrer">PubMed 17473298</a>).
+        </p>
+      </section>
+    </article>
+
+    <!-- SEDATIVES -->
+    <h2 id="sedatives">Sedatives</h2>
+
+    <!-- PROPOFOL -->
+    <article class="drug-card" data-group="sedantes" data-calc="mg-kg-h">
+      <header class="drug-head">
+        <div>
+          <h3>Propofol</h3>
+          <p class="muted small">GABA-A hypnotic sedative</p>
+        </div>
+        <button type="button" class="btn toggle-sheet" aria-expanded="false">View sheet</button>
+      </header>
+
+      <section class="drug-sheet hidden">
+        <div class="sheet-grid">
+          <div><span>Presentation</span><b>20 mg / 1 ml (2%)</b></div>
+          <div>
+            <span>Common dilution</span>
+            <select class="dilucion">
+              <option value="">Select…</option>
+              <option data-mg-per-ml="20">Undiluted (2%)</option>
+              <option data-mg-per-ml="4">200 mg in 50 ml</option>
+            </select>
+          </div>
+          <div><span>Concentration</span><b class="concentracion">—</b></div>
+          <div><span>Unit</span><b>mg/kg/h</b></div>
+        </div>
+
+        <div class="calc-block">
+          <div class="calc-grid">
+            <label for="prop_peso">Weight (kg)
+              <input id="prop_peso" type="number" class="peso" step="0.1" min="0" placeholder="e.g., 70">
+            </label>
+            <label for="prop_vel">Rate (ml/h)
+              <input id="prop_vel" type="number" class="velocidad" step="0.1" min="0" placeholder="e.g., 10">
+            </label>
+            <div class="calc-result">
+              <span>Delivered dose</span>
+              <b class="resultado" aria-live="polite">—</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="clinical-note">
+          <b>Clinical note:</b> 0.5–5 mg/kg/h. Monitor for hypotension, hypertriglyceridemia, and Propofol Infusion Syndrome (PRIS) with high doses or prolonged infusions.
+        </div>
+
+        <p class="score-ref">
+          Clinical reference: Devlin JW, Skrobik Y, Gélinas C, et al. PADIS Guidelines in Adult Patients in the ICU. <em>Crit Care Med</em>. 2018 (<a href="https://pubmed.ncbi.nlm.nih.gov/30113379/" target="_blank" rel="noopener noreferrer">PubMed 30113379</a>).
+        </p>
+      </section>
+    </article>
+
+    <!-- KETAMINE -->
+    <article class="drug-card" data-group="sedantes" data-calc="mg-kg-hr">
+      <header class="drug-head">
+        <div>
+          <h3>Ketamine</h3>
+          <p class="muted small">NMDA antagonist dissociative sedative</p>
+        </div>
+        <button type="button" class="btn toggle-sheet" aria-expanded="false">View sheet</button>
+      </header>
+
+      <section class="drug-sheet hidden">
+        <div class="sheet-grid">
+          <div><span>Presentation</span><b>50 mg / 5 ml</b></div>
+          <div>
+            <span>Common dilution</span>
+            <select class="dilucion">
+              <option value="">Select…</option>
+              <option data-mg-per-ml="1">250 mg in 250 ml (D5W / 0.9% NS)</option>
+            </select>
+          </div>
+          <div><span>Concentration</span><b class="concentracion">—</b></div>
+          <div><span>Unit</span><b>mg/kg/h</b></div>
+        </div>
+
+        <div class="calc-block">
+          <div class="calc-grid">
+            <label for="keta_peso">Weight (kg)
+              <input id="keta_peso" type="number" class="peso" step="0.1" min="0" placeholder="e.g., 70">
+            </label>
+            <label for="keta_vel">Rate (ml/h)
+              <input id="keta_vel" type="number" class="velocidad" step="0.1" min="0" placeholder="e.g., 20">
+            </label>
+            <div class="calc-result">
+              <span>Delivered dose</span>
+              <b class="resultado" aria-live="polite">—</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="clinical-note">
+          <b>Clinical note:</b> 0.1–0.5 mg/kg/h for analgesia; 0.5–2.5 mg/kg/h for sedation. Useful when preserving hemodynamic stability or in severe bronchospasm.
+        </div>
+
+        <p class="score-ref">
+          Clinical reference: Chan K, Burry LD, Tse C, et al. Impact of Ketamine on Analgosedation Consumption in Critically Ill Patients. <em>Ann Pharmacother</em>. 2022 (<a href="https://pubmed.ncbi.nlm.nih.gov/35118874/" target="_blank" rel="noopener noreferrer">PubMed 35118874</a>).
+        </p>
+      </section>
+    </article>
+
+    <!-- DEXMEDETOMIDINE -->
+    <article class="drug-card" data-group="sedantes" data-calc="mcg-kg-hr">
+      <header class="drug-head">
+        <div>
+          <h3>Dexmedetomidine</h3>
+          <p class="muted small">Central α2-adrenergic agonist</p>
+        </div>
+        <button type="button" class="btn toggle-sheet" aria-expanded="false">View sheet</button>
+      </header>
+
+      <section class="drug-sheet hidden">
+        <div class="sheet-grid">
+          <div><span>Presentation</span><b>200 mcg / 2 ml</b></div>
+          <div>
+            <span>Common dilution</span>
+            <select class="dilucion">
+              <option value="">Select…</option>
+              <option data-mcg-per-ml="4">400 mcg in 100 ml (0.9% NS)</option>
+            </select>
+          </div>
+          <div><span>Concentration</span><b class="concentracion">—</b></div>
+          <div><span>Unit</span><b>mcg/kg/h</b></div>
+        </div>
+
+        <div class="calc-block">
+          <div class="calc-grid">
+            <label for="dex_peso">Weight (kg)
+              <input id="dex_peso" type="number" class="peso" step="0.1" min="0" placeholder="e.g., 70">
+            </label>
+            <label for="dex_vel">Rate (ml/h)
+              <input id="dex_vel" type="number" class="velocidad" step="0.1" min="0" placeholder="e.g., 12">
+            </label>
+            <div class="calc-result">
+              <span>Delivered dose</span>
+              <b class="resultado" aria-live="polite">—</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="clinical-note">
+          <b>Clinical note:</b> 0.2–1.5 mcg/kg/h. Monitor for bradycardia, AV block, and hypotension; avoid loading boluses in unstable patients.
+        </div>
+
+        <p class="score-ref">
+          Clinical reference: Shehabi Y, Howe BD, Bellomo R, et al. Early Sedation with Dexmedetomidine in Critically Ill Patients (SPICE III). <em>N Engl J Med</em>. 2019 (<a href="https://pubmed.ncbi.nlm.nih.gov/31112380/" target="_blank" rel="noopener noreferrer">PubMed 31112380</a>).
+        </p>
+      </section>
+    </article>
+
+    <!-- ANALGESICS AND OPIOIDS -->
+    <h2 id="analgesics">Analgesics and Opioids</h2>
+
+    <!-- FENTANYL -->
+    <article class="drug-card" data-group="analgesicos" data-calc="mcg-kg-hr">
+      <header class="drug-head">
+        <div>
+          <h3>Fentanyl</h3>
+          <p class="muted small">Synthetic μ-opioid agonist</p>
+        </div>
+        <button type="button" class="btn toggle-sheet" aria-expanded="false">View sheet</button>
+      </header>
+
+      <section class="drug-sheet hidden">
+        <div class="sheet-grid">
+          <div><span>Presentation</span><b>250 mcg / 5 ml</b></div>
+          <div>
+            <span>Common dilution</span>
+            <select class="dilucion">
+              <option value="">Select…</option>
+              <option data-mcg-per-ml="3">750 mcg in 250 ml 0.9% NS</option>
+              <option data-mcg-per-ml="10">1000 mcg in 100 ml 0.9% NS</option>
+            </select>
+          </div>
+          <div><span>Concentration</span><b class="concentracion">—</b></div>
+          <div><span>Unit</span><b>mcg/kg/h</b></div>
+        </div>
+
+        <div class="calc-block">
+          <div class="calc-grid">
+            <label for="fenta_peso">Weight (kg)
+              <input id="fenta_peso" type="number" class="peso" step="0.1" min="0" placeholder="e.g., 70">
+            </label>
+            <label for="fenta_vel">Rate (ml/h)
+              <input id="fenta_vel" type="number" class="velocidad" step="0.1" min="0" placeholder="e.g., 10">
+            </label>
+            <div class="calc-result">
+              <span>Delivered dose</span>
+              <b class="resultado" aria-live="polite">—</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="clinical-note">
+          <b>Clinical note:</b> 0.5–5 mcg/kg/h. Preferred first-line analgesic in many ICU patients due to rapid onset and relative hemodynamic stability.
+        </div>
+
+        <p class="score-ref">
+          Clinical reference: Devlin JW, Skrobik Y, Gélinas C, et al. PADIS Guidelines. <em>Crit Care Med</em>. 2018 (<a href="https://pubmed.ncbi.nlm.nih.gov/30113379/" target="_blank" rel="noopener noreferrer">PubMed 30113379</a>).
+        </p>
+      </section>
+    </article>
+
+    <!-- REMIFENTANIL -->
+    <article class="drug-card" data-group="analgesicos" data-calc="mcg-kg-min">
+      <header class="drug-head">
+        <div>
+          <h3>Remifentanil</h3>
+          <p class="muted small">Ultra-short-acting μ-opioid</p>
+        </div>
+        <button type="button" class="btn toggle-sheet" aria-expanded="false">View sheet</button>
+      </header>
+
+      <section class="drug-sheet hidden">
+        <div class="sheet-grid">
+          <div><span>Presentation</span><b>2 mg vial</b></div>
+          <div>
+            <span>Common dilution</span>
+            <select class="dilucion">
+              <option value="">Select…</option>
+              <option data-mcg-per-ml="40">2 mg in 50 ml</option>
+            </select>
+          </div>
+          <div><span>Concentration</span><b class="concentracion">—</b></div>
+          <div><span>Unit</span><b>mcg/kg/min</b></div>
+        </div>
+
+        <div class="calc-block">
+          <div class="calc-grid">
+            <label for="remi_peso">Weight (kg)
+              <input id="remi_peso" type="number" class="peso" step="0.1" min="0" placeholder="e.g., 70">
+            </label>
+            <label for="remi_vel">Rate (ml/h)
+              <input id="remi_vel" type="number" class="velocidad" step="0.1" min="0" placeholder="e.g., 5">
+            </label>
+            <div class="calc-result">
+              <span>Delivered dose</span>
+              <b class="resultado" aria-live="polite">—</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="clinical-note">
+          <b>Clinical note:</b> 0.025–0.3 mcg/kg/min. Cleared by plasma esterases independent of renal/hepatic function; plan analgesic transition prior to discontinuation.
+        </div>
+
+        <p class="score-ref">
+          Clinical reference: Battershill AJ, Keating GM. Remifentanil: a review of its analgesic and sedative use in the intensive care unit. <em>Drugs</em>. 2006 (<a href="https://pubmed.ncbi.nlm.nih.gov/16451096/" target="_blank" rel="noopener noreferrer">PubMed 16451096</a>).
+        </p>
+      </section>
+    </article>
+
+    <!-- MORPHINE -->
+    <article class="drug-card" data-group="analgesicos" data-calc="mg-hr">
+      <header class="drug-head">
+        <div>
+          <h3>Morphine</h3>
+          <p class="muted small">Classical μ-opioid analgesic</p>
+        </div>
+        <button type="button" class="btn toggle-sheet" aria-expanded="false">View sheet</button>
+      </header>
+
+      <section class="drug-sheet hidden">
+        <div class="sheet-grid">
+          <div><span>Presentation</span><b>10 mg / ml</b></div>
+          <div>
+            <span>Common dilution</span>
+            <select class="dilucion">
+              <option value="">Select…</option>
+              <option data-mg-per-ml="1">100 mg in 100 ml</option>
+            </select>
+          </div>
+          <div><span>Concentration</span><b class="concentracion">—</b></div>
+          <div><span>Unit</span><b>mg/h</b></div>
+        </div>
+
+        <div class="calc-block">
+          <div class="calc-grid">
+            <label for="morf_vel">Rate (ml/h)
+              <input id="morf_vel" type="number" class="velocidad" step="0.1" min="0" placeholder="e.g., 2">
+            </label>
+            <div class="calc-result">
+              <span>Delivered dose</span>
+              <b class="resultado" aria-live="polite">—</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="clinical-note">
+          <b>Clinical note:</b> Useful for sustained analgesia and palliative care. Active metabolites accumulate in renal failure; adjust dose accordingly.
+        </div>
+
+        <p class="score-ref">
+          Clinical reference: Barr J, Fraser GL, Puntillo K, et al. Clinical practice guidelines for the management of pain, agitation, and delirium in adult patients in the ICU. <em>Crit Care Med</em>. 2013 (<a href="https://pubmed.ncbi.nlm.nih.gov/23269131/" target="_blank" rel="noopener noreferrer">PubMed 23269131</a>).
+        </p>
+      </section>
+    </article>
+
+    <!-- NEUROMUSCULAR BLOCKERS -->
+    <h2 id="neuromuscular">Neuromuscular Blockers</h2>
+
+    <!-- ATRACURIUM -->
+    <article class="drug-card" data-group="relajantes" data-calc="mcg-kg-min">
+      <header class="drug-head">
+        <div>
+          <h3>Atracurium</h3>
+          <p class="muted small">Non-depolarizing neuromuscular blocker</p>
+        </div>
+        <button type="button" class="btn toggle-sheet" aria-expanded="false">View sheet</button>
+      </header>
+
+      <section class="drug-sheet hidden">
+        <div class="sheet-grid">
+          <div><span>Presentation</span><b>50 mg / 5 ml</b></div>
+          <div>
+            <span>Common dilution</span>
+            <select class="dilucion">
+              <option value="">Select…</option>
+              <option data-mcg-per-ml="5000">1,000,000 mcg in 200 ml (D5W / 0.9% NS) final volume</option>
+            </select>
+          </div>
+          <div><span>Concentration</span><b class="concentracion">—</b></div>
+          <div><span>Unit</span><b>mcg/kg/min</b></div>
+        </div>
+
+        <div class="calc-block">
+          <div class="calc-grid">
+            <label for="atra_peso">Weight (kg)
+              <input id="atra_peso" type="number" class="peso" step="0.1" min="0" placeholder="e.g., 70">
+            </label>
+            <label for="atra_vel">Rate (ml/h)
+              <input id="atra_vel" type="number" class="velocidad" step="0.1" min="0" placeholder="e.g., 10">
+            </label>
+            <div class="calc-result">
+              <span>Delivered dose</span>
+              <b class="resultado" aria-live="polite">—</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="clinical-note">
+          <b>Clinical note:</b> Typical infusion range 2–20 mcg/kg/min. Provides no sedation or analgesia; ensure deep analgosedation and monitor train-of-four when available.
+        </div>
+
+        <p class="score-ref">
+          Clinical reference: Murray MJ, DeBlock H, Erstad B, et al. Clinical Practice Guidelines for Sustained Neuromuscular Blockade in the Adult Critically Ill Patient. <em>Crit Care Med</em>. 2016 (<a href="https://pubmed.ncbi.nlm.nih.gov/27755068/" target="_blank" rel="noopener noreferrer">PubMed 27755068</a>).
+        </p>
+      </section>
+    </article>
+
+    <!-- OSMOTIC GRADIENT SOLUTIONS -->
+    <h2 id="osmotic">Osmotic Gradient Solutions</h2>
+
+    <!-- 3% HYPERTONIC SALINE -->
+    <article class="drug-card" data-group="osmoticos" data-calc="custom">
+      <header class="drug-head">
+        <div>
+          <h3>3% Hypertonic Saline (3% NaCl)</h3>
+          <p class="muted small">Hyperosmolar therapy · Rapid bolus &amp; 8-hour sodium replacement</p>
+        </div>
+        <button type="button" class="btn toggle-sheet" aria-expanded="false">View sheet</button>
+      </header>
+
+      <section class="drug-sheet hidden">
+        <p class="clinical-scope">
+          <strong>Clinical function and application:</strong> Used in critically ill patients with intracranial hypertension, acute cerebral edema, or severely symptomatic hypotonic hyponatremia (rapid osmotic bolus) and for controlled sodium deficit replacement (8-hour infusion).
+        </p>
+
+        <div class="calc-block">
+          <h4>1. Preparation of 3% Hypertonic Saline &amp; Rapid Osmotic Bolus</h4>
+          <label for="nacl3_ampolla">Available hypertonic ampoule concentration
+            <select id="nacl3_ampolla">
+              <option value="20_10" data-meq="33" data-vol="10" selected>20% NaCl · 10 mL Ampoule (33 mEq)</option>
+              <option value="20_20" data-meq="68" data-vol="20">20% NaCl · 20 mL Ampoule (68 mEq)</option>
+              <option value="10_10" data-meq="17" data-vol="10">10% NaCl · 10 mL Ampoule (17 mEq)</option>
+              <option value="10_20" data-meq="34" data-vol="20">10% NaCl · 20 mL Ampoule (34 mEq)</option>
+            </select>
+          </label>
+          <div id="nacl3_prep_out" class="clinical-note" aria-live="polite"></div>
+        </div>
+
+        <div class="calc-block">
+          <h4>2. Controlled Sodium Replacement · 8-Hour Deficit Calculation</h4>
+          <p class="muted small">
+            Formula: <strong>mEq over 8 h = [(Target Na − Plasma Na) × 0.6 (TBW) × Weight] ÷ 3</strong> · Compounded on <strong>500 mL 0.9% NS (77 mEq)</strong>.
+          </p>
+
+          <div class="calc-grid">
+            <label for="nacl3_peso">Weight (kg)
+              <input id="nacl3_peso" type="number" step="0.1" min="1" placeholder="e.g., 70">
+            </label>
+            <label for="nacl3_na_act">Current plasma Na⁺ (mEq/L)
+              <input id="nacl3_na_act" type="number" step="0.1" min="80" max="160" placeholder="e.g., 118">
+            </label>
+            <label for="nacl3_na_des">Target Na⁺ (mEq/L)
+              <input id="nacl3_na_des" type="number" step="0.1" min="85" max="165" placeholder="e.g., 124">
+            </label>
+          </div>
+
+          <div id="nacl3_lenta_out" class="clinical-note" aria-live="polite"></div>
+        </div>
+
+        <p class="score-ref">
+          Clinical guidelines: Spasovski G, Vanholder R, Allolio B, et al. Hyponatraemia clinical practice guideline. <em>Intensive Care Med</em>. 2014 (<a href="https://pubmed.ncbi.nlm.nih.gov/24569931/" target="_blank" rel="noopener noreferrer">PubMed 24569931</a>); Cook AM, et al. Acute Treatment of Cerebral Edema in Neurocritical Care Patients. <em>Neurocrit Care</em>. 2020 (<a href="https://pubmed.ncbi.nlm.nih.gov/32227294/" target="_blank" rel="noopener noreferrer">PubMed 32227294</a>).
+        </p>
+      </section>
+    </article>
+
+    <!-- MANNITOL 15% & 20% -->
+    <article class="drug-card" data-group="osmoticos" data-calc="custom">
+      <header class="drug-head">
+        <div>
+          <h3>Mannitol (15% or 20%)</h3>
+          <p class="muted small">Osmotic diuretic · 0.25 to 1 g/kg</p>
+        </div>
+        <button type="button" class="btn toggle-sheet" aria-expanded="false">View sheet</button>
+      </header>
+
+      <section class="drug-sheet hidden">
+        <p class="clinical-scope">
+          <strong>Clinical function and application:</strong> Applied in neurocritical patients with acute intracranial hypertension or impending cerebral herniation to establish an intravascular osmotic gradient and rapidly reduce brain volume.
+        </p>
+
+        <div class="calc-block">
+          <h4>Dose Calculation in Grams and Milliliters</h4>
+          <div class="calc-grid">
+            <label for="mani_peso">Weight (kg)
+              <input id="mani_peso" type="number" step="0.1" min="1" placeholder="e.g., 70">
+            </label>
+            <label for="mani_dosis">Dose (0.25 to 1 g/kg)
+              <input id="mani_dosis" type="number" step="0.05" min="0.25" max="1.5" value="0.5" placeholder="e.g., 0.5">
+            </label>
+            <label for="mani_conc">Available concentration
+              <select id="mani_conc">
+                <option value="20" selected>20% Mannitol (0.20 g/mL)</option>
+                <option value="15">15% Mannitol (0.15 g/mL)</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="mani_out" class="clinical-note" aria-live="polite">
+            Enter body weight and dose (g/kg) to calculate grams and milliliters.
+          </div>
+        </div>
+
+        <p class="score-ref">
+          Clinical reference: Cook AM, Morgan Jones G, Hawryluk GWJ, et al. Guidelines for the Acute Treatment of Cerebral Edema in Neurocritical Care Patients. <em>Neurocrit Care</em>. 2020;32(3):647–666 (<a href="https://pubmed.ncbi.nlm.nih.gov/32227294/" target="_blank" rel="noopener noreferrer">PubMed 32227294</a>).
+        </p>
+      </section>
+    </article>
+
+    <!-- THROMBOLYTICS -->
+    <h2 id="thrombolytics">Thrombolytics</h2>
+
+    <!-- ALTEPLASE (rtPA) -->
+    <article class="drug-card" data-group="tromboliticos" data-calc="custom">
+      <header class="drug-head">
+        <div>
+          <h3>Alteplase (rtPA)</h3>
+          <p class="muted small">Recombinant fibrinolytic · Acute ischemic stroke &amp; STEMI</p>
+        </div>
+        <button type="button" class="btn toggle-sheet" aria-expanded="false">View sheet</button>
+      </header>
+
+      <section class="drug-sheet hidden">
+        <p class="clinical-scope">
+          <strong>Clinical function and application:</strong> Administered for emergent pharmacologic reperfusion in eligible patients with acute ischemic stroke or ST-elevation myocardial infarction (STEMI) when timely primary PCI is unavailable.
+        </p>
+
+        <div class="calc-block">
+          <h4>Dose Calculation by Clinical Indication</h4>
+          <div class="calc-grid">
+            <label for="alt_ind">Clinical indication
+              <select id="alt_ind">
+                <option value="acv" selected>Acute Ischemic Stroke (0.9 mg/kg · max 90 mg)</option>
+                <option value="iam">STEMI (accelerated regimen · max 100 mg)</option>
+              </select>
+            </label>
+            <label for="alt_peso">Weight (kg)
+              <input id="alt_peso" type="number" step="0.1" min="1" placeholder="e.g., 75">
+            </label>
+          </div>
+
+          <div id="alt_out" class="clinical-note" aria-live="polite">
+            Select indication and enter weight to calculate bolus and infusion.
+          </div>
+        </div>
+
+        <p class="score-ref">
+          Clinical guidelines: Powers WJ, Rabinstein AA, Ackerson T, et al. Acute Ischemic Stroke Guidelines. <em>Stroke</em>. 2019 (<a href="https://pubmed.ncbi.nlm.nih.gov/31662037/" target="_blank" rel="noopener noreferrer">PubMed 31662037</a>); Byrne RA, et al. 2023 ESC Acute Coronary Syndromes Guidelines. <em>Eur Heart J</em>. 2023 (<a href="https://pubmed.ncbi.nlm.nih.gov/37622654/" target="_blank" rel="noopener noreferrer">PubMed 37622654</a>).
+        </p>
+      </section>
+    </article>
+
+    <!-- TENECTEPLASE (TNK) -->
+    <article class="drug-card" data-group="tromboliticos" data-calc="custom">
+      <header class="drug-head">
+        <div>
+          <h3>Tenecteplase (TNK)</h3>
+          <p class="muted small">Single IV bolus fibrinolytic · Acute ischemic stroke &amp; STEMI</p>
+        </div>
+        <button type="button" class="btn toggle-sheet" aria-expanded="false">View sheet</button>
+      </header>
+
+      <section class="drug-sheet hidden">
+        <p class="clinical-scope">
+          <strong>Clinical function and application:</strong> Bioengineered rtPA variant with higher fibrin specificity and prolonged half-life allowing single-bolus IV administration in selected acute ischemic stroke and STEMI.
+        </p>
+
+        <div class="calc-block">
+          <h4>Single IV Bolus Calculation</h4>
+          <div class="calc-grid">
+            <label for="tnk_ind">Clinical indication
+              <select id="tnk_ind">
+                <option value="acv" selected>Acute Ischemic Stroke (0.25 mg/kg · max 25 mg)</option>
+                <option value="iam">STEMI (weight-tiered · max 50 mg)</option>
+              </select>
+            </label>
+            <label for="tnk_peso">Weight (kg)
+              <input id="tnk_peso" type="number" step="0.1" min="1" placeholder="e.g., 75">
+            </label>
+            <label for="tnk_75">Patient ≥ 75 years? (in STEMI)
+              <select id="tnk_75">
+                <option value="no" selected>No</option>
+                <option value="si">Yes (reduce dose by 50%)</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="tnk_out" class="clinical-note" aria-live="polite">
+            Select indication and enter weight to calculate single IV bolus.
+          </div>
+        </div>
+
+        <p class="score-ref">
+          Clinical trials: Menon BK, Buck BH, Singh N, et al. AcT Trial. <em>Lancet</em>. 2022 (<a href="https://pubmed.ncbi.nlm.nih.gov/35779553/" target="_blank" rel="noopener noreferrer">PubMed 35779553</a>); Armstrong PW, et al. STREAM Trial. <em>N Engl J Med</em>. 2013 (<a href="https://pubmed.ncbi.nlm.nih.gov/23473396/" target="_blank" rel="noopener noreferrer">PubMed 23473396</a>).
+        </p>
+      </section>
+    </article>
+
+    <!-- STREPTOKINASE -->
+    <article class="drug-card" data-group="tromboliticos" data-calc="none">
+      <header class="drug-head">
+        <div>
+          <h3>Streptokinase</h3>
+          <p class="muted small">Non-fibrin-specific fibrinolytic · STEMI</p>
+        </div>
+        <button type="button" class="btn toggle-sheet" aria-expanded="false">View sheet</button>
+      </header>
+
+      <section class="drug-sheet hidden">
+        <div class="sheet-grid">
+          <div><span>STEMI Dose</span><b>1.5 million IU IV</b></div>
+          <div><span>Infusion Time</span><b>30 – 60 minutes</b></div>
+        </div>
+        <div class="clinical-note">
+          <b>Clinical note:</b> Infuse 1.5 million IU IV over 30–60 minutes. Do not re-administer to patients previously exposed to streptokinase due to neutralizing antibodies and allergic reaction risk.
+        </div>
+        <p class="score-ref">
+          Validation trial: GISSI Investigators. <em>Lancet</em>. 1986 (<a href="https://pubmed.ncbi.nlm.nih.gov/2868337/" target="_blank" rel="noopener noreferrer">PubMed 2868337</a>).
+        </p>
+      </section>
+    </article>
+
+    <!-- RETEPLASE (rPA) -->
+    <article class="drug-card" data-group="tromboliticos" data-calc="none">
+      <header class="drug-head">
+        <div>
+          <h3>Reteplase (rPA)</h3>
+          <p class="muted small">Double-bolus recombinant fibrinolytic · STEMI</p>
+        </div>
+        <button type="button" class="btn toggle-sheet" aria-expanded="false">View sheet</button>
+      </header>
+
+      <section class="drug-sheet hidden">
+        <div class="sheet-grid">
+          <div><span>STEMI Regimen</span><b>10 U + 10 U IV Bolus</b></div>
+          <div><span>Bolus Interval</span><b>30 minutes apart</b></div>
+        </div>
+        <div class="clinical-note">
+          <b>Clinical note:</b> Administer an initial 10 U IV bolus (over ≤ 2 min) followed by a second 10 U IV bolus exactly 30 minutes later. No weight adjustment required.
+        </div>
+        <p class="score-ref">
+          Reference trial: GUSTO III Investigators. <em>N Engl J Med</em>. 1997 (<a href="https://pubmed.ncbi.nlm.nih.gov/9329933/" target="_blank" rel="noopener noreferrer">PubMed 9329933</a>).
+        </p>
+      </section>
+    </article>
+
+    <!-- EDITORIAL & SEO -->
+    <section class="panel">
+      <h2>Clinical Use of the ICU Drug Formulary</h2>
+      <p>
+        Medication administration in intensive care demands precision in dose, dilution,
+        concentration, and infusion rate. Always confirm final concentration, line compatibility,
+        infusion pump settings, and local pharmacy protocols prior to administration.
+      </p>
+      <p>
+        Content authored and reviewed by a physician trained in Critical Care and Intensive
+        Medicine. <time datetime="2026-11">Last updated: November 2026</time>.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/en/referencias-bibliograficasen/referenciasen.html">References</a>
+      <span aria-hidden="true">·</span>
+      <a href="/en/legalen/legalen.html">Legal Notice</a>
+      <span aria-hidden="true">·</span>
+      <a href="/en/privacidad-cookiesen/privacidaden.html">Privacy &amp; Cookies</a>
+      <span aria-hidden="true">·</span>
+      <a href="/en/indexen.html">Home</a>
+    </nav>
+
+    <p class="footer-copy">
+      © <span id="year">2026</span> Critical Care Tools · Educational and clinical support use only.
+      Does not replace medical judgment or institutional guidelines.
+    </p>
+  </footer>
+
+  <script src="/en/calculadorasen/infusion-farmacosen/farmacotecaen.js?v=2" defer></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+      });
     }
-  }
-
-  /* ================= mcg/min ================= */
-  else if (type === "mcg-min") {
-    conc = +dil.dataset.mcgPerMl || 0;
-    unit = "mcg/min";
-    if (vel > 0) {
-      res = (vel * conc) / 60;
-    }
-  }
-
-  /* ================= mcg/kg/h ================= */
-  else if (type === "mcg-kg-h" || type === "mcg-kg-hr") {
-    conc = +dil.dataset.mcgPerMl || 0;
-    unit = "mcg/kg/h";
-    if (vel > 0 && peso > 0) {
-      res = (vel * conc) / peso;
-    }
-  }
-
-  /* ================= mg/kg/h ================= */
-  else if (type === "mg-kg-h" || type === "mg-kg-hr") {
-    conc = +dil.dataset.mgPerMl || 0;
-    unit = "mg/kg/h";
-    if (vel > 0 && peso > 0) {
-      res = (vel * conc) / peso;
-    }
-  }
-
-  /* ================= mg/min ================= */
-  else if (type === "mg-min") {
-    conc = +dil.dataset.mgPerMl || 0;
-    unit = "mg/min";
-    if (vel > 0) {
-      res = (vel * conc) / 60;
-    }
-  }
-
-  /* ================= IU/min ================= */
-  else if (type === "ui-min") {
-    conc = +dil.dataset.uiPerMl || 0;
-    unit = "IU/min";
-    if (vel > 0) {
-      res = (vel * conc) / 60;
-    }
-  }
-
-  /* ===== Mostrar concentración ===== */
-  if (outConc) {
-    let label = "mcg/ml";
-    if (dil.dataset.mgPerMl) label = "mg/ml";
-    if (dil.dataset.uiPerMl) label = "IU/ml";
-    outConc.textContent = conc + " " + label;
-  }
-
-  /* ===== Mostrar resultado ===== */
-  if (res !== undefined && isFinite(res)) {
-    outRes.textContent = res.toFixed(2) + " " + unit;
-  } else {
-    outRes.textContent = "—";
-  }
-}
-</script>
-
-
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-
-  const qInput = document.getElementById("q");
-  const grupoSelect = document.getElementById("grupo");
-  const resetBtn = document.getElementById("btnReset");
-  const cards = document.querySelectorAll(".drug-card");
-  const headers = document.querySelectorAll("main h2");
-
-  function filterDrugs() {
-
-    const text = qInput.value.toLowerCase().trim();
-    const group = grupoSelect.value;
-
-    cards.forEach(card => {
-
-      const name = card.querySelector("h3")?.textContent.toLowerCase() || "";
-      const cardGroup = card.dataset.group;
-
-      const visible =
-        name.includes(text) &&
-        (group === "all" || group === cardGroup);
-
-      card.style.display = visible ? "" : "none";
-    });
-
-    /* Ocultar títulos sin resultados */
-    headers.forEach(h2 => {
-
-      let hasVisible = false;
-      let el = h2.nextElementSibling;
-
-      while (el && !el.matches("h2")) {
-
-        if (
-          el.classList.contains("drug-card") &&
-          el.style.display !== "none"
-        ) {
-          hasVisible = true;
-          break;
-        }
-
-        el = el.nextElementSibling;
-      }
-
-      h2.style.display = hasVisible ? "" : "none";
-    });
-  }
-
-  qInput.addEventListener("input", filterDrugs);
-  grupoSelect.addEventListener("change", filterDrugs);
-
-  resetBtn.addEventListener("click", () => {
-    qInput.value = "";
-    grupoSelect.value = "all";
-    filterDrugs();
-  });
-
-});
-</script>
-
+  </script>
 </body>
 </html>
-
-
