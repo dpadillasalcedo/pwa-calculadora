@@ -7,41 +7,48 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>ICU Hemodynamic Calculators | Cardiac Output, SVR &amp; Cardiac Index</title>
+  <title>Driving Pressure &amp; Mechanical Ventilation Calculator ICU | PBW &amp; PCO₂</title>
 
   <meta
     name="description"
-    content="Evidence-based ICU hemodynamic monitoring calculators: cardiac output by VTI, TAPSE and MAPSE, DO₂/VO₂/ERO₂, SVR, Eadyn, ventriculo-arterial coupling (VAC), and Swan-Ganz."
+    content="ICU mechanical ventilation and driving pressure calculators: predicted body weight (PBW), static compliance, PCO₂ adjustment, resistive component, transpulmonary pressure, P0.1, and POCC."
   />
 
   <meta
     name="robots"
     content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
   />
+
   <meta name="author" content="Critical Care Tools" />
   <meta name="theme-color" content="#102b40" />
 
-  <!-- Preconnect & Preload -->
+  <!-- Preconnect, DNS-prefetch & Preload -->
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-  <link rel="preload" href="/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.css?v=2" as="style" />
+  <link rel="preload" href="/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.css?v=6" as="style" />
 
   <!-- =========================
        CANONICAL & HREFLANG
   ========================== -->
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
   <link
     rel="canonical"
-    href="https://criticalcaretools.com/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html"
+    href="https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html"
   />
+
   <link
     rel="alternate"
     hreflang="en"
-    href="https://criticalcaretools.com/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html"
+    href="https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html"
   />
   <link
     rel="alternate"
     hreflang="es"
-    href="https://criticalcaretools.com/calculadoras/variables-clinicas/monitoreo-hemodinamico/monitoreo.html"
+    href="https://criticalcaretools.com/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html"
   />
   <link
     rel="alternate"
@@ -50,15 +57,11 @@
   />
 
   <!-- =========================
-       PWA & CSS
+       CSS
   ========================== -->
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link
     rel="stylesheet"
-    href="/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.css?v=2"
+    href="/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.css?v=6"
   />
 
   <!-- =========================
@@ -95,8 +98,8 @@
       {
         "@type": "ListItem",
         "position": 3,
-        "name": "Hemodynamic Monitoring",
-        "item": "https://criticalcaretools.com/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html"
+        "name": "Mechanical Ventilation",
+        "item": "https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html"
       }
     ]
   }
@@ -106,13 +109,13 @@
   {
     "@context": "https://schema.org",
     "@type": "MedicalWebPage",
-    "name": "ICU Hemodynamic Monitoring Calculators",
-    "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html",
+    "name": "ICU Mechanical Ventilation Calculators",
+    "description": "Evidence-based tools to calculate PBW, driving pressure and static respiratory system compliance, PCO2 adjustment, resistive component, and dynamic transpulmonary pressure.",
+    "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html",
     "inLanguage": "en",
-    "description": "Evidence-based tools for cardiac output by VTI, TAPSE and MAPSE, DO2/VO2/ERO2, SVR, Eadyn, ventriculo-arterial coupling, and Swan-Ganz parameters in critically ill adults.",
     "about": {
       "@type": "MedicalProcedure",
-      "name": "Hemodynamic monitoring in intensive care"
+      "name": "Invasive mechanical ventilation"
     },
     "audience": {
       "@type": "MedicalAudience",
@@ -135,15 +138,14 @@
   {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    "name": "ICU hemodynamic monitoring calculators",
+    "name": "ICU mechanical ventilation calculators",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Echocardiography · CO by VTI", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html#eco" },
-      { "@type": "ListItem", "position": 2, "name": "TAPSE & MAPSE", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html#tapse-mapse-tool" },
-      { "@type": "ListItem", "position": 3, "name": "Oxygenation and oxygen consumption", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html#oxi" },
-      { "@type": "ListItem", "position": 4, "name": "Systemic vascular resistance (SVR)", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html#rvs" },
-      { "@type": "ListItem", "position": 5, "name": "Eadyn and fluids", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html#eadyn" },
-      { "@type": "ListItem", "position": 6, "name": "Ventriculo-arterial coupling (VAC)", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html#acoplamiento-va" },
-      { "@type": "ListItem", "position": 7, "name": "Swan-Ganz hemodynamic calculator", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html#swan-ganz" }
+      { "@type": "ListItem", "position": 1, "name": "Predicted Body Weight (PBW)", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html#peso-predicho" },
+      { "@type": "ListItem", "position": 2, "name": "PCO₂ Adjustment", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html#ajuste-pco2" },
+      { "@type": "ListItem", "position": 3, "name": "Driving Pressure and Respiratory System Compliance", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html#driving-pressure" },
+      { "@type": "ListItem", "position": 4, "name": "Resistive Component", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html#componente-resistivo" },
+      { "@type": "ListItem", "position": 5, "name": "Transpulmonary Pressure and Respiratory Mechanics", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html#presion-transpulmonar" },
+      { "@type": "ListItem", "position": 6, "name": "P0.1 and POCC in Mechanical Ventilation", "url": "https://criticalcaretools.com/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html#tablas-drive-respiratorio" }
     ]
   }
   </script>
@@ -155,42 +157,66 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Does normal cardiac output rule out shock?",
+        "name": "What tidal volume should be used in lung-protective ventilation?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Normal or elevated cardiac output can coexist with hypoperfusion, particularly in distributive shock, microcirculatory dysfunction, or increased oxygen demand."
+          "text": "In patients with ARDS, a tidal volume of approximately 6 mL/kg of predicted body weight (PBW) is commonly used, adjusted according to plateau pressure, driving pressure, oxygenation, ventilation, and clinical tolerance."
         }
       },
       {
         "@type": "Question",
-        "name": "Does CVP predict fluid responsiveness?",
+        "name": "What driving pressure is considered elevated?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Isolated CVP does not reliably predict fluid responsiveness. It must be interpreted alongside echocardiography, dynamic indices, perfusion, venous congestion, and clinical context."
+          "text": "There is no single universal cutoff for all patients, but elevated values (typically >15 cmH2O in ARDS) should prompt review of tidal volume, PEEP, compliance, and overall ventilatory strategy."
         }
       },
       {
         "@type": "Question",
-        "name": "What does a low SVR mean?",
+        "name": "What does a low static compliance of the respiratory system mean?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "It may suggest vasodilation, as seen in septic or distributive shock. Interpret alongside blood pressure, cardiac output, lactate, and vasopressor requirements."
+          "text": "Respiratory system compliance is a static measurement that includes both the lung and the chest wall. A low compliance indicates that more pressure is generated per unit of delivered volume, which may reflect lung pathology (ARDS, edema, atelectasis) or chest wall/abdominal factors (obesity, intra-abdominal hypertension, effusion, or chest wall mechanics)."
         }
       },
       {
         "@type": "Question",
-        "name": "What does a low SvO₂ mean?",
+        "name": "Does high peak pressure always indicate lung injury?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "It may indicate increased oxygen extraction due to low oxygen delivery, increased demand, or hypoperfusion. Interpret alongside hemoglobin, arterial saturation, cardiac output, and lactate."
+          "text": "No. Peak pressure can rise due to airway resistance, secretions, or high inspiratory flow. To assess alveolar stress, evaluating plateau pressure and driving pressure is usually more informative."
         }
       },
       {
         "@type": "Question",
-        "name": "When should Swan-Ganz be used?",
+        "name": "When should transpulmonary pressure be interpreted as a dynamic measurement?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "It can be useful in selected patients with complex shock, pulmonary hypertension, right ventricular failure, diagnostic uncertainty, or need for advanced hemodynamic measurements."
+          "text": "Transpulmonary pressure (and its dynamic components across the respiratory cycle) is useful in selected patients with complex mechanics, especially when pleural pressure or chest wall load strongly influences airway pressures."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does an elevated P0.1 indicate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It suggests increased respiratory drive. It may be associated with pain, anxiety, hypoxemia, acidosis, fever, under-assistance, or increased metabolic demand."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does a very negative POCC indicate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It may suggest excessive inspiratory effort and risk of patient self-inflicted lung injury (P-SILI), especially during assisted ventilation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do these calculators replace the ventilator or clinical guidelines?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. They are educational and decision-support tools. Clinical decisions must be based on patient status, ventilator waveforms, blood gases, lung mechanics, care goals, and institutional guidelines."
         }
       }
     ]
@@ -199,880 +225,574 @@
 </head>
 
 <body>
-  <a class="skip-link" href="#contenido">Skip to main content</a>
+<a class="skip-link" href="#contenido">Skip to main content</a>
 
-  <header class="site-top">
-    <div class="topbar container">
-      <a class="brand" href="/en/indexen.html" aria-label="Critical Care Tools, home">
-        <span class="brand-mark" aria-hidden="true">+</span>
-        <span>Critical Care <strong>Tools</strong></span>
-      </a>
-      <nav class="top-nav" aria-label="Primary navigation">
-        <a href="/en/indexen.html">Home</a>
-        <a href="/en/calculadorasen/variablesen/variablesen.html">Clinical Variables</a>
-        <span class="language-switcher" aria-label="Language">
-          <a href="/en/calculadorasen/variablesen/monitoreo-hemodinamicoen/monitoreoen.html" lang="en" hreflang="en" aria-current="page">EN</a>
-          <span aria-hidden="true">/</span>
-          <a href="/calculadoras/variables-clinicas/monitoreo-hemodinamico/monitoreo.html" lang="es" hreflang="es">ES</a>
-        </span>
-      </nav>
-    </div>
+<header class="site-top">
+  <div class="topbar container">
+    <a class="brand" href="/en/indexen.html" aria-label="Critical Care Tools, home">
+      <span class="brand-mark" aria-hidden="true">+</span>
+      <span>Critical Care <strong>Tools</strong></span>
+    </a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="/en/indexen.html">Home</a>
+      <a href="/en/calculadorasen/variablesen/variablesen.html">Clinical Variables</a>
+      <span class="language-switcher" aria-label="Language">
+        <a href="/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.html" lang="en" hreflang="en" aria-current="page">EN</a>
+        <span aria-hidden="true">/</span>
+        <a href="/calculadoras/variables-clinicas/ventilacion-mecanica/ventilacion.html" lang="es" hreflang="es">ES</a>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido" class="app container">
+
+  <!-- =========================
+       BREADCRUMB
+  ========================== -->
+  <nav class="breadcrumb" aria-label="Breadcrumb navigation">
+    <ol style="list-style: none; padding: 0; margin: 0; display: flex; gap: 0.5rem;">
+      <li>
+        <a href="https://criticalcaretools.com/en/indexen.html">Home</a>
+        <span aria-hidden="true">›</span>
+      </li>
+      <li>
+        <a href="https://criticalcaretools.com/en/calculadorasen/variablesen/variablesen.html">Clinical Variables</a>
+        <span aria-hidden="true">›</span>
+      </li>
+      <li>
+        <span aria-current="page">Mechanical Ventilation</span>
+      </li>
+    </ol>
+  </nav>
+
+  <!-- =========================
+       HEADER
+  ========================== -->
+  <header class="app-header">
+    <span class="eyebrow">EVIDENCE-BASED CLINICAL TOOLS / VENTILATION</span>
+    <h1>Mechanical ventilation calculators for ICU patients</h1>
+    <p class="subtitle">
+      Clinical tools to calculate predicted body weight (PBW), driving pressure and static respiratory system compliance, guiding PCO₂ adjustment, resistive component, and dynamic transpulmonary pressure during invasive mechanical ventilation.
+    </p>
   </header>
 
-  <main id="contenido" class="container">
+  <section class="panel seo-panel">
+    <h2>Assessment of ventilatory mechanics in intensive care</h2>
 
-    <!-- =========================
-         BREADCRUMB
-    ========================== -->
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <ol>
-        <li>
-          <a href="/en/indexen.html">Home</a>
-          <span aria-hidden="true">›</span>
-        </li>
-        <li>
-          <a href="/en/calculadorasen/variablesen/variablesen.html">Clinical Variables</a>
-          <span aria-hidden="true">›</span>
-        </li>
-        <li>
-          <span aria-current="page">Hemodynamic Monitoring</span>
-        </li>
-      </ol>
-    </nav>
+    <p>
+      Invasive mechanical ventilation is a central intervention in the Intensive Care Unit to
+      support gas exchange, reduce work of breathing, and stabilize patients with acute
+      respiratory failure. Safe titration requires integrating oxygenation, minute ventilation,
+      airway pressures, compliance, resistance, patient effort, and ventilator synchrony.
+    </p>
 
-    <!-- =========================
-         HEADER
-    ========================== -->
-    <header class="app-header">
-      <span class="page-eyebrow">EVIDENCE-BASED CLINICAL TOOLS / HEMODYNAMICS</span>
-      <h1>Hemodynamic monitoring calculators for ICU patients</h1>
-      <p class="subtitle">
-        Clinical tools to evaluate cardiac output by VTI, longitudinal function by TAPSE and MAPSE,
-        oxygen transport and extraction, systemic vascular resistance, Eadyn, ventriculo-arterial
-        coupling (VAC), and Swan-Ganz parameters in critically ill adults.
-      </p>
-    </header>
+    <p>
+      This section brings together guiding calculators to support lung-protective mechanical
+      ventilation in critically ill adults. Calculations do not replace ventilator waveform
+      analysis, arterial blood gases, clinical examination, or institutional protocols.
+    </p>
+  </section>
 
-    <section class="panel seo-panel">
-      <h2>Hemodynamic assessment in intensive care</h2>
-      <p>
-        Hemodynamic monitoring integrates blood pressure, cardiac output, preload, afterload,
-        ventricular function, oxygen transport, and tissue perfusion. In the Intensive Care Unit,
-        these variables help interpret shock states, fluid responsiveness, vasopressor requirements,
-        cardiac performance, and adequacy of oxygen delivery to tissues.
-      </p>
-      <p>
-        This page brings together guiding calculators to support critically ill patient assessment.
-        Results must be interpreted alongside physical examination, lactate, urine output,
-        echocardiography, arterial and venous blood gases, vasopressor use, mechanical ventilation,
-        and clinical evolution.
-      </p>
-    </section>
+  <nav class="calculator-nav" aria-label="Jump to a calculator">
+    <a href="#peso-predicho">Predicted weight</a>
+    <a href="#ajuste-pco2">PCO₂ adjustment</a>
+    <a href="#driving-pressure">Driving pressure</a>
+    <a href="#componente-resistivo">Resistive component</a>
+    <a href="#presion-transpulmonar">Transpulmonary pressure</a>
+    <a href="#tablas-drive-respiratorio">P0.1 &amp; POCC</a>
+  </nav>
 
-    <section class="tool-index" aria-labelledby="tool-index-title">
-      <div class="tool-index__header">
-        <span class="eyebrow">Quick access</span>
-        <h2 id="tool-index-title">Hemodynamic tools</h2>
-        <p>Select a calculator to jump directly to the clinical module.</p>
-      </div>
+  <!-- =========================
+       PREDICTED BODY WEIGHT (PBW)
+  ========================== -->
+  <section id="peso-predicho" class="panel">
+    <h2><span aria-hidden="true">🫁</span> Predicted body weight (PBW)</h2>
 
-      <nav class="tool-index__grid" aria-label="Hemodynamic calculators index">
-        <a href="#eco">Echocardiography <span>CO by VTI · +15% Responder</span></a>
-        <a href="#tapse-mapse-tool">TAPSE &amp; MAPSE <span>RV/LV longitudinal function</span></a>
-        <a href="#oxi">Oxygenation <span>DO₂ · VO₂ · ERO₂</span></a>
-        <a href="#rvs">SVR <span>Systemic vascular resistance</span></a>
-        <a href="#eadyn">Eadyn <span>Pressure–volume coupling</span></a>
-        <a href="#acoplamiento-va">VAC <span>Ea · Ees · Ea/Ees</span></a>
-        <a href="#swan-ganz">Swan-Ganz <span>Advanced hemodynamics</span></a>
-      </nav>
-    </section>
+    <p class="note">
+      ARDSnet-based calculation from height and biological sex.
+    </p>
+    <p class="clinical-scope">
+      <strong>Clinical function and application:</strong> Used in adult patients under invasive mechanical ventilation to estimate expected lung size and titrate lung-protective tidal volumes (e.g., 6 mL/kg PBW in ARDS), avoiding overdistension from using actual body weight in overweight or obese patients.
+    </p>
 
-    <!-- =========================
-         ECHOCARDIOGRAPHY (CO BY VTI)
-    ========================== -->
-    <section id="eco" class="panel">
-      <h2><span aria-hidden="true">🫀</span> Echocardiography · Cardiac output by VTI</h2>
+    <div class="form-group">
+      <label for="talla">Height (cm)</label>
+      <input type="number" id="talla" min="80" max="250" placeholder="e.g., 175" />
 
-      <p class="clinical-scope">
-        <strong>Clinical function and application:</strong> Estimates stroke volume and cardiac output using left ventricular outflow tract (LVOT) diameter, velocity-time integral (VTI), and heart rate in critically ill patients, allowing evaluation of low output, hyperdynamic states, or dynamic changes (such as a ≥15% increase threshold after a maneuver or fluid challenge).
-      </p>
+      <label for="sexo">Sex</label>
+      <select id="sexo">
+        <option value="">Select…</option>
+        <option value="hombre">Male</option>
+        <option value="mujer">Female</option>
+      </select>
+    </div>
 
-      <fieldset>
-        <legend><h3>Cardiac output by VTI</h3></legend>
-        <div class="grid-3">
-          <div>
-            <label for="eco_dtsvi">LVOT diameter (cm)</label>
-            <input type="number" id="eco_dtsvi" step="0.1" placeholder="e.g., 2.0">
-          </div>
-          <div>
-            <label for="eco_vti">LVOT VTI (cm)</label>
-            <input type="number" id="eco_vti" step="0.1" placeholder="e.g., 20.0">
-          </div>
-          <div>
-            <label for="eco_fc">Heart rate (bpm)</label>
-            <input type="number" id="eco_fc" placeholder="e.g., 85">
-          </div>
-        </div>
+    <button type="button" onclick="calcularPesoIdeal()">
+      Calculate PBW
+    </button>
 
-        <button type="button" onclick="calculateEchoCO()">Calculate CO</button>
-        <div id="resultadoGCEco" class="result" aria-live="polite"></div>
-        <div id="interpretacionGCEco" class="note" aria-live="polite"></div>
-      </fieldset>
+    <div id="resultadoPeso" class="result" aria-live="polite"></div>
 
-      <p class="score-ref">
-        Study / clinical reference: Porter TR, Shillcutt SK, Adams MS, et al. Guidelines for the use of echocardiography as a monitor for therapeutic intervention in patients with shock. <em>J Am Soc Echocardiogr</em>. 2015;28(1):40–56.
-        <a href="https://pubmed.ncbi.nlm.nih.gov/25559474/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 25559474)</a>.
-      </p>
-    </section>
+    <p class="score-ref">
+      Reference trial / protocol: The Acute Respiratory Distress Syndrome Network. Ventilation with lower tidal volumes as compared with traditional tidal volumes for acute lung injury and the acute respiratory distress syndrome. <em>N Engl J Med</em>. 2000;342(18):1301–1308.
+      <a href="https://pubmed.ncbi.nlm.nih.gov/10793162/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 10793162)</a>.
+    </p>
+  </section>
 
-    <!-- =========================
-         TAPSE & MAPSE
-    ========================== -->
-    <section class="cct-echo-tool" id="tapse-mapse-tool">
-      <div class="cct-header">
-        <span class="cct-kicker">Echocardiography</span>
-        <h2>TAPSE &amp; MAPSE</h2>
-        <p>
-          Echocardiographic assessment of right and left ventricular
-          longitudinal systolic function.
-        </p>
-      </div>
+  <!-- =========================
+       PCO2 ADJUSTMENT
+  ========================== -->
+  <section id="ajuste-pco2" class="panel">
+    <h2><span aria-hidden="true">🫁</span> PCO₂ adjustment</h2>
 
-      <p class="clinical-scope">
-        <strong>Clinical function and application:</strong> Applied in critical care echocardiography in patients with shock, acute respiratory failure, pulmonary embolism, pulmonary hypertension, or myocardial dysfunction to assess tricuspid (TAPSE, right ventricle) and mitral (MAPSE, left ventricle) annular systolic excursion.
-      </p>
+    <p class="note">
+      Guiding estimate based on the inverse relationship between alveolar/arterial PCO₂ and minute ventilation.
+    </p>
+    <p class="clinical-scope">
+      <strong>Clinical function and application:</strong> Supports minute ventilation adjustment (respiratory rate or tidal volume) in ventilated patients when aiming to modify PaCO₂, always prioritizing lung-protective goals, pH, permissive hypercapnia when indicated, and absence of air trapping (auto-PEEP).
+    </p>
 
-      <div class="cct-grid">
-        <section class="echo-calculator" id="tapse-mapse-calculator">
-          <div class="reference-box">
-            <div class="reference-title">Reference values</div>
+    <div class="form-group">
+      <label for="pco2Act">Current PCO₂ (mmHg)</label>
+      <input type="number" id="pco2Act" step="0.1" placeholder="e.g., 50" />
 
-            <div class="reference-grid">
-              <div class="reference-item">
-                <span class="reference-label">TAPSE</span>
-                <strong>≥ 17 mm</strong>
-                <small>Preserved RV longitudinal function</small>
-              </div>
-
-              <div class="reference-item">
-                <span class="reference-label">MAPSE</span>
-                <strong>≥ 10 mm</strong>
-                <small>Preserved LV longitudinal function</small>
-              </div>
-            </div>
-          </div>
-
-          <div class="calculator-grid">
-            <div class="parameter-card">
-              <div class="parameter-header">
-                <div>
-                  <span class="parameter-name">TAPSE</span>
-                  <span class="parameter-description">
-                    Tricuspid Annular Plane Systolic Excursion
-                  </span>
-                </div>
-                <span class="ventricle-badge rv">RV</span>
-              </div>
-
-              <label for="tapseValue">TAPSE</label>
-              <div class="input-wrapper">
-                <input
-                  type="number"
-                  id="tapseValue"
-                  min="0"
-                  max="50"
-                  step="0.1"
-                  placeholder="e.g., 18"
-                  inputmode="decimal"
-                />
-                <span>mm</span>
-              </div>
-
-              <div class="normal-range">
-                Normal: <strong>≥ 17 mm</strong>
-              </div>
-
-              <div id="tapseResult" class="result-box neutral" aria-live="polite">
-                Enter TAPSE value
-              </div>
-            </div>
-
-            <div class="parameter-card">
-              <div class="parameter-header">
-                <div>
-                  <span class="parameter-name">MAPSE</span>
-                  <span class="parameter-description">
-                    Mitral Annular Plane Systolic Excursion
-                  </span>
-                </div>
-                <span class="ventricle-badge lv">LV</span>
-              </div>
-
-              <label for="mapseValue">MAPSE</label>
-              <div class="input-wrapper">
-                <input
-                  type="number"
-                  id="mapseValue"
-                  min="0"
-                  max="40"
-                  step="0.1"
-                  placeholder="e.g., 12"
-                  inputmode="decimal"
-                />
-                <span>mm</span>
-              </div>
-
-              <div class="normal-range">
-                Normal: <strong>≥ 10 mm</strong>
-              </div>
-
-              <div id="mapseResult" class="result-box neutral" aria-live="polite">
-                Enter MAPSE value
-              </div>
-            </div>
-          </div>
-
-          <div id="combinedResult" class="combined-result hidden" aria-live="polite">
-            <div class="combined-title">
-              Integrated interpretation
-            </div>
-
-            <div class="ventricular-summary">
-              <div class="ventricle-result">
-                <span>Right ventricle</span>
-                <strong id="rvSummary">—</strong>
-              </div>
-
-              <div class="ventricle-result">
-                <span>Left ventricle</span>
-                <strong id="lvSummary">—</strong>
-              </div>
-            </div>
-
-            <div id="shockInterpretation" class="clinical-note" aria-live="polite">
-              TAPSE and MAPSE must be interpreted within the clinical and echocardiographic context.
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <p class="score-ref">
-        Study / clinical reference: Lang RM, Badano LP, Mor-Avi V, et al. Recommendations for cardiac chamber quantification by echocardiography in adults. <em>J Am Soc Echocardiogr</em>. 2015 (<a href="https://pubmed.ncbi.nlm.nih.gov/25440110/" target="_blank" rel="noopener noreferrer">PubMed 25440110</a>).
-      </p>
-    </section>
-
-    <!-- =========================
-         OXYGENATION
-    ========================== -->
-    <section id="oxi" class="panel">
-      <h2><span aria-hidden="true">🩸</span> Oxygenation and oxygen consumption</h2>
-
-      <p class="clinical-scope">
-        <strong>Clinical function and application:</strong> Evaluates arterial oxygen delivery (DO₂), tissue oxygen consumption (VO₂), and oxygen extraction ratio (ERO₂) from cardiac output, hemoglobin, and arterial and venous (central or mixed) blood gases to assess supply-demand balance in shock or tissue hypoxia.
-      </p>
-
-      <fieldset>
-        <legend><h3>Hemodynamic and blood parameters</h3></legend>
-        <div class="grid-2">
-          <div>
-            <label for="oxi_gc">CO (L/min)</label>
-            <input type="number" id="oxi_gc" step="0.1" placeholder="e.g., 5.0">
-          </div>
-          <div>
-            <label for="oxi_hb">Hemoglobin (g/dL)</label>
-            <input type="number" id="oxi_hb" step="0.1" placeholder="e.g., 12.0">
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend><h3>Arterial sample</h3></legend>
-        <div class="grid-2">
-          <div>
-            <label for="oxi_sao2">SaO₂ (%)</label>
-            <input type="number" id="oxi_sao2" placeholder="e.g., 98">
-          </div>
-          <div>
-            <label for="oxi_pao2">PaO₂ (mmHg)</label>
-            <input type="number" id="oxi_pao2" placeholder="e.g., 90">
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend><h3>Central / mixed venous sample</h3></legend>
-        <div class="grid-2">
-          <div>
-            <label for="oxi_svo2">SvO₂ (%)</label>
-            <input type="number" id="oxi_svo2" placeholder="e.g., 70">
-          </div>
-          <div>
-            <label for="oxi_pvo2">PvO₂ (mmHg)</label>
-            <input type="number" id="oxi_pvo2" placeholder="e.g., 40">
-          </div>
-        </div>
-      </fieldset>
-
-      <button type="button" onclick="calculateOxygenation()">Calculate oxygenation</button>
-      <div id="resultadoOxigenacionDetalle" class="note" aria-live="polite"></div>
-
-      <p class="score-ref">
-        Physiological and clinical reference: Vincent JL, De Backer D. Circulatory shock. <em>N Engl J Med</em>. 2013;369(18):1726–1734.
-        <a href="https://pubmed.ncbi.nlm.nih.gov/24171518/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 24171518)</a>.
-      </p>
-    </section>
-
-    <hr />
-
-    <!-- =========================
-         SVR
-    ========================== -->
-    <section id="rvs" class="panel">
-      <h2><span aria-hidden="true">🫀</span> Pressures and systemic vascular resistance</h2>
-
-      <p class="clinical-scope">
-        <strong>Clinical function and application:</strong> Calculates systemic vascular resistance (SVR) from mean arterial pressure (MAP), central venous pressure (CVP), and cardiac output (CO). Helps characterize vascular tone and guide shock pathophysiology (vasodilatory/distributive vs. vasoconstrictive/hypovolemic or cardiogenic).
-      </p>
-
-      <div class="form-group">
-        <label for="rvs_tam">MAP (mmHg)</label>
-        <input type="number" id="rvs_tam" placeholder="e.g., 75">
-
-        <label for="rvs_pvc">CVP (mmHg)</label>
-        <input type="number" id="rvs_pvc" placeholder="e.g., 8">
-
-        <label for="rvs_gc">CO (L/min)</label>
-        <input type="number" id="rvs_gc" step="0.1" placeholder="e.g., 5.0">
-      </div>
-
-      <button type="button" onclick="calculateSVR()">Calculate SVR</button>
-      <div id="resultadoRVS" class="result" aria-live="polite"></div>
-      <div id="interpretacionRVS" class="note" aria-live="polite"></div>
-
-      <p class="score-ref">
-        Clinical consensus reference: Cecconi M, De Backer D, Antonelli M, et al. Consensus on circulatory shock and hemodynamic monitoring. Task force of the European Society of Intensive Care Medicine. <em>Intensive Care Med</em>. 2014;40(12):1795–1815.
-        <a href="https://pubmed.ncbi.nlm.nih.gov/25392034/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 25392034)</a>.
-      </p>
-    </section>
-
-    <!-- =========================
-         EADYN
-    ========================== -->
-    <section id="eadyn" class="panel">
-      <h2><span aria-hidden="true">📈</span> Eadyn, fluids, and vasopressor weaning</h2>
-
-      <p class="clinical-scope">
-        <strong>Clinical function and application:</strong> Calculates dynamic arterial elastance (Eadyn = PPV / SVV) in critically ill patients under controlled mechanical ventilation and sinus rhythm to assess dynamic pressure-volume coupling and support interpretation of arterial pressure response to volume changes or vasopressor adjustment context.
-      </p>
+      <label for="pco2Des">Target PCO₂ (mmHg)</label>
+      <input type="number" id="pco2Des" step="0.1" placeholder="e.g., 40" />
 
       <div class="grid-2">
         <div>
-          <label for="ppv">PPV (%)</label>
-          <input type="number" id="ppv" placeholder="e.g., 12">
+          <label for="fr_actual">Current RR (breaths/min)</label>
+          <input type="number" id="fr_actual" placeholder="e.g., 20" />
         </div>
         <div>
-          <label for="svv">SVV (%)</label>
-          <input type="number" id="svv" placeholder="e.g., 10">
-        </div>
-        <div>
-          <label for="map">MAP (mmHg)</label>
-          <input type="number" id="map" placeholder="e.g., 65">
-        </div>
-        <div>
-          <label for="vaso">Vasopressor dose (mcg/kg/min)</label>
-          <input type="number" step="0.01" id="vaso" placeholder="e.g., 0.10">
+          <label for="vt_actual">Current VT (mL)</label>
+          <input type="number" id="vt_actual" placeholder="e.g., 450" />
         </div>
       </div>
 
-      <button type="button" onclick="calculateEadyn()">Calculate Eadyn</button>
-      <div id="resultado" class="result" aria-live="polite"></div>
+      <label for="vmin_actual">Current minute ventilation (L/min)</label>
+      <input type="number" id="vmin_actual" step="0.1" placeholder="e.g., 9.0" />
+    </div>
 
-      <p class="score-ref">
-        Study / clinical reference: Monge García MI, Gil Cano A, Gracia Romero M. Dynamic arterial elastance to predict arterial pressure response to volume loading in preload-dependent patients. <em>Crit Care</em>. 2011;15(1):R15.
-        <a href="https://pubmed.ncbi.nlm.nih.gov/21226909/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 21226909)</a>.
+    <button type="button" onclick="ajustarPCO2()">
+      Calculate adjustment
+    </button>
+
+    <div id="resultadoPCO2" class="result" aria-live="polite"></div>
+    <div id="resultadoPCO2Detalle" class="note" aria-live="polite"></div>
+
+    <p class="score-ref">
+      Physiological basis: Inverse relationship between alveolar ventilation and PaCO₂ in clinical respiratory physiology; West JB, Luks AM. <em>West's Respiratory Physiology: The Essentials</em>. Wolters Kluwer.
+    </p>
+  </section>
+
+  <!-- =========================
+       DRIVING PRESSURE
+  ========================== -->
+  <section id="driving-pressure" class="panel">
+    <h2><span aria-hidden="true">🫁</span> Driving pressure (ΔP) and respiratory system compliance</h2>
+
+    <p class="note">
+      <strong>Static measurements:</strong> <strong>ΔP = Pplat − PEEP</strong> and <strong>Respiratory system compliance (C<sub>rs</sub>) = Vt / ΔP</strong>.<br>
+      Clarification: <strong>respiratory system compliance</strong> includes both <strong>the chest wall and the lung</strong>.
+    </p>
+    <p class="clinical-scope">
+      <strong>Clinical function and application:</strong> Statically evaluates cyclic distending pressure (ΔP) and respiratory system compliance (lung + chest wall) in patients under controlled ventilation with an adequate inspiratory hold and without active muscle effort. Helps estimate mechanical stress/strain risk in ARDS and acute respiratory failure.
+    </p>
+
+    <div class="form-group">
+      <label for="pplat">Plateau pressure (cmH₂O)</label>
+      <input type="number" id="pplat" step="0.1" placeholder="e.g., 22" />
+
+      <label for="peep">PEEP (cmH₂O)</label>
+      <input type="number" id="peep" step="0.1" placeholder="e.g., 10" />
+
+      <label for="vt">Tidal volume (mL)</label>
+      <input type="number" id="vt" step="1" placeholder="e.g., 420" />
+    </div>
+
+    <button type="button" onclick="calcularDeltaP()">
+      Calculate
+    </button>
+
+    <div id="resultadoDeltaP" class="result" aria-live="polite"></div>
+    <div id="interpretacionDeltaP" class="note" aria-live="polite"></div>
+
+    <p class="score-ref">
+      Landmark study: Amato MBP, Meade MO, Slutsky AS, et al. Driving pressure and survival in the acute respiratory distress syndrome. <em>N Engl J Med</em>. 2015;372(8):747–755.
+      <a href="https://pubmed.ncbi.nlm.nih.gov/25693014/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 25693014)</a>.
+    </p>
+  </section>
+
+  <!-- =========================
+       RESISTIVE COMPONENT
+  ========================== -->
+  <section id="componente-resistivo" class="panel">
+    <h2><span aria-hidden="true">🫁</span> Resistive component</h2>
+
+    <p class="note">
+      <strong>Resistive component = Peak pressure − Plateau pressure</strong><br>
+      If inspiratory flow is entered, <strong>airway resistance (Raw)</strong> is also calculated.
+    </p>
+    <p class="clinical-scope">
+      <strong>Clinical function and application:</strong> Distinguishes peak pressure elevation due to airflow resistance in the airway or circuit from changes in plateau pressure. Applied when peak pressures are elevated to evaluate secretions, bronchospasm, endotracheal tube obstruction/kinking, or high inspiratory flow.
+    </p>
+
+    <div class="form-group">
+      <label for="ppico">Peak pressure (cmH₂O)</label>
+      <input type="number" id="ppico" step="0.1" placeholder="e.g., 28" />
+
+      <label for="pplat_res">Plateau pressure (cmH₂O)</label>
+      <input type="number" id="pplat_res" step="0.1" placeholder="e.g., 20" />
+
+      <label for="flujo_insp">
+        Inspiratory flow (L/min) <span class="note">(optional)</span>
+      </label>
+      <input type="number" id="flujo_insp" step="0.1" placeholder="e.g., 60" />
+    </div>
+
+    <button type="button" onclick="calcularComponenteResistivo()">
+      Calculate resistive component
+    </button>
+
+    <div id="resultadoResistivo" class="result" aria-live="polite"></div>
+    <div id="interpretacionResistivo" class="note" aria-live="polite"></div>
+
+    <p class="score-ref">
+      Respiratory mechanics reference: Lucangelo U, Bernabè F, Blanch L. Lung mechanics at the bedside: make it simple. <em>Curr Opin Crit Care</em>. 2007;13(1):64–72.
+      <a href="https://pubmed.ncbi.nlm.nih.gov/17198051/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 17198051)</a>.
+    </p>
+  </section>
+
+  <!-- =========================
+       TRANSPULMONARY PRESSURE
+  ========================== -->
+  <section id="presion-transpulmonar" class="panel transpulmonary-calculator">
+    <h2><span aria-hidden="true">🫁</span> Transpulmonary pressure and respiratory mechanics</h2>
+
+    <p class="note">
+      <strong>Dynamic measurements:</strong> Evaluates transpulmonary pressure and its dynamic components across the respiratory cycle using esophageal pressure (P<sub>es</sub>).
+    </p>
+    <p class="clinical-scope">
+      <strong>Clinical function and application:</strong> Applied as a dynamic measurement in selected patients with complex respiratory mechanics (e.g., severe obesity, intra-abdominal hypertension, chest wall disorders, or moderate-to-severe ARDS) to separate lung from chest wall contributions and guide PEEP titration or overdistension prevention.
+    </p>
+
+    <div class="grid-2">
+      <div>
+        <label for="ptp-pplat">Pplat / Plateau pressure (cmH₂O)</label>
+        <input type="number" id="ptp-pplat" step="0.1" min="0" placeholder="e.g., 22" />
+      </div>
+
+      <div>
+        <label for="ptp-peep">Total PEEP (cmH₂O)</label>
+        <input type="number" id="ptp-peep" step="0.1" min="0" placeholder="e.g., 12" />
+      </div>
+
+      <div>
+        <label for="ptp-pes-insp">Inspiratory Pes (cmH₂O)</label>
+        <input type="number" id="ptp-pes-insp" step="0.1" min="0" placeholder="e.g., 15" />
+      </div>
+
+      <div>
+        <label for="ptp-pes-exp">Expiratory Pes (cmH₂O)</label>
+        <input type="number" id="ptp-pes-exp" step="0.1" min="0" placeholder="e.g., 10" />
+      </div>
+
+      <div>
+        <label for="ptp-vt">Tidal volume VT (mL)</label>
+        <input type="number" id="ptp-vt" step="1" min="0" placeholder="e.g., 333" />
+      </div>
+    </div>
+
+    <button type="button" id="ptp-btn">Calculate</button>
+
+    <div class="results" aria-live="polite">
+      <p><strong>Inspiratory transpulmonary pressure:</strong> <span id="ptp-pl-insp">--</span> cmH₂O</p>
+      <p><strong>Expiratory transpulmonary pressure:</strong> <span id="ptp-pl-exp">--</span> cmH₂O</p>
+      <p><strong>Transpulmonary driving pressure:</strong> <span id="ptp-dp-lung">--</span> cmH₂O</p>
+
+      <hr />
+
+      <p><strong>Respiratory system compliance:</strong> <span id="ptp-crs">--</span> mL/cmH₂O</p>
+      <p><strong>Lung compliance:</strong> <span id="ptp-clung">--</span> mL/cmH₂O</p>
+      <p><strong>Chest wall compliance:</strong> <span id="ptp-cchest">--</span> mL/cmH₂O</p>
+
+      <hr />
+
+      <p><strong>Lung pressure component:</strong> <span id="ptp-lung-component">--</span>%</p>
+      <p><strong>Chest wall component:</strong> <span id="ptp-chest-component">--</span>%</p>
+
+      <p class="note">
+        *Negative end-expiratory transpulmonary pressures indicate a tendency toward collapse. Therefore, some authors suggest titrating PEEP to make it slightly positive. Reference values to keep in mind: Inspiratory transpulmonary pressure &lt; 20 cmH₂O to prevent overdistension; Expiratory transpulmonary pressure 0–10 cmH₂O to prevent collapse.
       </p>
-    </section>
+    </div>
 
-    <!-- =========================================
-         VENTRICULO-ARTERIAL COUPLING
-    ========================================== -->
-    <section id="acoplamiento-va" class="panel vac-panel">
-      <h2><span aria-hidden="true">🫀</span> Ventriculo–arterial coupling (VAC)</h2>
+    <p class="score-ref">
+      Landmark trial / reference: Talmor D, Sarge T, Malhotra A, et al. Mechanical ventilation guided by esophageal pressure in acute lung injury. <em>N Engl J Med</em>. 2008;359(20):2095–2104.
+      <a href="https://pubmed.ncbi.nlm.nih.gov/19001507/" target="_blank" rel="noopener noreferrer">PubMed (PMID: 19001507)</a>.
+    </p>
+  </section>
 
-      <p class="vac-intro">
-        Simplified estimation of left ventriculo–arterial coupling using arterial pressure
-        and echocardiographic ventricular volumes.
-      </p>
+  <!-- =========================
+       RESPIRATORY DRIVE (P0.1 & POCC)
+  ========================== -->
+  <section id="tablas-drive-respiratorio" class="panel">
+    <div id="contenidoTablasDriveRespiratorio">
+      <h2><span aria-hidden="true">🫁</span> P0.1 and POCC in mechanical ventilation</h2>
 
       <p class="clinical-scope">
-        <strong>Clinical function and application:</strong> Evaluates the interaction between effective arterial elastance (Ea, arterial load) and ventricular end-systolic elastance (Ees, ventricular elastance/contractility) via the Ea/Ees ratio in critically ill patients to analyze cardiovascular mechanical efficiency and potential ventriculo-arterial uncoupling.
+        <strong>Clinical function and application:</strong> Applied during assisted mechanical ventilation in critically ill patients to estimate central respiratory drive (P0.1) and inspiratory effort / respiratory muscle pressure (POCC), supporting detection of over-assistance, under-assistance, asynchronies, or risk of patient self-inflicted lung injury (P-SILI).
       </p>
 
-      <div class="vac-formula-box">
-        <h3>Formulas used</h3>
-        <div class="vac-formulas">
-          <span>End-systolic pressure (P<sub>es</sub>) ≈ 0.9 × SBP</span>
-          <span>Stroke volume (SV) = EDV − ESV</span>
-          <span>Effective arterial elastance (Ea) = P<sub>es</sub> / SV</span>
-          <span>Ventricular end-systolic elastance (Ees) ≈ P<sub>es</sub> / ESV</span>
-          <span>Ventriculo–arterial coupling (VAC) = Ea / Ees</span>
-        </div>
-      </div>
-
-      <fieldset>
-        <legend><h3>Patient data</h3></legend>
-
-        <div class="grid-2">
-          <div>
-            <label for="vac_pas">Systolic blood pressure (SBP)</label>
-            <div class="vac-input-unit">
-              <input type="number" id="vac_pas" min="1" step="1" placeholder="e.g., 120" inputmode="decimal">
-              <span>mmHg</span>
-            </div>
-          </div>
-
-          <div>
-            <label for="vac_vtd">LV end-diastolic volume (EDV)</label>
-            <div class="vac-input-unit">
-              <input type="number" id="vac_vtd" min="1" step="0.1" placeholder="e.g., 120" inputmode="decimal">
-              <span>mL</span>
-            </div>
-            <small>Preferably measured using biplane Simpson method.</small>
-          </div>
-
-          <div>
-            <label for="vac_vts">LV end-systolic volume (ESV)</label>
-            <div class="vac-input-unit">
-              <input type="number" id="vac_vts" min="0.1" step="0.1" placeholder="e.g., 50" inputmode="decimal">
-              <span>mL</span>
-            </div>
-            <small>Measured at end-systole using biplane Simpson method.</small>
-          </div>
-        </div>
-
-        <div class="vac-actions">
-          <button type="button" onclick="calculateVAC()">Calculate coupling</button>
-          <button type="button" class="vac-secondary-btn" onclick="clearVAC()">Clear</button>
-        </div>
-      </fieldset>
-
-      <div id="vac_resultados" class="vac-results" aria-live="polite" hidden>
-        <h3>Results</h3>
-        <div class="vac-result-grid">
-          <div class="vac-result-card">
-            <span class="vac-result-label">Estimated end-systolic pressure (P<sub>es</sub>)</span>
-            <strong id="vac_res_pes">—</strong>
-            <span class="vac-result-unit">mmHg</span>
-          </div>
-
-          <div class="vac-result-card">
-            <span class="vac-result-label">End-systolic volume (ESV)</span>
-            <strong id="vac_res_vts">—</strong>
-            <span class="vac-result-unit">mL</span>
-          </div>
-
-          <div class="vac-result-card">
-            <span class="vac-result-label">Stroke volume (SV)</span>
-            <strong id="vac_res_vs">—</strong>
-            <span class="vac-result-unit">mL/beat</span>
-          </div>
-
-          <div class="vac-result-card">
-            <span class="vac-result-label">Effective arterial elastance (Ea)</span>
-            <strong id="vac_res_ea">—</strong>
-            <span class="vac-result-unit">mmHg/mL</span>
-          </div>
-
-          <div class="vac-result-card">
-            <span class="vac-result-label">Ventricular end-systolic elastance (Ees)</span>
-            <strong id="vac_res_ees">—</strong>
-            <span class="vac-result-unit">mmHg/mL</span>
-          </div>
-
-          <div class="vac-result-card vac-main-result">
-            <span class="vac-result-label">Ventriculo–arterial coupling (VAC)</span>
-            <strong id="vac_res_ratio">—</strong>
-            <span class="vac-result-unit">Ea / Ees</span>
-          </div>
-        </div>
-
-        <div id="vac_interpretacion" class="vac-interpretation"></div>
-      </div>
-
-      <div id="vac_error" class="vac-error" aria-live="polite" hidden></div>
-
-      <article class="vac-info">
-        <h3>Physiological interpretation</h3>
-        <p>Effective arterial elastance (Ea) represents an integrated estimate of the arterial load against which the left ventricle ejects.</p>
-        <p>Ventricular end-systolic elastance (Ees) represents an approximation of left ventricular contractile capacity.</p>
-        <p>The ratio between both variables constitutes <strong>ventriculo–arterial coupling (VAC)</strong>: <strong>VAC = Ea / Ees</strong></p>
-      </article>
-
-      <div class="vac-warning">
-        <strong>Important:</strong>
-        <p>Ventriculo–arterial coupling (VAC) is expressed as the ratio between effective arterial elastance (Ea) and ventricular end-systolic elastance (Ees): <strong>VAC = Ea / Ees</strong></p>
-
-        <div class="vac-reference-table">
-          <table class="acid-base-table">
-            <caption>Reference value range for Ea/Ees</caption>
-            <thead>
-              <tr>
-                <th scope="col">Ea/Ees value</th>
-                <th scope="col">Interpretation</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>&lt; 0.6</td>
-                <td>Low Ea/Ees ratio. May reflect relatively high ventricular elastance compared with arterial load.</td>
-              </tr>
-              <tr>
-                <td><strong>0.6 – 1.2</strong></td>
-                <td><strong>Favorable ventriculo–arterial coupling.</strong> Range associated with near-optimal cardiovascular work and efficiency.</td>
-              </tr>
-              <tr>
-                <td>&gt; 1.2 – 1.36</td>
-                <td>Elevated Ea/Ees ratio relative to the physiologically optimal range, without exceeding the 1.36 threshold used in critically ill patient studies.</td>
-              </tr>
-              <tr>
-                <td><strong>&gt; 1.36</strong></td>
-                <td><strong>Ventriculo–arterial uncoupling.</strong> Threshold used in critically ill patient studies, particularly in septic shock.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <p class="vac-reference-note">
-          In healthy adults, an Ea/Ees ratio near <strong>1 ± 0.36</strong> has been described. Maximal mechanical efficiency has been described around <strong>0.8 ± 0.16</strong>, while values around <strong>0.6–1.2</strong> are associated with near-optimal cardiovascular work and efficiency.
-        </p>
-
-        <p class="vac-method-warning">
-          <strong>Limitation:</strong> This calculator uses a simplified approximation of ventricular end-systolic elastance (Ees), assuming V<sub>0</sub> ≈ 0. The Ea/Ees &gt; 1.36 cutoff has been studied mainly using single-beat Ees estimation methods and should not be considered a universal diagnostic threshold across all calculation methods.
-        </p>
-      </div>
-
-      <p class="score-ref">
-        Study / clinical reference: Guarracino F, Ferro B, Morelli A, et al. Ventriculoarterial decoupling in human septic shock. <em>Crit Care</em>. 2014;18(2):R80 (<a href="https://pubmed.ncbi.nlm.nih.gov/24755020/" target="_blank" rel="noopener noreferrer">PubMed 24755020</a>); Chantler PD, Lakatta EG, Najjar SS. Arterial-ventricular coupling: mechanistic insights into cardiovascular performance at rest and during exercise. <em>J Appl Physiol</em>. 2008.
-      </p>
-    </section>
-
-    <!-- =========================
-         SWAN-GANZ
-    ========================== -->
-    <section id="swan-ganz" class="panel swan-panel">
-      <h2>Swan-Ganz hemodynamic calculator</h2>
-
-      <p class="clinical-scope">
-        <strong>Clinical function and application:</strong> Applied in selected critically ill patients with a pulmonary artery catheter (Swan-Ganz)—such as complex or refractory shock, pulmonary hypertension, right ventricular failure, or diagnostic uncertainty—to calculate mean pressures, cardiac output and index, ventricular stroke work, systemic and pulmonary vascular resistances, transpulmonary/diastolic gradients, and oxygen delivery/extraction.
+      <h3>P0.1</h3>
+      <p>
+        P0.1 corresponds to the airway pressure drop during the first 100 ms of an inspiratory
+        occlusion at the start of inspiration. It mainly reflects central respiratory drive and is
+        independent of lung mechanics (compliance or resistance) under usual conditions.
       </p>
 
-      <div class="form-group">
-        <table class="inputs acid-base-table">
-          <caption>Input parameters for Swan-Ganz calculation</caption>
-          <tbody>
-            <tr>
-              <td><label for="pas">Systemic SBP (mmHg)</label></td>
-              <td><input id="pas" type="number" placeholder="e.g., 120"></td>
-              <td><label for="pad">Systemic DBP (mmHg)</label></td>
-              <td><input id="pad" type="number" placeholder="e.g., 70"></td>
-            </tr>
-            <tr>
-              <td><label for="fc">HR (bpm)</label></td>
-              <td><input id="fc" type="number" placeholder="e.g., 80"></td>
-              <td><label for="gc">CO (L/min)</label></td>
-              <td><input id="gc" type="number" step="0.1" placeholder="e.g., 5.0"></td>
-            </tr>
-            <tr>
-              <td><label for="sc">BSA (m²)</label></td>
-              <td><input id="sc" type="number" step="0.01" placeholder="e.g., 1.8"></td>
-              <td><label for="pvc">CVP (mmHg)</label></td>
-              <td><input id="pvc" type="number" placeholder="e.g., 8"></td>
-            </tr>
-            <tr>
-              <td><label for="papm">mPAP (mmHg)</label></td>
-              <td><input id="papm" type="number" placeholder="e.g., 20"></td>
-              <td><label for="papd">dPAP (mmHg)</label></td>
-              <td><input id="papd" type="number" placeholder="e.g., 12"></td>
-            </tr>
-            <tr>
-              <td><label for="pw">PAWP / PCWP (mmHg)</label></td>
-              <td><input id="pw" type="number" placeholder="e.g., 10"></td>
-              <td><label for="hb">Hb (g/dL)</label></td>
-              <td><input id="hb" type="number" step="0.1" placeholder="e.g., 12.0"></td>
-            </tr>
-            <tr>
-              <td><label for="sao2">SaO₂ (%)</label></td>
-              <td><input id="sao2" type="number" placeholder="e.g., 98"></td>
-              <td><label for="svo2">SvO₂ (%)</label></td>
-              <td><input id="svo2" type="number" placeholder="e.g., 70"></td>
-            </tr>
-            <tr>
-              <td><label for="pao2">PaO₂ (mmHg)</label></td>
-              <td><input id="pao2" type="number" placeholder="e.g., 90"></td>
-              <td><label for="pvo2">PvO₂ (mmHg)</label></td>
-              <td><input id="pvo2" type="number" placeholder="e.g., 40"></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <button type="button" onclick="calculateSwanGanz()">Calculate Swan-Ganz</button>
-
-      <h2>Results</h2>
-
-      <table class="results acid-base-table">
-        <caption>Hemodynamic results derived from Swan-Ganz</caption>
+      <table class="acid-base-table">
+        <caption>Reference values and interpretation for P0.1</caption>
         <thead>
           <tr>
-            <th scope="col">Variable</th>
-            <th scope="col">Result</th>
-            <th scope="col">Normal / reference</th>
-            <th scope="col">Formula</th>
+            <th scope="col">P0.1</th>
+            <th scope="col">Interpretation</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row">MAP</th>
-            <td id="r_tam"></td>
-            <td>70-100 mmHg</td>
-            <td>MAP = DBP + (SBP − DBP) / 3</td>
+            <td>&lt; 1 cmH₂O</td>
+            <td>Low drive / possible over-assistance.</td>
           </tr>
           <tr>
-            <th scope="row">CI</th>
-            <td id="r_ic"></td>
-            <td>2.5-4.5 L/min/m²</td>
-            <td>CI = CO / BSA</td>
+            <td>1–3.5 cmH₂O</td>
+            <td>Generally appropriate range.</td>
           </tr>
           <tr>
-            <th scope="row">SV</th>
-            <td id="r_vs"></td>
-            <td>60-100 mL/beat</td>
-            <td>SV = (CO × 1000) / HR</td>
+            <td>&gt; 3.5–4 cmH₂O</td>
+            <td>Elevated respiratory drive.</td>
           </tr>
           <tr>
-            <th scope="row">SVI</th>
-            <td id="r_ivs"></td>
-            <td>33-47 mL/beat/m²</td>
-            <td>SVI = SV / BSA</td>
-          </tr>
-          <tr>
-            <th scope="row">LVSWI</th>
-            <td id="r_itsvi"></td>
-            <td>45-60 g·m/m²</td>
-            <td>LVSWI = SVI × (MAP − PAWP) × 0.0136</td>
-          </tr>
-          <tr>
-            <th scope="row">RVSWI</th>
-            <td id="r_itsvd"></td>
-            <td>5-10 g·m/m²</td>
-            <td>RVSWI = SVI × (mPAP − CVP) × 0.0136</td>
-          </tr>
-          <tr>
-            <th scope="row">SVR</th>
-            <td id="r_rvs"></td>
-            <td>800-1200 dyn·s·cm⁻⁵</td>
-            <td>SVR = ((MAP − CVP) × 80) / CO</td>
-          </tr>
-          <tr>
-            <th scope="row">PVR</th>
-            <td id="r_rvp"></td>
-            <td>20-120 dyn·s·cm⁻⁵</td>
-            <td>PVR = ((mPAP − PAWP) × 80) / CO</td>
-          </tr>
-          <tr>
-            <th scope="row">PVR Wood</th>
-            <td id="r_rvp_wu"></td>
-            <td>≤ 2 WU</td>
-            <td>PVR = (mPAP − PAWP) / CO</td>
-          </tr>
-          <tr>
-            <th scope="row">TPG</th>
-            <td id="r_tpg"></td>
-            <td>&lt; 12 mmHg</td>
-            <td>TPG = mPAP − PAWP</td>
-          </tr>
-          <tr>
-            <th scope="row">DPG</th>
-            <td id="r_dpg"></td>
-            <td>&lt; 7 mmHg</td>
-            <td>DPG = dPAP − PAWP</td>
-          </tr>
-          <tr>
-            <th scope="row">CaO₂</th>
-            <td id="r_cao2"></td>
-            <td>16-22 mL/dL</td>
-            <td>CaO₂ = (Hb × 1.34 × SaO₂/100) + (PaO₂ × 0.0031)</td>
-          </tr>
-          <tr>
-            <th scope="row">CvO₂</th>
-            <td id="r_cvo2"></td>
-            <td>12-16 mL/dL</td>
-            <td>CvO₂ = (Hb × 1.34 × SvO₂/100) + (PvO₂ × 0.0031)</td>
-          </tr>
-          <tr>
-            <th scope="row">IDO₂</th>
-            <td id="r_ido2"></td>
-            <td>500-700 mL/min/m²</td>
-            <td>IDO₂ = CI × CaO₂ × 10</td>
-          </tr>
-          <tr>
-            <th scope="row">IVO₂</th>
-            <td id="r_ivo2"></td>
-            <td>110-160 mL/min/m²</td>
-            <td>IVO₂ = CI × (CaO₂ − CvO₂) × 10</td>
-          </tr>
-          <tr>
-            <th scope="row">EXTO₂</th>
-            <td id="r_ext"></td>
-            <td>20-30%</td>
-            <td>EXTO₂ = (IVO₂ / IDO₂) × 100</td>
+            <td>&gt; 6 cmH₂O</td>
+            <td>Markedly elevated drive / risk of injurious effort.</td>
           </tr>
         </tbody>
       </table>
 
-      <div id="interpretacionSwan" class="note interpretation" aria-live="polite"></div>
+      <h3>POCC</h3>
+      <p>
+        POCC is the pressure generated during a prolonged expiratory occlusion. It is used as an
+        indirect estimator of inspiratory effort and respiratory muscle pressure (P<sub>mus</sub>)
+        during assisted ventilation.
+      </p>
+
+      <table class="acid-base-table">
+        <caption>Reference values and interpretation for POCC</caption>
+        <thead>
+          <tr>
+            <th scope="col">POCC</th>
+            <th scope="col">Interpretation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0 to −5 cmH₂O</td>
+            <td>Low effort.</td>
+          </tr>
+          <tr>
+            <td>−5 to −10 cmH₂O</td>
+            <td>Moderate effort.</td>
+          </tr>
+          <tr>
+            <td>&lt; −10 to −15 cmH₂O</td>
+            <td>High effort.</td>
+          </tr>
+          <tr>
+            <td>&lt; −15 cmH₂O</td>
+            <td>Excessive effort / risk of P-SILI.</td>
+          </tr>
+        </tbody>
+      </table>
 
       <p class="score-ref">
-        Study / clinical reference: Swan HJC, Ganz W, Forrester J, et al. Catheterization of the heart in man with use of a flow-directed balloon-tipped catheter. <em>N Engl J Med</em>. 1970 (<a href="https://pubmed.ncbi.nlm.nih.gov/4918447/" target="_blank" rel="noopener noreferrer">PubMed 4918447</a>); Humbert M, Kovacs G, Hoeper MM, et al. 2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension. <em>Eur Heart J</em>. 2022.
+        Clinical references: Whitelaw WA, Derenne JP, Milic-Emili J. Occlusion pressure as a measure of respiratory center output in conscious man. <em>Respir Physiol</em>. 1975 (<a href="https://pubmed.ncbi.nlm.nih.gov/1138276/" target="_blank" rel="noopener noreferrer">PubMed 1138276</a>); Bertoni M, Telias I, Urrea M, et al. A novel non-invasive method to detect excessively high respiratory effort and dynamic transpulmonary driving pressure during mechanical ventilation. <em>Crit Care</em>. 2019 (<a href="https://pubmed.ncbi.nlm.nih.gov/31661029/" target="_blank" rel="noopener noreferrer">PubMed 31661029</a>).
       </p>
-    </section>
-
-    <!-- =========================
-         SEO & FAQ
-    ========================== -->
-    <section class="panel seo-panel">
-      <h2>Clinical basis of hemodynamic monitoring in the ICU</h2>
-      <p>
-        Hemodynamic monitoring is a central tool in managing critically ill patients,
-        especially in scenarios of shock, hypoperfusion, heart failure, sepsis, severe
-        respiratory failure, complex postoperative care, and multiorgan failure. Its utility
-        does not depend on an isolated variable, but on the physiological integration of multiple
-        parameters.
-      </p>
-
-      <h3>Goal of hemodynamic monitoring</h3>
-      <p>
-        The primary goal is to evaluate whether the cardiovascular system maintains adequate tissue
-        perfusion. This integrates blood pressure, cardiac output, central venous pressure, vascular
-        resistance, arterial and venous saturations, lactate, urine output, and response to
-        therapeutic interventions.
-      </p>
-
-      <h3>Cardiac output by VTI and ventricular function</h3>
-      <p>
-        Calculating cardiac output via left ventricular outflow tract VTI allows dynamic estimation of
-        stroke volume, while longitudinal parameters such as TAPSE and MAPSE provide complementary
-        information on right and left ventricular function. They must be interpreted alongside loading
-        conditions, rhythm, mechanical ventilation, and clinical context.
-      </p>
-
-      <h3>Oxygen transport and extraction</h3>
-      <p>
-        Analysis of arterial and venous oxygen content helps assess the balance between delivery and
-        consumption. Elevated extraction may suggest low oxygen delivery, increased metabolic demand,
-        or hypoperfusion.
-      </p>
-
-      <h3>Systemic vascular resistance and coupling</h3>
-      <p>
-        Systemic vascular resistance and analysis of Eadyn or ventriculo-arterial coupling (VAC)
-        help interpret vascular tone and cardiopulmonary/vascular interaction, helping differentiate
-        shock profiles and therapeutic response.
-      </p>
-
-      <h2>Frequently asked questions</h2>
-
-      <dl class="faq-list">
-        <dt><h3>Does normal cardiac output rule out shock?</h3></dt>
-        <dd>
-          <p>
-            No. Normal or high cardiac output can coexist with hypoperfusion, especially in
-            distributive shock, microcirculatory alterations, or increased oxygen consumption.
-          </p>
-        </dd>
-
-        <dt><h3>Does CVP predict fluid responsiveness?</h3></dt>
-        <dd>
-          <p>
-            Isolated CVP does not reliably predict fluid responsiveness. It should be interpreted
-            alongside echocardiography, dynamic variation, perfusion, venous congestion, and clinical
-            context.
-          </p>
-        </dd>
-
-        <dt><h3>What does a low SVR mean?</h3></dt>
-        <dd>
-          <p>
-            It may suggest vasodilation, as occurs in septic or distributive shock. It should be
-            analyzed alongside blood pressure, cardiac output, lactate, and vasopressor requirements.
-          </p>
-        </dd>
-
-        <dt><h3>What does a low SvO₂ mean?</h3></dt>
-        <dd>
-          <p>
-            It may indicate increased oxygen extraction from low delivery, increased consumption, or
-            hypoperfusion. It requires interpretation alongside hemoglobin, arterial saturation, cardiac
-            output, and lactate.
-          </p>
-        </dd>
-
-        <dt><h3>When should Swan-Ganz be used?</h3></dt>
-        <dd>
-          <p>
-            It can be useful in selected patients with complex shock, pulmonary hypertension, right
-            ventricular failure, diagnostic uncertainty, or need for advanced hemodynamic measurements.
-          </p>
-        </dd>
-      </dl>
-    </section>
-
-    <aside class="panel seo-panel" aria-label="Editorial responsibility information">
-      <h2>Editorial responsibility</h2>
-      <p>
-        Content authored and reviewed by a physician trained in Critical Care and Intensive
-        Medicine. Critical Care Tools develops evidence-based educational resources to support
-        critically ill patient care.
-      </p>
-      <p>
-        <time datetime="2026-11">Last updated: November 2026</time>.
-      </p>
-    </aside>
-
-  </main>
+    </div>
+  </section>
 
   <!-- =========================
-       FOOTER
+       SEO & FAQ
   ========================== -->
-  <footer class="site-footer">
-    <nav class="footer-nav" aria-label="Footer links">
-      <a href="/en/referencias-bibliograficasen/referenciasen.html">References</a>
-      <span aria-hidden="true">·</span>
-      <a href="/en/legalen/legalen.html">Legal Notice</a>
-      <span aria-hidden="true">·</span>
-      <a href="/en/privacidad-cookiesen/privacidaden.html">Privacy Policy</a>
-      <span aria-hidden="true">·</span>
-      <a href="/en/indexen.html">Home</a>
-    </nav>
+  <section class="panel seo-panel">
+    <h2>Clinical basis of mechanical ventilation in the ICU</h2>
 
     <p>
-      © 2026 Critical Care Tools · Educational and clinical support use.
-      Does not replace medical judgment or institutional guidelines.
+      Invasive mechanical ventilation supports oxygenation and alveolar ventilation in patients
+      with acute respiratory failure, shock, altered consciousness, complex postoperative care,
+      or multiorgan failure. Its goal is not only to correct blood gases, but to do so while
+      reducing the risk of ventilator-induced lung injury.
     </p>
-  </footer>
 
-  <!-- JS -->
-  <script src="./monitoreoen.js" defer></script>
+    <h3>Predicted body weight (PBW)</h3>
+    <p>
+      Predicted body weight is calculated from height and sex and is used to estimate tidal volume
+      in lung-protective ventilation. Unlike actual weight, it better reflects expected lung size.
+    </p>
 
-  <!-- Clinical analytics -->
-  <script src="/assets/js/analytics-clinical.js" defer></script>
+    <h3>Driving pressure and static compliance of the respiratory system</h3>
+    <p>
+      Driving pressure corresponds to the difference between plateau pressure and PEEP in static
+      measurements, while respiratory system compliance includes both the lung and the chest wall.
+      Interpreting both parameters together with PEEP helps assess mechanical stress and distinguish
+      pulmonary from extrapulmonary causes.
+    </p>
 
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", function () {
-        navigator.serviceWorker.register("/service-worker.js").catch(function () {});
-      });
-    }
-  </script>
+    <h3>Resistive component</h3>
+    <p>
+      The difference between peak pressure and plateau pressure estimates the resistive component.
+      An elevated value may be related to bronchospasm, secretions, a narrow endotracheal tube,
+      circuit kinking, or increased inspiratory flow.
+    </p>
+
+    <h3>Transpulmonary pressure (dynamic measurements)</h3>
+    <p>
+      Transpulmonary pressure and its dynamic assessments aim to separate pressure applied to the
+      lung from pressure absorbed by the chest wall. They can be useful in selected scenarios,
+      especially when respiratory system mechanics are influenced by obesity, abdominal
+      hypertension, edema, or marked chest wall abnormalities.
+    </p>
+
+    <h3>P0.1 and POCC</h3>
+    <p>
+      P0.1 and POCC help estimate respiratory drive and inspiratory effort. They are useful for
+      identifying over-assistance, under-assistance, or risk of excessive effort during assisted
+      ventilation.
+    </p>
+
+    <h2>Frequently asked questions</h2>
+    <dl class="faq-list">
+      <dt><h3>What tidal volume should be used in lung-protective ventilation?</h3></dt>
+      <dd>
+        <p>
+          In patients with ARDS, a tidal volume of approximately 6 mL/kg of predicted body weight
+          is commonly used, adjusted according to plateau pressure, driving pressure, oxygenation,
+          ventilation, and clinical tolerance.
+        </p>
+      </dd>
+
+      <dt><h3>What driving pressure is considered elevated?</h3></dt>
+      <dd>
+        <p>
+          There is no single universal cutoff for all patients, but elevated values should prompt
+          review of tidal volume, PEEP, compliance, and overall ventilatory strategy.
+        </p>
+      </dd>
+
+      <dt><h3>What does a low static compliance of the respiratory system mean?</h3></dt>
+      <dd>
+        <p>
+          Respiratory system compliance is a static measurement that includes both the lung and the
+          chest wall. A low compliance indicates that more pressure is generated per unit of delivered
+          volume and may be seen in ARDS, pulmonary edema, atelectasis, obesity, intra-abdominal
+          hypertension, or chest wall abnormalities.
+        </p>
+      </dd>
+
+      <dt><h3>Does high peak pressure always indicate lung injury?</h3></dt>
+      <dd>
+        <p>
+          No. Peak pressure can rise due to airway resistance, secretions, or high inspiratory flow.
+          To assess alveolar stress, evaluating plateau pressure and driving pressure is usually more
+          informative.
+        </p>
+      </dd>
+
+      <dt><h3>When should transpulmonary pressure be interpreted as a dynamic measurement?</h3></dt>
+      <dd>
+        <p>
+          It can be useful in selected patients with complex mechanics (dynamic measurements),
+          especially when pleural pressure or the chest wall strongly influences pressures measured
+          in the airway.
+        </p>
+      </dd>
+
+      <dt><h3>What does an elevated P0.1 indicate?</h3></dt>
+      <dd>
+        <p>
+          It suggests increased respiratory drive. It may be associated with pain, anxiety,
+          hypoxemia, acidosis, fever, under-assistance, or increased metabolic demand.
+        </p>
+      </dd>
+
+      <dt><h3>What does a very negative POCC indicate?</h3></dt>
+      <dd>
+        <p>
+          It may suggest excessive inspiratory effort and risk of patient self-inflicted lung injury,
+          especially during assisted ventilation.
+        </p>
+      </dd>
+
+      <dt><h3>Do these calculators replace the ventilator or clinical guidelines?</h3></dt>
+      <dd>
+        <p>
+          No. They are educational and decision-support tools. Clinical decisions must be based on
+          patient status, ventilator waveforms, blood gases, lung mechanics, care goals, and
+          institutional guidelines.
+        </p>
+      </dd>
+    </dl>
+
+    <h2>Scientific evidence and references</h2>
+    <ul>
+      <li>The Acute Respiratory Distress Syndrome Network. Ventilation with lower tidal volumes as compared with traditional tidal volumes for acute lung injury and the acute respiratory distress syndrome. N Engl J Med. 2000.</li>
+      <li>Amato MBP, Meade MO, Slutsky AS, et al. Driving pressure and survival in the acute respiratory distress syndrome. N Engl J Med. 2015.</li>
+      <li>Talmor D, Sarge T, Malhotra A, et al. Mechanical ventilation guided by esophageal pressure in acute lung injury. N Engl J Med. 2008.</li>
+    </ul>
+  </section>
+
+  <aside class="panel seo-panel" aria-label="Editorial responsibility information">
+    <h2>Editorial responsibility</h2>
+    <p>
+      Content authored and reviewed by a physician trained in Critical Care and Intensive
+      Medicine. Critical Care Tools develops evidence-based educational resources to support
+      critically ill patient care.
+    </p>
+    <p>
+      <time datetime="2026-11">Last updated: November 2026</time>.
+    </p>
+  </aside>
+
+</main>
+
+<footer class="site-footer">
+  <nav class="footer-nav" aria-label="Footer links">
+    <a href="/en/referencias-bibliograficasen/referenciasen.html">References</a>
+    <span aria-hidden="true">·</span>
+    <a href="/en/legalen/legalen.html">Legal Notice</a>
+    <span aria-hidden="true">·</span>
+    <a href="/en/privacidad-cookiesen/privacidaden.html">Privacy Policy</a>
+    <span aria-hidden="true">·</span>
+    <a href="/en/indexen.html">Home</a>
+  </nav>
+
+  <p>
+    © 2026 Critical Care Tools · Educational and clinical support use.
+    Does not replace medical judgment or institutional guidelines.
+  </p>
+</footer>
+
+<script src="/en/calculadorasen/variablesen/ventilacion-mecanicaen/ventilacionen.js?v=6" defer></script>
+<script src="/en/calculadorasen/variablesen/ventilacion-mecanicaen/driving-pressureen.js?v=6" defer></script>
+<script src="/assets/js/analytics-clinical.js" defer></script>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+    });
+  }
+</script>
+
 </body>
 </html>
