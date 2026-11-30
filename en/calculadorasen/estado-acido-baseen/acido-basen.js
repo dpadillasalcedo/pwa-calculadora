@@ -1,4 +1,7 @@
-console.log("acido-baseen.js loaded successfully");
+/* ==========================================
+   Acid-Base & Electrolytes - EN Script
+   Critical Care Tools
+========================================== */
 
 (function () {
   "use strict";
@@ -33,6 +36,11 @@ console.log("acido-baseen.js loaded successfully");
      INITIAL SETUP
   ========================= */
   document.addEventListener("DOMContentLoaded", function () {
+    const yearEl = document.getElementById("year");
+    if (yearEl) {
+      yearEl.textContent = String(new Date().getFullYear());
+    }
+
     [
       "resultadoAnionGap",
       "resultadoDeltaGap",
@@ -92,7 +100,7 @@ console.log("acido-baseen.js loaded successfully");
     const ag = getNum("dd_ag");
     const hco3 = getNum("dd_hco3");
 
-    const AG_NORMAL = 12;
+    const AG_NORMAL = 16;
     const HCO3_NORMAL = 24;
 
     if (ag === null || hco3 === null) {
@@ -127,11 +135,11 @@ console.log("acido-baseen.js loaded successfully");
     let interpretation = "";
     if (deltaDelta < 1) {
       interpretation =
-        "Suggests an additional metabolic acidosis. Evaluate hyperchloremia or other causes.";
+        "Suggests an additional non-anion-gap (hyperchloremic) metabolic acidosis.";
     } else if (deltaDelta <= 2) {
-      interpretation = "Pure high anion gap metabolic acidosis.";
+      interpretation = "Compatible with a pure high anion gap metabolic acidosis.";
     } else {
-      interpretation = "Suggests associated metabolic alkalosis.";
+      interpretation = "Suggests associated metabolic alkalosis or elevated baseline HCO₃.";
     }
 
     setHTML(
