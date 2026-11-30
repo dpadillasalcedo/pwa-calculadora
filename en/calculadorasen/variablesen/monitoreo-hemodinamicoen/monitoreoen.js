@@ -80,8 +80,15 @@ function calculateEchoCO() {
   const vti = getNum("eco_vti");
   const fc = getNum("eco_fc");
 
-  if ([d, vti, fc].includes(null)) return;
-  if (d <= 0 || vti <= 0 || fc <= 0) return;
+  if ([d, vti, fc].includes(null)) {
+    showError("resultadoGCEco", "interpretacionGCEco", "Please enter LVOT diameter, LVOT VTI, and heart rate.");
+    return;
+  }
+
+  if (d <= 0 || vti <= 0 || fc <= 0) {
+    showError("resultadoGCEco", "interpretacionGCEco", "Values must be greater than 0.");
+    return;
+  }
 
   const gc = ((Math.PI * (d / 2) ** 2) * vti * fc) / 1000;
   const gc10 = gc * 1.10;
@@ -104,8 +111,9 @@ function calculateEchoCO() {
      A patient is considered a <strong>fluid responder</strong> if CO reaches or exceeds
      <strong>${gc10.toFixed(2)} L/min</strong>.`
   );
-}
 
+  setResultState("resultadoGCEco", gc < 4 ? "result-bad" : gc <= 6 ? "result-ok" : "result-warn");
+}
 
 /* =========================
    OXYGEN DELIVERY / CONSUMPTION
@@ -668,7 +676,6 @@ function clearVAC() {
    GLOBAL EXPORTS & ALIASES
 ========================= */
 window.calculateEchoCO = calculateEchoCO;
-window.calculateFS = calculateFS;
 window.calculateOxygenation = calculateOxygenation;
 window.calculateSVR = calculateSVR;
 window.calculateEadyn = calculateEadyn;
@@ -677,7 +684,6 @@ window.calculateVAC = calculateVAC;
 window.clearVAC = clearVAC;
 
 window.calcularGCEco = calculateEchoCO;
-window.calcularFA = calculateFS;
 window.calcularOxigenacion = calculateOxygenation;
 window.calcularRVS = calculateSVR;
 window.calcularEadyn = calculateEadyn;
