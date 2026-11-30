@@ -111,7 +111,7 @@ function calculateEchoCO() {
   setHTML(
     "resultadoGCEco",
     `<strong>CO:</strong> ${co.toFixed(2)} L/min<br>
-     <strong>CO +15% (fluid responder threshold):</strong> ${co15.toFixed(2)} L/min`
+     <strong>CO +10% (fluid responder threshold):</strong> ${co10.toFixed(2)} L/min`
   );
 
   setHTML(
