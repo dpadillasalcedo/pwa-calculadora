@@ -1,628 +1,292 @@
 /* =========================================================
-   Hemodynamic Monitoring - EN Script
+   Mechanical Ventilation - EN Script
    Critical Care Tools
 ========================================================= */
-
-function getNum(id) {
-  const el = document.getElementById(id);
-  if (!el || el.value === "") return null;
-
-  const value = Number(el.value);
-  return Number.isFinite(value) ? value : null;
-}
 
 function setHTML(id, html) {
   const el = document.getElementById(id);
   if (el) el.innerHTML = html;
 }
 
-function claseValor(valor, bajo, alto) {
-  if (valor < bajo || valor > alto) return "result-warn";
-  return "result-normal";
+function numVal(id) {
+  const el = document.getElementById(id);
+  if (!el || el.value === "") return null;
+  const v = Number(el.value);
+  return Number.isFinite(v) ? v : null;
 }
 
-/* =========================
-   ECHO CARDIAC OUTPUT (VTI)
-========================= */
-function calculateEchoCO() {
-  const d = getNum("eco_dtsvi");
-  const vti = getNum("eco_vti");
-  const fc = getNum("eco_fc");
-
-  if ([d, vti, fc].includes(null)) return;
-  if (d <= 0 || vti <= 0 || fc <= 0) return;
-
-  const gc = ((Math.PI * (d / 2) ** 2) * vti * fc) / 1000;
-  const gc15 = gc * 1.15;
-  const normal = "Normal: 4–6 L/min";
-
-  const interp =
-    gc < 4 ? "Low cardiac output" :
-    gc <= 6 ? "Normal cardiac output" :
-    "Hyperdynamic state";
-
-  setHTML(
-    "resultadoGCEco",
-    `<strong>CO:</strong> ${gc.toFixed(2)} L/min<br>
-     <strong>CO +15% (responder):</strong> ${gc15.toFixed(2)} L/min`
-  );
-
-  setHTML(
-    "interpretacionGCEco",
-    `${interp} (${normal}).<br>
-     A patient is considered a <strong>fluid responder</strong> if CO reaches or exceeds
-     <strong>${gc15.toFixed(2)} L/min</strong>.`
-  );
-}
-
-/* =========================
-   FRACTIONAL SHORTENING (FS)
-========================= */
-function calculateFS() {
-  const dd = getNum("fa_ddvi");
-  const ds = getNum("fa_dsvi");
-
-  if (dd === null || ds === null || dd <= 0 || ds < 0 || ds >= dd) return;
-
-  const fa = ((dd - ds) / dd) * 100;
-
-  const interp =
-    fa < 28 ? "Depressed systolic function" :
-    fa <= 45 ? "Preserved systolic function" :
-    "Hyperdynamic state";
-
-  setHTML("resultadoFA", `<strong>FS:</strong> ${fa.toFixed(1)} %`);
-  setHTML("interpretacionFA", `${interp} (Normal: 28–45%)`);
-}
-
-/* =========================
-   OXYGENATION
-========================= */
-function calculateOxygenation() {
-  const gc = getNum("oxi_gc");
-  const hb = getNum("oxi_hb");
-  const sao2 = getNum("oxi_sao2");
-  const pao2 = getNum("oxi_pao2");
-  const svo2 = getNum("oxi_svo2");
-  const pvo2 = getNum("oxi_pvo2");
-
-  if ([gc, hb, sao2, pao2, svo2, pvo2].includes(null)) return;
-  if (gc <= 0 || hb <= 0) return;
-
-  const CaO2 = hb * 1.34 * (sao2 / 100) + pao2 * 0.003;
-  const CvO2 = hb * 1.34 * (svo2 / 100) + pvo2 * 0.003;
-
-  const DO2 = gc * CaO2 * 10;
-  const VO2 = gc * (CaO2 - CvO2) * 10;
-  const ERO2 = DO2 > 0 ? (VO2 / DO2) * 100 : 0;
-
-  const interpDO2 =
-    DO2 < 900 ? "Inadequate oxygen delivery." :
-    "Adequate oxygen delivery.";
-
-  const interpERO2 =
-    ERO2 < 25 ? "Low extraction." :
-    ERO2 <= 30 ? "Adequate extraction." :
-    "Increased extraction.";
-
-  setHTML(
-    "resultadoOxigenacionDetalle",
-    `<ul>
-      <li><strong>DO₂:</strong> ${DO2.toFixed(0)} mL/min (900–1100) → ${interpDO2}</li>
-      <li><strong>VO₂:</strong> ${VO2.toFixed(0)} mL/min (200–250)</li>
-      <li><strong>ERO₂:</strong> ${ERO2.toFixed(1)} % (25–30) → ${interpERO2}</li>
-    </ul>`
-  );
-}
-
-/* =========================
-   SVR
-========================= */
-function calculateSVR() {
-  const tam = getNum("rvs_tam");
-  const pvc = getNum("rvs_pvc") || 0;
-  const gc = getNum("rvs_gc");
-
-  if (tam === null || gc === null || gc <= 0) return;
-
-  const rvs = ((tam - pvc) / gc) * 80;
-
-  const interp =
-    rvs < 800 ? "Low vascular resistance" :
-    rvs <= 1200 ? "Normal vascular resistance" :
-    "Elevated vascular resistance";
-
-  setHTML(
-    "resultadoRVS",
-    `<strong>SVR:</strong> ${rvs.toFixed(0)} dyn·s·cm⁻⁵ (800–1200)`
-  );
-  setHTML("interpretacionRVS", interp);
-}
-
-/* =========================
-   EADYN
-========================= */
-function calculateEadyn() {
-  const ppv = getNum("ppv");
-  const svv = getNum("svv");
-  const map = getNum("map");
-  const vaso = getNum("vaso");
-
-  if (ppv === null || svv === null) {
-    alert("Please enter both PPV and SVV");
-    return;
-  }
-
-  if (svv <= 0) {
-    alert("SVV must be greater than zero");
-    return;
-  }
-
-  const eadyn = ppv / svv;
-
-  let html = `
-    <div class="result">
-      <strong>Eadyn:</strong> ${eadyn.toFixed(2)}
-    </div>
-  `;
-
-  if (eadyn >= 1.0) {
-    html += `
-      <div class="result good">
-        ✔ Elevated Eadyn<br>
-        → Higher likelihood that an increase in stroke volume translates into an increase in MAP.<br>
-        → Suggests favorable dynamic pressure-volume coupling.<br>
-        → If preload-responsive, fluid expansion may improve arterial pressure.
-      </div>
-    `;
-  } else if (eadyn >= 0.8 && eadyn < 1.0) {
-    html += `
-      <div class="result warn">
-        ⚠ Gray zone<br>
-        → MAP response to an increase in stroke volume is uncertain.<br>
-        → Integrate with echocardiography, lactate, peripheral perfusion, urine output, and vasopressor trend.
-      </div>
-    `;
-  } else {
-    html += `
-      <div class="result bad">
-        ✖ Low Eadyn<br>
-        → Lower likelihood that an increase in stroke volume raises MAP.<br>
-        → Suggests pressure-volume uncoupling or predominant vasoplegia.<br>
-        → Consider optimizing vascular tone according to the clinical context.
-      </div>
-    `;
-  }
-
-  if (map !== null && vaso !== null) {
-    if (map >= 65 && eadyn >= 1.0 && vaso <= 0.1) {
-      html += `
-        <div class="result good">
-          🟢 Profile compatible with potential gradual vasopressor tapering if perfusion is adequate.
-        </div>
-      `;
-    } else if (map >= 65 && eadyn < 0.8) {
-      html += `
-        <div class="result warn">
-          🟡 Acceptable MAP, but low Eadyn: monitor for vasoplegia and perfusion before tapering vasopressors.
-        </div>
-      `;
-    } else {
-      html += `
-        <div class="result warn">
-          🟡 Not optimal for vasopressor weaning: assess MAP, dose, perfusion, and clinical trend.
-        </div>
-      `;
-    }
-  }
-
-  html += `
-    <div class="note">
-      Eadyn = PPV / SVV. Interprets the ability of stroke volume change to generate a change in arterial pressure.
-      It does not predict fluid responsiveness by itself. Use only under valid conditions: controlled mechanical
-      ventilation, sinus rhythm, absence of significant respiratory effort, and reliable PPV/SVV measurements.
-    </div>
-  `;
-
-  setHTML("resultado", html);
-}
-
-/* =========================
-   SWAN-GANZ
-========================= */
-function calculateSwanGanz() {
-  const PAS = getNum("pas");
-  const PAD = getNum("pad");
-  const FC = getNum("fc");
-  const GC = getNum("gc");
-  const SC = getNum("sc");
-
-  const PVC = getNum("pvc");
-  const PAPM = getNum("papm");
-  const PAPD = getNum("papd");
-  const PW = getNum("pw");
-
-  const Hb = getNum("hb");
-  const SaO2 = getNum("sao2");
-  const SvO2 = getNum("svo2");
-
-  const PaO2 = getNum("pao2");
-  const PvO2 = getNum("pvo2");
-
-  const campos = [
-    PAS, PAD, FC, GC, SC,
-    PVC, PAPM, PAPD, PW,
-    Hb, SaO2, SvO2,
-    PaO2, PvO2
-  ];
-
-  if (campos.includes(null)) {
-    alert("Please complete all fields");
-    return;
-  }
-
-  if (FC <= 0 || GC <= 0 || SC <= 0) {
-    alert("HR, CO, and BSA must be greater than zero");
-    return;
-  }
-
-  if (SaO2 < 0 || SaO2 > 100 || SvO2 < 0 || SvO2 > 100) {
-    alert("SaO₂ and SvO₂ must be between 0 and 100%");
-    return;
-  }
-
-  const TAM = PAD + ((PAS - PAD) / 3);
-  const IC = GC / SC;
-  const VS = (GC * 1000) / FC;
-  const IVS = VS / SC;
-
-  const ITSVI = IVS * (TAM - PW) * 0.0136;
-  const ITSVD = IVS * (PAPM - PVC) * 0.0136;
-
-  const RVS = ((TAM - PVC) * 80) / GC;
-
-  const RVP_WU = (PAPM - PW) / GC;
-  const RVP = RVP_WU * 80;
-
-  const TPG = PAPM - PW;
-  const DPG = PAPD - PW;
-
-  const CaO2 = (Hb * 1.34 * (SaO2 / 100)) + (PaO2 * 0.0031);
-  const CvO2 = (Hb * 1.34 * (SvO2 / 100)) + (PvO2 * 0.0031);
-
-  const IDO2 = IC * CaO2 * 10;
-  const IVO2 = IC * (CaO2 - CvO2) * 10;
-  const EXTO2 = IDO2 > 0 ? (IVO2 / IDO2) * 100 : 0;
-
-  setHTML("r_tam", `<span class="${claseValor(TAM, 70, 100)}">${TAM.toFixed(1)} mmHg</span>`);
-  setHTML("r_ic", `<span class="${claseValor(IC, 2.5, 4.5)}">${IC.toFixed(2)} L/min/m²</span>`);
-  setHTML("r_vs", `<span class="${claseValor(VS, 60, 100)}">${VS.toFixed(0)} mL/beat</span>`);
-  setHTML("r_ivs", `<span class="${claseValor(IVS, 33, 47)}">${IVS.toFixed(1)} mL/beat/m²</span>`);
-  setHTML("r_itsvi", `<span class="${claseValor(ITSVI, 45, 60)}">${ITSVI.toFixed(1)} g·m/m²</span>`);
-  setHTML("r_itsvd", `<span class="${claseValor(ITSVD, 5, 10)}">${ITSVD.toFixed(1)} g·m/m²</span>`);
-  setHTML("r_rvs", `<span class="${claseValor(RVS, 800, 1200)}">${RVS.toFixed(0)} dyn·s·cm⁻⁵</span>`);
-  setHTML("r_rvp", `<span class="${RVP > 160 ? "result-bad" : "result-normal"}">${RVP.toFixed(0)} dyn·s·cm⁻⁵</span>`);
-  setHTML("r_rvp_wu", `<span class="${RVP_WU > 2 ? "result-bad" : "result-normal"}">${RVP_WU.toFixed(2)} WU</span>`);
-  setHTML("r_tpg", `<span class="${TPG >= 12 ? "result-warn" : "result-normal"}">${TPG.toFixed(1)} mmHg</span>`);
-  setHTML("r_dpg", `<span class="${DPG >= 7 ? "result-bad" : "result-normal"}">${DPG.toFixed(1)} mmHg</span>`);
-  setHTML("r_cao2", `<span class="${claseValor(CaO2, 16, 22)}">${CaO2.toFixed(2)} mL/dL</span>`);
-  setHTML("r_cvo2", `<span class="${claseValor(CvO2, 12, 16)}">${CvO2.toFixed(2)} mL/dL</span>`);
-  setHTML("r_ido2", `<span class="${claseValor(IDO2, 500, 700)}">${IDO2.toFixed(0)} mL/min/m²</span>`);
-  setHTML("r_ivo2", `<span class="${claseValor(IVO2, 110, 160)}">${IVO2.toFixed(0)} mL/min/m²</span>`);
-  setHTML("r_ext", `<span class="${claseValor(EXTO2, 20, 30)}">${EXTO2.toFixed(1)} %</span>`);
-
-  const perfil = [];
-
-  if (PAPM <= 20) {
-    perfil.push("✅ Does not meet hemodynamic criteria for pulmonary hypertension: mPAP ≤ 20 mmHg.");
-  }
-
-  if (PAPM > 20 && PW <= 15 && RVP_WU > 2) {
-    perfil.push("🫁 Pre-capillary pulmonary hypertension: mPAP > 20 mmHg, PAWP ≤ 15 mmHg, and PVR > 2 WU.");
-  }
-
-  if (PAPM > 20 && PW > 15 && RVP_WU <= 2) {
-    perfil.push("🫁 Isolated post-capillary pulmonary hypertension: mPAP > 20 mmHg, PAWP > 15 mmHg, and PVR ≤ 2 WU. Suggests left heart origin.");
-  }
-
-  if (PAPM > 20 && PW > 15 && RVP_WU > 2) {
-    perfil.push("🫁 Combined pre- and post-capillary pulmonary hypertension: mPAP > 20 mmHg, PAWP > 15 mmHg, and PVR > 2 WU.");
-  }
-
-  if (PAPM > 20 && PW <= 15 && RVP_WU <= 2) {
-    perfil.push("⚠ Elevated mPAP with normal PAWP, but PVR is not elevated. Review measurements, high cardiac output, or hyperdynamic state.");
-  }
-
-  if (DPG >= 7) {
-    perfil.push("🔴 Elevated DPG: suggests a significant pulmonary vascular component or pulmonary vascular remodeling.");
-  } else {
-    perfil.push("✅ DPG not elevated: less evidence of a fixed pulmonary vascular component by this parameter.");
-  }
-
-  if (TPG >= 12) {
-    perfil.push("🟠 Elevated TPG: increased transpulmonary gradient.");
-  }
-
-  if (RVP_WU > 2) {
-    perfil.push("🟠 Elevated PVR: increased right ventricular afterload.");
-  }
-
-  if (PW > 15) {
-    perfil.push("🟣 Elevated PAWP: suggests increased left-sided filling pressures.");
-  }
-
-  if (IC < 2.2) perfil.push("🔴 Low cardiac index.");
-  if (IC > 4.5) perfil.push("🟠 Hyperdynamic state.");
-
-  if (VS < 60) perfil.push("🔴 Low stroke volume.");
-  if (IVS < 33) perfil.push("🟡 Low stroke volume index.");
-
-  if (ITSVD < 5) perfil.push("🟡 Low right ventricular stroke work index.");
-  if (ITSVI < 45) perfil.push("🟡 Low left ventricular stroke work index.");
-
-  if (CaO2 < 16) perfil.push("🔴 Low arterial oxygen content.");
-  if (CvO2 < 12) perfil.push("🟡 Low venous oxygen content.");
-
-  if (IDO2 < 500) perfil.push("🔴 Low indexed oxygen delivery.");
-  if (EXTO2 > 30) perfil.push("🔴 Increased tissue oxygen extraction.");
-
-  setHTML(
-    "interpretacionSwan",
-    `<strong>Hemodynamic interpretation:</strong>
-     <ul>
-       <li>${perfil.join("</li><li>")}</li>
-     </ul>
-
-     <p>
-       <strong>Note:</strong> Pulmonary hypertension classification requires clinical integration.
-       PAWP must be properly measured, ideally at end-expiration.
-       DPG is interpreted as supportive and does not replace classification based on mPAP, PAWP, and PVR.
-     </p>`
-  );
-}
-
-/* =========================================
-   TAPSE / MAPSE CALCULATOR
-========================================= */
 document.addEventListener("DOMContentLoaded", () => {
-  const tapseInput = document.getElementById("tapseValue");
-  const mapseInput = document.getElementById("mapseValue");
-  const tapseResult = document.getElementById("tapseResult");
-  const mapseResult = document.getElementById("mapseResult");
-  const combinedResult = document.getElementById("combinedResult");
-  const rvSummary = document.getElementById("rvSummary");
-  const lvSummary = document.getElementById("lvSummary");
-  const shockInterpretation = document.getElementById("shockInterpretation");
-
-  if (!tapseInput || !mapseInput) return;
-
-  function interpretTAPSE(value) {
-    if (value === null || isNaN(value)) {
-      return { text: "Enter TAPSE value", className: "neutral", summary: "Not assessed" };
-    }
-    if (value >= 17) {
-      return { text: "Normal RV longitudinal systolic function", className: "normal", summary: "Preserved" };
-    }
-    if (value >= 14) {
-      return { text: "Mildly reduced RV longitudinal function", className: "abnormal", summary: "Mildly reduced" };
-    }
-    if (value >= 10) {
-      return { text: "Moderately reduced RV longitudinal function", className: "abnormal", summary: "Moderately reduced" };
-    }
-    return { text: "Severely reduced RV longitudinal function", className: "severe", summary: "Severely reduced" };
+  const yearEl = document.getElementById("year");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
   }
 
-  function interpretMAPSE(value) {
-    if (value === null || isNaN(value)) {
-      return { text: "Enter MAPSE value", className: "neutral", summary: "Not assessed" };
-    }
-    if (value >= 10) {
-      return { text: "Normal LV longitudinal systolic function", className: "normal", summary: "Preserved" };
-    }
-    if (value >= 8) {
-      return { text: "Mildly reduced LV longitudinal function", className: "abnormal", summary: "Mildly reduced" };
-    }
-    if (value >= 6) {
-      return { text: "Moderately reduced LV longitudinal function", className: "abnormal", summary: "Moderately reduced" };
-    }
-    return { text: "Severely reduced LV longitudinal function", className: "severe", summary: "Severely reduced" };
+  setHTML("resultadoPeso", "");
+  setHTML("resultadoPCO2", "");
+  setHTML("resultadoPCO2Detalle", "");
+  setHTML("resultadoDeltaP", "");
+  setHTML("interpretacionDeltaP", "");
+  setHTML("resultadoResistivo", "");
+  setHTML("interpretacionResistivo", "");
+
+  const ptpBtn = document.getElementById("ptp-btn");
+  if (ptpBtn) {
+    ptpBtn.addEventListener("click", calculateTranspulmonary);
   }
-
-  function updateCalculator() {
-    const tapse = tapseInput.value === "" ? null : parseFloat(tapseInput.value);
-    const mapse = mapseInput.value === "" ? null : parseFloat(mapseInput.value);
-
-    const tapseInterp = interpretTAPSE(tapse);
-    const mapseInterp = interpretMAPSE(mapse);
-
-    if (tapseResult) {
-      tapseResult.className = `result-box ${tapseInterp.className}`;
-      tapseResult.textContent = tapseInterp.text;
-    }
-
-    if (mapseResult) {
-      mapseResult.className = `result-box ${mapseInterp.className}`;
-      mapseResult.textContent = mapseInterp.text;
-    }
-
-    if (combinedResult) {
-      if (tapse !== null && mapse !== null) {
-        combinedResult.classList.remove("hidden");
-        if (rvSummary) rvSummary.textContent = tapseInterp.summary;
-        if (lvSummary) lvSummary.textContent = mapseInterp.summary;
-
-        if (shockInterpretation) {
-          if (tapse < 17 && mapse < 10) {
-            shockInterpretation.textContent =
-              "Both TAPSE and MAPSE are reduced, suggesting biventricular longitudinal systolic dysfunction. In shock, integrate with LVOT VTI, RV size and function, ventricular interaction, filling pressures, and clinical context.";
-          } else if (tapse < 17 && mapse >= 10) {
-            shockInterpretation.textContent =
-              "Reduced TAPSE with preserved MAPSE suggests predominant RV longitudinal systolic dysfunction. Consider increased RV afterload, pulmonary embolism, pulmonary hypertension, mechanical ventilation/PEEP, or RV ischemia.";
-          } else if (tapse >= 17 && mapse < 10) {
-            shockInterpretation.textContent =
-              "Preserved TAPSE with reduced MAPSE suggests predominant LV longitudinal systolic dysfunction. Integrate with LV ejection fraction, LVOT VTI, GLS, and loading conditions.";
-          } else {
-            shockInterpretation.textContent =
-              "Both TAPSE and MAPSE are within the reference range. This does not exclude shock or low cardiac output. Assess LVOT VTI, preload, afterload, ventricular interaction, and other causes of hemodynamic instability.";
-          }
-        }
-      } else {
-        combinedResult.classList.add("hidden");
-      }
-    }
-  }
-
-  tapseInput.addEventListener("input", updateCalculator);
-  mapseInput.addEventListener("input", updateCalculator);
-  updateCalculator();
 });
 
-/* =========================================
-   VENTRICULO-ARTERIAL COUPLING (VAC)
-========================================= */
-function calculateVAC() {
-  const pas = parseFloat(document.getElementById("vac_pas")?.value);
-  const vtd = parseFloat(document.getElementById("vac_vtd")?.value);
-  const vts = parseFloat(document.getElementById("vac_vts")?.value);
+/* =========================================================
+   PREDICTED BODY WEIGHT (PBW - ARDSnet)
+========================================================= */
+function calcularPesoIdeal() {
+  const height = numVal("talla");
+  const sex = document.getElementById("sexo")?.value;
 
-  const resultados = document.getElementById("vac_resultados");
-  const errorBox = document.getElementById("vac_error");
-  const interpretacion = document.getElementById("vac_interpretacion");
-
-  if (errorBox) {
-    errorBox.hidden = true;
-    errorBox.textContent = "";
-  }
-  if (resultados) resultados.hidden = true;
-  if (interpretacion) {
-    interpretacion.innerHTML = "";
-    interpretacion.className = "vac-interpretation";
-  }
-
-  if (!Number.isFinite(pas) || pas <= 0) {
-    mostrarErrorVAC("Please enter a valid systolic blood pressure (SBP).");
+  if (height === null || height < 80 || height > 250) {
+    setHTML("resultadoPeso", "Enter a valid height (80–250 cm).");
     return;
   }
 
-  if (!Number.isFinite(vtd) || vtd <= 0) {
-    mostrarErrorVAC("Please enter a valid end-diastolic volume (EDV).");
+  if (!sex) {
+    setHTML("resultadoPeso", "Select sex.");
     return;
   }
 
-  if (!Number.isFinite(vts) || vts <= 0) {
-    mostrarErrorVAC("Please enter a valid end-systolic volume (ESV).");
+  const base = sex === "hombre" ? 50 : 45.5;
+  const pbw = base + 0.91 * (height - 152.4);
+
+  const vt6 = pbw * 6;
+  const vt7 = pbw * 7;
+  const vt8 = pbw * 8;
+
+  setHTML(
+    "resultadoPeso",
+    `<strong>PBW:</strong> ${pbw.toFixed(1)} kg<br>
+     <strong>Protective VT:</strong><br>
+     • 6 mL/kg → <strong>${vt6.toFixed(0)} mL</strong><br>
+     • 7 mL/kg → <strong>${vt7.toFixed(0)} mL</strong><br>
+     • 8 mL/kg → <strong>${vt8.toFixed(0)} mL</strong>`
+  );
+}
+
+/* =========================================================
+   PCO2 ADJUSTMENT
+========================================================= */
+function ajustarPCO2() {
+  const pco2Current = numVal("pco2Act");
+  const pco2Target = numVal("pco2Des");
+
+  if (pco2Current === null || pco2Target === null || pco2Current <= 0 || pco2Target <= 0) {
+    setHTML("resultadoPCO2", "Enter current and target PCO₂ values (> 0).");
+    setHTML("resultadoPCO2Detalle", "");
     return;
   }
 
-  if (vts >= vtd) {
-    mostrarErrorVAC("End-systolic volume (ESV) must be lower than end-diastolic volume (EDV).");
+  let minuteVentCurrent = numVal("vmin_actual");
+  const rr = numVal("fr_actual");
+  const vt = numVal("vt_actual");
+
+  if ((minuteVentCurrent === null || minuteVentCurrent <= 0) && rr && vt) {
+    minuteVentCurrent = (rr * vt) / 1000;
+  }
+
+  if (minuteVentCurrent === null || minuteVentCurrent <= 0) {
+    setHTML("resultadoPCO2", "Enter minute ventilation or RR + VT.");
+    setHTML("resultadoPCO2Detalle", "");
     return;
   }
 
-  const pes = 0.9 * pas;
-  const vs = vtd - vts;
-  const ea = pes / vs;
-  const ees = pes / vts;
-  const vac = ea / ees;
+  const ratio = pco2Current / pco2Target;
+  const minuteVentTarget = minuteVentCurrent * ratio;
 
-  const setTxt = (id, val) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = val;
-  };
+  setHTML(
+    "resultadoPCO2",
+    `<strong>Target minute ventilation:</strong> ${minuteVentTarget.toFixed(2)} L/min`
+  );
 
-  setTxt("vac_res_pes", pes.toFixed(1));
-  setTxt("vac_res_vts", vts.toFixed(1));
-  setTxt("vac_res_vs", vs.toFixed(1));
-  setTxt("vac_res_ea", ea.toFixed(2));
-  setTxt("vac_res_ees", ees.toFixed(2));
-  setTxt("vac_res_ratio", vac.toFixed(2));
+  let detail =
+    `<strong>Applied ratio:</strong> ${ratio.toFixed(2)}×<br>` +
+    `<strong>Current minute ventilation:</strong> ${minuteVentCurrent.toFixed(2)} L/min<br>` +
+    `<strong>Target minute ventilation:</strong> ${minuteVentTarget.toFixed(2)} L/min<br>`;
 
-  let mensaje = "";
-  let clase = "";
+  if (rr !== null && rr > 0) {
+    const rrTarget = rr * ratio;
+    detail += `• <strong>Suggested RR</strong> (if VT is kept constant): ${rrTarget.toFixed(0)} breaths/min<br>`;
+    detail += `• <strong>Change in RR</strong>: ${(rrTarget - rr).toFixed(0)} breaths/min<br>`;
+  }
 
-  if (vac < 0.5) {
-    mensaje = `
-      <strong>Low ventriculo–arterial coupling.</strong>
-      Ventricular elastance is relatively high compared with
-      arterial load. Interpret alongside hemodynamic status and
-      ventricular function.
-    `;
-    clase = "vac-low";
-  } else if (vac <= 1.0) {
-    mensaje = `
-      <strong>Relatively efficient ventriculo–arterial ratio.</strong>
-      The ratio between effective arterial elastance and ventricular
-      end-systolic elastance is within a physiologically favorable range
-      under this simplified approximation.
-    `;
-    clase = "vac-normal";
-  } else if (vac <= 1.36) {
-    mensaje = `
-      <strong>Elevated ventriculo–arterial coupling.</strong>
-      There is a relative increase in arterial load compared with
-      ventricular elastance. Assess the individual contribution of Ea and Ees.
-    `;
-    clase = "vac-warning-result";
+  if (vt !== null && vt > 0) {
+    const vtMax = vt * ratio;
+    detail += `• <strong>Estimated VT</strong> (if RR is kept constant): ${vtMax.toFixed(0)} mL<br>`;
+    detail += `• <strong>Change in VT</strong>: ${(vtMax - vt).toFixed(0)} mL<br>`;
+  }
+
+  detail += `<em>Note: adjust while prioritizing lung safety (protective VT, plateau pressure, ΔP, auto-PEEP, etc.).</em>`;
+
+  setHTML("resultadoPCO2Detalle", detail);
+}
+
+/* =========================================================
+   DRIVING PRESSURE & COMPLIANCE
+========================================================= */
+function calcularDeltaP() {
+  const pplat = numVal("pplat");
+  const peep = numVal("peep");
+  const vt = numVal("vt");
+
+  if (pplat === null || peep === null || vt === null) {
+    setHTML("resultadoDeltaP", "⚠️ Complete all fields.");
+    setHTML("interpretacionDeltaP", "");
+    return;
+  }
+
+  const deltaP = pplat - peep;
+
+  if (deltaP <= 0) {
+    setHTML("resultadoDeltaP", "⚠️ Invalid ΔP (Plateau pressure must be greater than PEEP).");
+    setHTML("interpretacionDeltaP", "");
+    return;
+  }
+
+  const compliance = vt / deltaP;
+
+  setHTML(
+    "resultadoDeltaP",
+    `ΔP: <b>${deltaP.toFixed(1)} cmH₂O</b><br>
+     Compliance: <b>${compliance.toFixed(1)} mL/cmH₂O</b>`
+  );
+
+  let interpretation = "";
+
+  if (deltaP <= 15) {
+    interpretation += "ΔP within protective range. ";
   } else {
-    mensaje = `
-      <strong>Possible ventriculo–arterial uncoupling.</strong>
-      An elevated Ea/Ees ratio may reflect increased effective arterial load,
-      reduced ventricular elastance, or a combination of both.
-    `;
-    clase = "vac-high";
+    interpretation += "Elevated ΔP → increased risk of lung injury. ";
   }
 
-  if (interpretacion) {
-    interpretacion.className = "vac-interpretation " + clase;
-    interpretacion.innerHTML = mensaje;
-  }
-  if (resultados) resultados.hidden = false;
-}
-
-function mostrarErrorVAC(mensaje) {
-  const errorBox = document.getElementById("vac_error");
-  if (!errorBox) return;
-  errorBox.textContent = mensaje;
-  errorBox.hidden = false;
-}
-
-function clearVAC() {
-  ["vac_pas", "vac_vtd", "vac_vts"].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.value = "";
-  });
-
-  const resultados = document.getElementById("vac_resultados");
-  const errorBox = document.getElementById("vac_error");
-  const interpretacion = document.getElementById("vac_interpretacion");
-
-  if (resultados) resultados.hidden = true;
-  if (errorBox) errorBox.hidden = true;
-  if (interpretacion) {
-    interpretacion.innerHTML = "";
-    interpretacion.className = "vac-interpretation";
+  if (compliance > 50) {
+    interpretation += "Preserved compliance.";
+  } else if (compliance >= 30) {
+    interpretation += "Moderately reduced compliance.";
+  } else {
+    interpretation += "Severely reduced compliance (possible ARDS or chest wall load).";
   }
 
-  ["vac_res_pes", "vac_res_vts", "vac_res_vs", "vac_res_ea", "vac_res_ees", "vac_res_ratio"].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = "—";
-  });
+  setHTML("interpretacionDeltaP", interpretation);
 }
 
-window.calculateEchoCO = calculateEchoCO;
-window.calculateFS = calculateFS;
-window.calculateOxygenation = calculateOxygenation;
-window.calculateSVR = calculateSVR;
-window.calculateEadyn = calculateEadyn;
-window.calculateSwanGanz = calculateSwanGanz;
-window.calculateVAC = calculateVAC;
-window.clearVAC = clearVAC;
+/* =========================================================
+   RESISTIVE COMPONENT
+========================================================= */
+function calcularComponenteResistivo() {
+  const ppeak = numVal("ppico");
+  const pplat = numVal("pplat_res");
+  const flowMin = numVal("flujo_insp");
 
-window.calcularGCEco = calculateEchoCO;
-window.calcularFA = calculateFS;
-window.calcularOxigenacion = calculateOxygenation;
-window.calcularRVS = calculateSVR;
-window.calcularEadyn = calculateEadyn;
-window.calcularSwanGanz = calculateSwanGanz;
-window.calcularVAC = calculateVAC;
-window.limpiarVAC = clearVAC;
+  const result = document.getElementById("resultadoResistivo");
+  const interpretation = document.getElementById("interpretacionResistivo");
+
+  if (!result || !interpretation) return;
+
+  result.innerHTML = "";
+  interpretation.textContent = "";
+
+  if (ppeak === null || pplat === null) {
+    result.textContent = "⚠️ Complete Peak Pressure and Plateau Pressure.";
+    return;
+  }
+
+  if (ppeak < pplat) {
+    result.textContent = "⚠️ Peak pressure cannot be lower than plateau pressure.";
+    return;
+  }
+
+  const resistiveComponent = ppeak - pplat;
+
+  let resultText = `Resistive component: <b>${resistiveComponent.toFixed(1)} cmH₂O</b>`;
+  let interpretationText = "";
+
+  if (resistiveComponent <= 5) {
+    interpretationText = "Resistive component within expected range.";
+  } else if (resistiveComponent <= 10) {
+    interpretationText = "Mildly increased resistive component. Interpret according to flow.";
+  } else {
+    interpretationText = "Elevated resistive component. May suggest increased resistance or high flow.";
+  }
+
+  if (flowMin !== null && flowMin > 0) {
+    const flowSec = flowMin / 60;
+    const raw = resistiveComponent / flowSec;
+
+    resultText +=
+      `<br>Flow: <b>${flowMin.toFixed(1)} L/min</b> (${flowSec.toFixed(2)} L/s)` +
+      `<br>Airway resistance (Raw): <b>${raw.toFixed(1)} cmH₂O/L/s</b>`;
+
+    if (raw < 10) {
+      interpretationText += " Airway resistance within expected range.";
+    } else if (raw <= 15) {
+      interpretationText += " Moderately increased airway resistance.";
+    } else {
+      interpretationText += " Elevated airway resistance, suggesting significant obstruction (bronchospasm, secretions, or kinked tube).";
+    }
+  } else {
+    interpretationText += " Enter inspiratory flow in L/min to calculate airway resistance (Raw).";
+  }
+
+  result.innerHTML = resultText;
+  interpretation.textContent = interpretationText;
+}
+
+/* =========================================================
+   TRANSPULMONARY PRESSURE & MECHANICS
+========================================================= */
+function calculateTranspulmonary() {
+  const pplat = numVal("ptp-pplat");
+  const peep = numVal("ptp-peep");
+  const pesInsp = numVal("ptp-pes-insp");
+  const pesExp = numVal("ptp-pes-exp");
+  const vt = numVal("ptp-vt");
+
+  if ([pplat, peep, pesInsp, pesExp, vt].includes(null) || vt <= 0) {
+    setHTML("ptp-pl-insp", "--");
+    setHTML("ptp-pl-exp", "--");
+    setHTML("ptp-dp-lung", "--");
+    setHTML("ptp-crs", "--");
+    setHTML("ptp-clung", "--");
+    setHTML("ptp-cchest", "--");
+    setHTML("ptp-lung-component", "--");
+    setHTML("ptp-chest-component", "--");
+    return;
+  }
+
+  const plInsp = pplat - pesInsp;
+  const plExp = peep - pesExp;
+  const dpLung = plInsp - plExp;
+
+  const dpRs = pplat - peep;
+  const dpChest = pesInsp - pesExp;
+
+  const crs = dpRs > 0 ? vt / dpRs : null;
+  const clung = dpLung > 0 ? vt / dpLung : null;
+  const cchest = dpChest > 0 ? vt / dpChest : null;
+
+  const lungPct = dpRs > 0 ? (dpLung / dpRs) * 100 : null;
+  const chestPct = dpRs > 0 ? (dpChest / dpRs) * 100 : null;
+
+  setHTML("ptp-pl-insp", plInsp.toFixed(1));
+  setHTML("ptp-pl-exp", plExp.toFixed(1));
+  setHTML("ptp-dp-lung", dpLung.toFixed(1));
+
+  setHTML("ptp-crs", crs !== null ? crs.toFixed(1) : "--");
+  setHTML("ptp-clung", clung !== null ? clung.toFixed(1) : "--");
+  setHTML("ptp-cchest", cchest !== null ? cchest.toFixed(1) : "--");
+
+  setHTML("ptp-lung-component", lungPct !== null ? lungPct.toFixed(0) : "--");
+  setHTML("ptp-chest-component", chestPct !== null ? chestPct.toFixed(0) : "--");
+}
+
+window.calcularPesoIdeal = calcularPesoIdeal;
+window.ajustarPCO2 = ajustarPCO2;
+window.calcularDeltaP = calcularDeltaP;
+window.calcularComponenteResistivo = calcularComponenteResistivo;
+window.calculateTranspulmonary = calculateTranspulmonary;
